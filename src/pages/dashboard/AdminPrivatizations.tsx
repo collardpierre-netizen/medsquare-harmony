@@ -252,8 +252,7 @@ const AdminPrivatizations = () => {
       <div className="space-y-6">
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-2xl font-bold flex items-center gap-2">
-              <CalendarClock className="h-6 w-6" />
+            <h1 className="ms-page-title">
               Privatisations & cabinets indisponibles
             </h1>
             <p className="text-sm text-muted-foreground mt-1">

@@ -85,8 +85,7 @@ const PractitionerGuide = () => {
     <DashboardLayout>
       <div className="max-w-3xl space-y-6">
         <div>
-          <h2 className="font-display text-xl font-bold flex items-center gap-2">
-            <BookOpen className="h-5 w-5" />
+          <h2 className="ms-page-title">
             Guide praticien
           </h2>
           <p className="text-muted-foreground text-sm mt-1">

@@ -101,8 +101,7 @@ const AdminDuplicateNotifications = () => {
     <DashboardLayout>
       <div className="space-y-6">
         <div>
-          <h1 className="font-display text-2xl font-bold flex items-center gap-2">
-            <BellOff className="h-6 w-6 text-primary" /> Notifications des doublons
+          <h1 className="ms-page-title"> Notifications des doublons
           </h1>
           <p className="text-sm text-muted-foreground mt-1">
             Notifications « réservation refusée » envoyées aux praticiens lors de l'annulation automatique des réservations en double.

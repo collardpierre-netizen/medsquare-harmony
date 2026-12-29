@@ -136,7 +136,7 @@ const Dashboard = () => {
           <AdminOverview embedded />
         ) : (
           <div>
-            <h2 className="font-display text-2xl font-bold">
+            <h2 className="font-display font-display text-3xl font-semibold tracking-[-0.02em]">
               Bonjour, {profile?.first_name || "Praticien"} 👋
             </h2>
             <p className="text-muted-foreground mt-1">
@@ -216,7 +216,7 @@ const Dashboard = () => {
           >
             <CardContent className="flex items-center gap-4 pt-6 pb-5">
               <div className="h-12 w-12 rounded-xl bg-amber-100 flex items-center justify-center shrink-0">
-                <Scale className="h-6 w-6 text-amber-600" />
+                <Scale className="h-6 w-6 text-[#7A3E0A]" />
               </div>
               <div className="flex-1">
                 <p className="font-semibold text-sm text-amber-900">
@@ -242,7 +242,7 @@ const Dashboard = () => {
                 <CalendarDays className="h-6 w-6 text-primary" />
               </div>
               <div>
-                <p className="text-2xl font-bold">{stats.upcoming}</p>
+                <p className="font-display text-3xl font-semibold tracking-[-0.02em]">{stats.upcoming}</p>
                 <p className="text-sm text-muted-foreground">À venir</p>
               </div>
             </CardContent>
@@ -253,7 +253,7 @@ const Dashboard = () => {
                 <AlertCircle className="h-6 w-6 text-yellow-600" />
               </div>
               <div>
-                <p className="text-2xl font-bold">{stats.pending}</p>
+                <p className="font-display text-3xl font-semibold tracking-[-0.02em]">{stats.pending}</p>
                 <p className="text-sm text-muted-foreground">En attente</p>
               </div>
             </CardContent>
@@ -264,7 +264,7 @@ const Dashboard = () => {
                 <CheckCircle className="h-6 w-6 text-accent-foreground" />
               </div>
               <div>
-                <p className="text-2xl font-bold">{stats.confirmed}</p>
+                <p className="font-display text-3xl font-semibold tracking-[-0.02em]">{stats.confirmed}</p>
                 <p className="text-sm text-muted-foreground">Confirmées</p>
               </div>
             </CardContent>

@@ -366,7 +366,7 @@ const MyRooms = () => {
       <div className="space-y-6">
         {/* Header */}
         <div>
-          <h2 className="font-display text-xl font-bold">Mes Espaces</h2>
+          <h2 className="ms-page-title">Mes Espaces</h2>
           <p className="text-muted-foreground text-sm mt-0.5">
             Disponibilités des salles que vous utilisez habituellement.
           </p>

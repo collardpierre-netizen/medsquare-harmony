@@ -657,7 +657,7 @@ const Bookings = () => {
             {/* Header with room selector and view toggle */}
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
               <div>
-                <h2 className="font-display text-xl font-bold">Réserver une salle</h2>
+                <h2 className="ms-page-title">Réserver une salle</h2>
                 <p className="text-muted-foreground text-sm mt-0.5">
                   Consultez les disponibilités et réservez un créneau.
                 </p>

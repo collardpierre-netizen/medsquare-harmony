@@ -57,7 +57,7 @@ const AdminPractitionerNotice = () => {
     <DashboardLayout>
       <div className="max-w-3xl space-y-6">
         <div>
-          <h2 className="font-display text-2xl font-bold">Annonce praticiens</h2>
+          <h2 className="ms-page-title">Annonce praticiens</h2>
           <p className="text-muted-foreground mt-1">
             Informez les praticiens de travaux, d'une fermeture ou de toute actualité du centre. Le message s'affiche
             en haut de leur tableau de bord.

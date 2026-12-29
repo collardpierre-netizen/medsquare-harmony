@@ -396,7 +396,7 @@ const AdminRooms = () => {
         {/* Header */}
         <div className="flex items-center justify-between">
           <div>
-            <h2 className="font-display text-xl font-bold">Nos Cabinets</h2>
+            <h2 className="ms-page-title">Nos Cabinets</h2>
             <p className="text-muted-foreground text-sm mt-0.5">
               Gérez vos espaces, tarifs et disponibilités.
             </p>

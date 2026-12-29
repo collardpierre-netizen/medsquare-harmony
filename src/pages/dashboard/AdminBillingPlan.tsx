@@ -410,8 +410,7 @@ const AdminBillingPlan = () => {
       <div className="space-y-6">
         <div className="flex items-center justify-between flex-wrap gap-3">
           <div>
-            <h1 className="text-2xl font-display font-bold flex items-center gap-2">
-              <ClipboardCheck className="h-6 w-6 text-primary" /> Plan de facturation
+            <h1 className="ms-page-title"> Plan de facturation
             </h1>
             <p className="text-sm text-muted-foreground mt-1">
               Quoi facturer, à qui et pourquoi pour le mois sélectionné. Montants HTVA.

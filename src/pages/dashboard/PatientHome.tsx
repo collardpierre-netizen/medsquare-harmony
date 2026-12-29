@@ -9,7 +9,7 @@ const PatientHome = () => {
   return (
     <div className="space-y-8">
       <div>
-        <h2 className="font-display text-2xl font-bold">
+        <h2 className="ms-page-title">
           Bonjour {profile?.first_name} 👋
         </h2>
         <p className="text-muted-foreground mt-1">

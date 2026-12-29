@@ -102,8 +102,7 @@ const Leads = () => {
       <div className="max-w-6xl space-y-6">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h1 className="font-display text-3xl md:text-4xl font-semibold tracking-tight flex items-center gap-3">
-              <Inbox className="h-7 w-7 text-primary" />
+            <h1 className="ms-page-title">
               Mes demandes
             </h1>
             <p className="text-muted-foreground mt-1">

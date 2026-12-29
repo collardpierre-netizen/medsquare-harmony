@@ -308,7 +308,7 @@ const AdminActivityPrices = () => {
             <ArrowLeft className="h-4 w-4" />
           </Button>
           <div>
-            <h1 className="font-display text-2xl font-bold">Tarifs des activités</h1>
+            <h1 className="ms-page-title">Tarifs des activités</h1>
             <p className="text-sm text-muted-foreground">
               Gérez les paliers tarifaires de vos activités et cours.
             </p>

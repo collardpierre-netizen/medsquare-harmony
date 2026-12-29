@@ -221,7 +221,7 @@ const LegalDocuments = () => {
     <DashboardLayout>
       <div className="space-y-6">
         <div>
-          <h2 className="font-display text-xl font-bold">Documents juridiques</h2>
+          <h2 className="ms-page-title">Documents juridiques</h2>
           <p className="text-muted-foreground text-sm mt-0.5">
             Consultez les conditions générales, règlement et documents du centre.
           </p>

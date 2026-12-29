@@ -510,7 +510,7 @@ const AdminPractitioners = () => {
       <div className="space-y-6">
         <div className="flex items-center justify-between flex-wrap gap-3">
           <div>
-            <h2 className="font-display text-xl font-bold">Gestion des praticiens</h2>
+            <h2 className="ms-page-title">Gestion des praticiens</h2>
             <p className="text-muted-foreground text-sm mt-0.5">
               Gérez les profils et les accès des praticiens.
             </p>
@@ -1061,7 +1061,7 @@ const AdminPractitioners = () => {
                           className="h-1.5 w-16"
                           style={{
                             // @ts-ignore
-                            '--progress-foreground': (p.profile_score ?? 0) < 40 ? 'var(--destructive)' : (p.profile_score ?? 0) < 70 ? '#f59e0b' : '#22c55e'
+                            '--progress-foreground': (p.profile_score ?? 0) < 40 ? 'var(--destructive)' : (p.profile_score ?? 0) < 70 ? '#C97A35' : '#3F9C72'
                           } as any}
                         />
                       </div>
@@ -1075,7 +1075,7 @@ const AdminPractitioners = () => {
                           title="Envoyer une notification de complétion"
                           disabled={notifyingId === p.id}
                           onClick={() => notifyOnePractitioner(p)}
-                          className="text-[#534AB7] hover:text-[#534AB7] hover:bg-[#534AB7]/10"
+                          className="text-[#084734] hover:text-[#084734] hover:bg-[#084734]/10"
                         >
                           {notifyingId === p.id ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Bell className="h-3.5 w-3.5" />}
                         </Button>

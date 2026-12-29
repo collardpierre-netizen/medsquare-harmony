@@ -7,8 +7,7 @@ const Reviews = () => {
     <SmartDashboardLayout>
       <div className="max-w-3xl space-y-6">
         <div>
-          <h1 className="font-display text-2xl font-bold flex items-center gap-2">
-            <Star className="h-6 w-6 text-primary" />
+          <h1 className="ms-page-title">
             Modération des avis
           </h1>
           <p className="text-muted-foreground text-sm mt-1">

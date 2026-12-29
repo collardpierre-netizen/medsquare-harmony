@@ -29,7 +29,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Switch } from "@/components/ui/switch";
 import { Checkbox } from "@/components/ui/checkbox";
 
-const NOTIFICATION_VIOLET = "#534AB7";
+const NOTIFICATION_VIOLET = "#084734";
 
 const TEMPLATES = [
   {
@@ -265,8 +265,7 @@ const AdminNotifications = () => {
     <DashboardLayout>
       <div className="space-y-6">
         <div>
-          <h2 className="font-display text-xl font-bold flex items-center gap-2">
-            <Bell className="h-5 w-5" style={{ color: NOTIFICATION_VIOLET }} />
+          <h2 className="ms-page-title">
             Notifications praticiens
           </h2>
           <p className="text-muted-foreground text-sm mt-0.5">
@@ -294,7 +293,7 @@ const AdminNotifications = () => {
                       onClick={() => handleSelectTemplate(t.id)}
                       className={`p-4 rounded-xl border-2 text-left transition-all ${
                         selectedTemplate === t.id
-                          ? "border-[#534AB7] bg-[#534AB7]/5"
+                          ? "border-[#084734] bg-[#084734]/5"
                           : "border-border hover:border-muted-foreground/30"
                       }`}
                     >
@@ -327,7 +326,7 @@ const AdminNotifications = () => {
                       onClick={() => setTargeting(opt.value)}
                       className={`p-3 rounded-xl border-2 text-left transition-all ${
                         targeting === opt.value
-                          ? "border-[#534AB7] bg-[#534AB7]/5"
+                          ? "border-[#084734] bg-[#084734]/5"
                           : "border-border hover:border-muted-foreground/30"
                       }`}
                     >
@@ -505,7 +504,7 @@ const AdminNotifications = () => {
                               style={
                                 c.channel === "in_app"
                                   ? { backgroundColor: `${NOTIFICATION_VIOLET}20`, color: NOTIFICATION_VIOLET, borderColor: `${NOTIFICATION_VIOLET}40` }
-                                  : { backgroundColor: "#e0f2fe", color: "#0369a1", borderColor: "#bae6fd" }
+                                  : { backgroundColor: "#EEF6F1", color: "#084734", borderColor: "#BFE6CF" }
                               }
                             >
                               {c.channel === "both" ? "In-app + Email" : c.channel === "email" ? "Email" : "In-app"}

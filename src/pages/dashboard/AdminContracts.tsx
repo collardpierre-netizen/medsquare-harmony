@@ -207,8 +207,7 @@ const AdminContracts = () => {
       <div className="space-y-6">
         <div className="flex items-center justify-between flex-wrap gap-3">
           <div>
-            <h1 className="text-2xl font-display font-bold flex items-center gap-2">
-              <FileSignature className="h-6 w-6 text-primary" /> Forfaits locataires
+            <h1 className="ms-page-title"> Forfaits locataires
             </h1>
             <p className="text-sm text-muted-foreground mt-1">
               Contrats mensuels praticien × salle. Quand un forfait est actif, le CA du mois utilise

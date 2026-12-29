@@ -1079,7 +1079,7 @@ const AdminAnalytics = () => {
           value: `${current.revenue} € HTVA`,
           delta: previous ? current.revenue - previous.revenue : 0,
           icon: DollarSign,
-          color: "text-emerald-600",
+          color: "text-[#084734]",
         },
         {
           title: "Taux d'occupation",
@@ -1139,7 +1139,7 @@ const AdminAnalytics = () => {
       <div ref={dashboardRef} className="space-y-6">
         <div className="flex items-center justify-between flex-wrap gap-3">
           <div>
-            <h2 className="font-display text-xl font-bold">Statistiques</h2>
+            <h2 className="ms-page-title">Statistiques</h2>
             <p className="text-muted-foreground text-sm mt-0.5">
               Vue d'ensemble de l'activité du centre.
             </p>
@@ -1229,9 +1229,9 @@ const AdminAnalytics = () => {
                   <span className="text-xs text-muted-foreground">{kpi.title}</span>
                   <kpi.icon className={`h-4 w-4 ${kpi.color}`} />
                 </div>
-                <div className="text-2xl font-bold">{kpi.value}</div>
+                <div className="font-display text-3xl font-semibold tracking-[-0.02em]">{kpi.value}</div>
                 {previous && (
-                  <p className={`text-xs mt-1 ${kpi.delta >= 0 ? "text-emerald-600" : "text-destructive"}`}>
+                  <p className={`text-xs mt-1 ${kpi.delta >= 0 ? "text-[#084734]" : "text-destructive"}`}>
                     {kpi.delta >= 0 ? "+" : ""}
                     {kpi.delta}
                     {kpi.suffix || ""} vs période préc.
@@ -1248,7 +1248,7 @@ const AdminAnalytics = () => {
             <div className="flex items-start justify-between flex-wrap gap-2">
               <div>
                 <CardTitle className="text-sm flex items-center gap-2">
-                  <DollarSign className="h-4 w-4 text-emerald-600" />
+                  <DollarSign className="h-4 w-4 text-[#084734]" />
                   Chiffre d'affaires — 12 derniers mois
                 </CardTitle>
                 <CardDescription className="text-xs">
@@ -1287,9 +1287,9 @@ const AdminAnalytics = () => {
                       </Tooltip>
                     </TooltipProvider>
                   </div>
-                  <div className="font-bold text-base text-emerald-600">{monthlyTotals.total12m.toLocaleString("fr-BE")} € HTVA</div>
+                  <div className="font-bold text-base text-[#084734]">{monthlyTotals.total12m.toLocaleString("fr-BE")} € HTVA</div>
                   {monthlyTotals.yoyPct !== null && (
-                    <div className={`text-[10px] font-medium ${monthlyTotals.yoyDelta >= 0 ? "text-emerald-600" : "text-destructive"}`}>
+                    <div className={`text-[10px] font-medium ${monthlyTotals.yoyDelta >= 0 ? "text-[#084734]" : "text-destructive"}`}>
                       {monthlyTotals.yoyDelta >= 0 ? "▲" : "▼"} {monthlyTotals.yoyDelta >= 0 ? "+" : ""}{monthlyTotals.yoyPct}% vs N-1
                     </div>
                   )}
@@ -1302,7 +1302,7 @@ const AdminAnalytics = () => {
                   <div className="text-muted-foreground">YTD ({today.getFullYear()})</div>
                   <div className="font-bold text-base text-primary">{monthlyTotals.ytd.toLocaleString("fr-BE")} € HTVA</div>
                   {monthlyTotals.ytdYoyPct !== null && (
-                    <div className={`text-[10px] font-medium ${monthlyTotals.ytdYoyDelta >= 0 ? "text-emerald-600" : "text-destructive"}`}>
+                    <div className={`text-[10px] font-medium ${monthlyTotals.ytdYoyDelta >= 0 ? "text-[#084734]" : "text-destructive"}`}>
                       {monthlyTotals.ytdYoyDelta >= 0 ? "▲" : "▼"} {monthlyTotals.ytdYoyDelta >= 0 ? "+" : ""}{monthlyTotals.ytdYoyPct}% vs N-1
                     </div>
                   )}
@@ -1348,7 +1348,7 @@ const AdminAnalytics = () => {
                       </TableCell>
                       <TableCell className="text-right">
                         {row.yoyPct !== null ? (
-                          <span className={row.yoyDelta >= 0 ? "text-emerald-600" : "text-destructive"}>
+                          <span className={row.yoyDelta >= 0 ? "text-[#084734]" : "text-destructive"}>
                             {row.yoyDelta >= 0 ? "+" : ""}{row.yoyDelta.toLocaleString("fr-BE")} € HTVA
                             <span className="text-[10px] ml-1 opacity-75">
                               ({row.yoyDelta >= 0 ? "+" : ""}{row.yoyPct}%)
@@ -1360,7 +1360,7 @@ const AdminAnalytics = () => {
                       </TableCell>
                       <TableCell className="text-right">
                         {prev ? (
-                          <span className={delta >= 0 ? "text-emerald-600" : "text-destructive"}>
+                          <span className={delta >= 0 ? "text-[#084734]" : "text-destructive"}>
                             {delta >= 0 ? "+" : ""}{delta.toLocaleString("fr-BE")} € HTVA
                             {deltaPct !== null && (
                               <span className="text-[10px] ml-1 opacity-75">
@@ -1378,11 +1378,11 @@ const AdminAnalytics = () => {
                 <TableRow className="bg-muted/30 font-semibold">
                   <TableCell>Total</TableCell>
                   <TableCell className="text-right">{monthlyRevenueData.reduce((s, r) => s + r.bookings, 0)}</TableCell>
-                  <TableCell className="text-right text-emerald-600">{monthlyTotals.total12m.toLocaleString("fr-BE")} € HTVA</TableCell>
+                  <TableCell className="text-right text-[#084734]">{monthlyTotals.total12m.toLocaleString("fr-BE")} € HTVA</TableCell>
                   <TableCell className="text-right text-muted-foreground">{monthlyTotals.totalPrevYear.toLocaleString("fr-BE")} € HTVA</TableCell>
                   <TableCell className="text-right">
                     {monthlyTotals.yoyPct !== null ? (
-                      <span className={monthlyTotals.yoyDelta >= 0 ? "text-emerald-600" : "text-destructive"}>
+                      <span className={monthlyTotals.yoyDelta >= 0 ? "text-[#084734]" : "text-destructive"}>
                         {monthlyTotals.yoyDelta >= 0 ? "+" : ""}{monthlyTotals.yoyDelta.toLocaleString("fr-BE")} € HTVA
                         <span className="text-[10px] ml-1 opacity-75">({monthlyTotals.yoyDelta >= 0 ? "+" : ""}{monthlyTotals.yoyPct}%)</span>
                       </span>
@@ -1411,7 +1411,7 @@ const AdminAnalytics = () => {
               <div className="grid grid-cols-3 gap-4 text-xs">
                 <div className="text-right">
                   <div className="text-muted-foreground">Confirmé</div>
-                  <div className="font-bold text-base text-emerald-600">
+                  <div className="font-bold text-base text-[#084734]">
                     {projectionTotals.confirmedRevenue.toLocaleString("fr-BE")} € HTVA
                   </div>
                   <div className="text-[10px] text-muted-foreground">
@@ -1420,7 +1420,7 @@ const AdminAnalytics = () => {
                 </div>
                 <div className="text-right">
                   <div className="text-muted-foreground">En attente</div>
-                  <div className="font-bold text-base text-amber-600">
+                  <div className="font-bold text-base text-[#7A3E0A]">
                     {projectionTotals.pendingRevenue.toLocaleString("fr-BE")} € HTVA
                   </div>
                   <div className="text-[10px] text-muted-foreground">
@@ -1482,13 +1482,13 @@ const AdminAnalytics = () => {
                         <TableCell className="text-right text-muted-foreground">
                           {row.confirmedCount} <span className="text-[10px]">({row.confirmedHours}h)</span>
                         </TableCell>
-                        <TableCell className="text-right font-semibold text-emerald-600">
+                        <TableCell className="text-right font-semibold text-[#084734]">
                           {row.confirmedRevenue.toLocaleString("fr-BE")} € HTVA
                         </TableCell>
                         <TableCell className="text-right text-muted-foreground">
                           {row.pendingCount} <span className="text-[10px]">({row.pendingHours}h)</span>
                         </TableCell>
-                        <TableCell className="text-right text-amber-600">
+                        <TableCell className="text-right text-[#7A3E0A]">
                           {row.pendingRevenue.toLocaleString("fr-BE")} € HTVA
                         </TableCell>
                         <TableCell className="text-right font-bold">
@@ -1510,7 +1510,7 @@ const AdminAnalytics = () => {
                               <>{d.confirmedCount} <span className="text-[10px]">({Math.round(d.confirmedHours * 10) / 10}h)</span></>
                             ) : "—"}
                           </TableCell>
-                          <TableCell className="text-right text-emerald-600">
+                          <TableCell className="text-right text-[#084734]">
                             {Math.round(d.confirmedRev).toLocaleString("fr-BE")} € HTVA
                             {d.forfait > 0 && (d.confirmedRev - d.forfait) > 0.5 && (
                               <span className="block text-[10px] text-muted-foreground font-normal">
@@ -1524,7 +1524,7 @@ const AdminAnalytics = () => {
                             ) : "—"}
                           </TableCell>
 
-                          <TableCell className="text-right text-amber-600">
+                          <TableCell className="text-right text-[#7A3E0A]">
                             {Math.round(d.pendingRev).toLocaleString("fr-BE")} € HTVA
                           </TableCell>
                           <TableCell className="text-right font-medium">
@@ -1540,11 +1540,11 @@ const AdminAnalytics = () => {
                             <span className="ml-2 text-[10px] px-1.5 py-0.5 rounded bg-orange-100 text-orange-700">{(row as any).activityConfirmedCount} insc.</span>
                           </TableCell>
                           <TableCell className="text-right text-muted-foreground">—</TableCell>
-                          <TableCell className="text-right text-emerald-600">
+                          <TableCell className="text-right text-[#084734]">
                             {(row as any).activityConfirmedRevenue.toLocaleString("fr-BE")} € HTVA/TTC
                           </TableCell>
                           <TableCell className="text-right text-muted-foreground">—</TableCell>
-                          <TableCell className="text-right text-amber-600">—</TableCell>
+                          <TableCell className="text-right text-[#7A3E0A]">—</TableCell>
                           <TableCell className="text-right font-medium">
                             {(row as any).activityConfirmedRevenue.toLocaleString("fr-BE")} € HTVA/TTC
                           </TableCell>
@@ -1560,11 +1560,11 @@ const AdminAnalytics = () => {
                   <TableCell className="text-right">
                     {projectionTotals.confirmedCount} <span className="text-[10px]">({projectionTotals.confirmedHours}h)</span>
                   </TableCell>
-                  <TableCell className="text-right text-emerald-600">{projectionTotals.confirmedRevenue.toLocaleString("fr-BE")} € HTVA</TableCell>
+                  <TableCell className="text-right text-[#084734]">{projectionTotals.confirmedRevenue.toLocaleString("fr-BE")} € HTVA</TableCell>
                   <TableCell className="text-right">
                     {projectionTotals.pendingCount} <span className="text-[10px]">({projectionTotals.pendingHours}h)</span>
                   </TableCell>
-                  <TableCell className="text-right text-amber-600">{projectionTotals.pendingRevenue.toLocaleString("fr-BE")} € HTVA</TableCell>
+                  <TableCell className="text-right text-[#7A3E0A]">{projectionTotals.pendingRevenue.toLocaleString("fr-BE")} € HTVA</TableCell>
                   <TableCell className="text-right text-primary">{projectionTotals.totalRevenue.toLocaleString("fr-BE")} € HTVA</TableCell>
                 </TableRow>
               </TableBody>
@@ -1580,7 +1580,7 @@ const AdminAnalytics = () => {
           <Card>
             <CardHeader className="pb-2">
               <CardTitle className="text-sm flex items-center gap-2">
-                <DollarSign className="h-4 w-4 text-emerald-600" />
+                <DollarSign className="h-4 w-4 text-[#084734]" />
                 Évolution des revenus
               </CardTitle>
               <CardDescription className="text-xs">
@@ -1714,7 +1714,7 @@ const AdminAnalytics = () => {
           <Card>
             <CardHeader className="pb-2">
               <CardTitle className="text-sm flex items-center gap-2">
-                <DollarSign className="h-4 w-4 text-emerald-600" />
+                <DollarSign className="h-4 w-4 text-[#084734]" />
                 Revenus par salle
               </CardTitle>
               <CardDescription className="text-xs">
@@ -1912,7 +1912,7 @@ const AdminAnalytics = () => {
                       <TableCell className="text-right font-semibold text-primary">{row.bookedHours}h</TableCell>
                       <TableCell className="text-right text-muted-foreground">{row.totalHours - row.bookedHours}h</TableCell>
                       <TableCell className="text-right">
-                        <span className={row.occupancy >= 70 ? "text-emerald-600 font-semibold" : row.occupancy >= 40 ? "text-orange-600 font-semibold" : "text-destructive font-semibold"}>
+                        <span className={row.occupancy >= 70 ? "text-[#084734] font-semibold" : row.occupancy >= 40 ? "text-orange-600 font-semibold" : "text-destructive font-semibold"}>
                           {row.occupancy}%
                         </span>
                       </TableCell>
@@ -1929,7 +1929,7 @@ const AdminAnalytics = () => {
                           const totH = roomSummaryData.reduce((s, r) => s + r.totalHours, 0);
                           const totB = roomSummaryData.reduce((s, r) => s + r.bookedHours, 0);
                           const pct = totH > 0 ? Math.round((totB / totH) * 100) : 0;
-                          return <span className={pct >= 70 ? "text-emerald-600" : pct >= 40 ? "text-orange-600" : "text-destructive"}>{pct}%</span>;
+                          return <span className={pct >= 70 ? "text-[#084734]" : pct >= 40 ? "text-orange-600" : "text-destructive"}>{pct}%</span>;
                         })()}
                       </TableCell>
                     </TableRow>

@@ -124,7 +124,7 @@ const ProfileCompletionBanner = ({ demoMode = false }: { demoMode?: boolean }) =
         particleCount: 80,
         spread: 70,
         origin: { y: 0.3 },
-        colors: ["#534AB7", "#10B981", "#F59E0B", "#EC4899"],
+        colors: ["#084734", "#3F9C72", "#C97A35", "#7FD6A8"],
       });
     }
   }, [score]);
@@ -157,15 +157,15 @@ const ProfileCompletionBanner = ({ demoMode = false }: { demoMode?: boolean }) =
       transition={{ duration: 0.3 }}
       className="mb-6 rounded-xl border-l-[3px] p-5"
       style={{
-        backgroundColor: "#EEEDFE",
-        borderLeftColor: "#534AB7",
+        backgroundColor: "#DCE8E0",
+        borderLeftColor: "#084734",
       }}
     >
       <div className="flex items-start justify-between gap-4">
         <div className="flex items-start gap-3 flex-1 min-w-0">
           <span className="text-2xl shrink-0 mt-0.5">✨</span>
           <div className="flex-1 min-w-0">
-            <h3 className="font-semibold text-sm" style={{ color: "#2D2670" }}>
+            <h3 className="font-semibold text-sm" style={{ color: "#052E21" }}>
               Votre fiche a été enrichie — complétez-la pour maximiser votre visibilité
             </h3>
 
@@ -181,20 +181,20 @@ const ProfileCompletionBanner = ({ demoMode = false }: { demoMode?: boolean }) =
                         animatedScore < 40
                           ? "#EF4444"
                           : animatedScore < 70
-                          ? "#F59E0B"
-                          : "#10B981",
+                          ? "#C97A35"
+                          : "#3F9C72",
                     } as React.CSSProperties
                   }
                 />
               </div>
               <span
                 className="text-sm font-bold tabular-nums shrink-0"
-                style={{ color: "#534AB7" }}
+                style={{ color: "#084734" }}
               >
                 {animatedScore}%
               </span>
             </div>
-            <p className="text-xs mt-1" style={{ color: "#6B63C5" }}>
+            <p className="text-xs mt-1" style={{ color: "#3F9C72" }}>
               Votre fiche est complète à {animatedScore}%
             </p>
 
@@ -213,8 +213,8 @@ const ProfileCompletionBanner = ({ demoMode = false }: { demoMode?: boolean }) =
                       className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition-all hover:shadow-md cursor-pointer"
                       style={{
                         backgroundColor: "white",
-                        color: "#534AB7",
-                        border: "1px solid #D4D0F0",
+                        color: "#084734",
+                        border: "1px solid #DCE8E0",
                       }}
                     >
                       <span>{action.icon}</span>
@@ -232,7 +232,7 @@ const ProfileCompletionBanner = ({ demoMode = false }: { demoMode?: boolean }) =
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 text-xs font-medium hover:underline"
-                style={{ color: "#534AB7" }}
+                style={{ color: "#084734" }}
               >
                 <ExternalLink className="h-3.5 w-3.5" />
                 Voir ma fiche publique
@@ -245,7 +245,7 @@ const ProfileCompletionBanner = ({ demoMode = false }: { demoMode?: boolean }) =
           className="p-1 rounded-md hover:bg-white/50 transition-colors shrink-0"
           title="Fermer pour aujourd'hui"
         >
-          <X className="h-4 w-4" style={{ color: "#8B83D4" }} />
+          <X className="h-4 w-4" style={{ color: "#7FD6A8" }} />
         </button>
       </div>
     </motion.div>

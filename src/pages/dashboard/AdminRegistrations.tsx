@@ -215,7 +215,7 @@ const AdminRegistrations = () => {
     <DashboardLayout>
       <div className="space-y-6">
         <div>
-          <h1 className="text-2xl font-bold">Inscriptions aux activités</h1>
+          <h1 className="ms-page-title">Inscriptions aux activités</h1>
           <p className="text-muted-foreground">Vue centralisée de toutes les inscriptions aux activités du centre.</p>
         </div>
 
@@ -225,25 +225,25 @@ const AdminRegistrations = () => {
             <CardContent className="p-4 flex items-center gap-3">
               <Users className="h-8 w-8 text-primary" />
               <div>
-                <p className="text-2xl font-bold">{stats.total}</p>
+                <p className="font-display text-3xl font-semibold tracking-[-0.02em]">{stats.total}</p>
                 <p className="text-xs text-muted-foreground">Total</p>
               </div>
             </CardContent>
           </Card>
           <Card>
             <CardContent className="p-4 flex items-center gap-3">
-              <UserCheck className="h-8 w-8 text-emerald-600" />
+              <UserCheck className="h-8 w-8 text-[#084734]" />
               <div>
-                <p className="text-2xl font-bold">{stats.registered}</p>
+                <p className="font-display text-3xl font-semibold tracking-[-0.02em]">{stats.registered}</p>
                 <p className="text-xs text-muted-foreground">Inscrits</p>
               </div>
             </CardContent>
           </Card>
           <Card>
             <CardContent className="p-4 flex items-center gap-3">
-              <Clock className="h-8 w-8 text-amber-600" />
+              <Clock className="h-8 w-8 text-[#7A3E0A]" />
               <div>
-                <p className="text-2xl font-bold">{stats.waitlisted}</p>
+                <p className="font-display text-3xl font-semibold tracking-[-0.02em]">{stats.waitlisted}</p>
                 <p className="text-xs text-muted-foreground">Liste d'attente</p>
               </div>
             </CardContent>
@@ -252,7 +252,7 @@ const AdminRegistrations = () => {
             <CardContent className="p-4 flex items-center gap-3">
               <XCircle className="h-8 w-8 text-muted-foreground" />
               <div>
-                <p className="text-2xl font-bold">{stats.cancelled}</p>
+                <p className="font-display text-3xl font-semibold tracking-[-0.02em]">{stats.cancelled}</p>
                 <p className="text-xs text-muted-foreground">Annulés</p>
               </div>
             </CardContent>
@@ -403,8 +403,8 @@ const AdminRegistrations = () => {
                                     key={s}
                                     onClick={() => handleStatusChange(r.id, s, participantName)}
                                   >
-                                    {s === "registered" && <CheckCircle className="h-4 w-4 mr-2 text-emerald-600" />}
-                                    {s === "waitlisted" && <Clock className="h-4 w-4 mr-2 text-amber-600" />}
+                                    {s === "registered" && <CheckCircle className="h-4 w-4 mr-2 text-[#084734]" />}
+                                    {s === "waitlisted" && <Clock className="h-4 w-4 mr-2 text-[#7A3E0A]" />}
                                     {s === "cancelled" && <XCircle className="h-4 w-4 mr-2 text-destructive" />}
                                     Passer en « {statusLabel(s)} »
                                   </DropdownMenuItem>

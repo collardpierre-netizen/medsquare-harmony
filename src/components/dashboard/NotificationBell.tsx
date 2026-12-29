@@ -250,7 +250,7 @@ const NotificationBell = () => {
               onClick={() => handlePractNotifClick(notif)}
               className={cn(
                 "flex items-start gap-3 px-4 py-3 border-b border-border/50 last:border-0 transition-colors cursor-pointer hover:bg-muted/50",
-                !notif.is_read && "bg-[#534AB7]/5"
+                !notif.is_read && "bg-[#084734]/5"
               )}
             >
               <span className="text-base mt-0.5 shrink-0">{typeIcon(notif.type)}</span>
@@ -258,7 +258,7 @@ const NotificationBell = () => {
                 <p className="text-sm font-medium leading-tight">{notif.title}</p>
                 <p className="text-xs text-muted-foreground mt-0.5 line-clamp-2">{notif.body}</p>
                 {notif.cta_label && (
-                  <button className="text-xs font-medium mt-1.5 flex items-center gap-1" style={{ color: "#534AB7" }}>
+                  <button className="text-xs font-medium mt-1.5 flex items-center gap-1" style={{ color: "#084734" }}>
                     {notif.cta_label} <ExternalLink className="h-3 w-3" />
                   </button>
                 )}

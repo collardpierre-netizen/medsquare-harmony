@@ -230,7 +230,7 @@ const AdminLegalDocuments = () => {
       <div className="space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
-            <h2 className="font-display text-xl font-bold">Documents juridiques</h2>
+            <h2 className="ms-page-title">Documents juridiques</h2>
             <p className="text-muted-foreground text-sm mt-0.5">
               Gérez les conditions générales, règlement intérieur et autres documents du centre.
             </p>

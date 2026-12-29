@@ -543,7 +543,7 @@ const Activities = () => {
       <div className="space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
-            <h2 className="font-display text-xl font-bold">
+            <h2 className="ms-page-title">
               {isAdmin ? "Gestion des activités" : "Mes activités"}
             </h2>
             <p className="text-muted-foreground text-sm mt-0.5">

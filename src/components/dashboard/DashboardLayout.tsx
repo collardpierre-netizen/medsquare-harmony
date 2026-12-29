@@ -225,14 +225,15 @@ const DashboardLayout = ({ children }: { children: ReactNode }) => {
           >
             <Menu className="h-5 w-5" />
           </button>
-          <h1 className="font-display text-xl font-semibold tracking-tight flex-1">
-            {filteredItems.find((i) => i.href === location.pathname)?.label || "Dashboard"}
-          </h1>
+          <p className="flex-1 text-sm text-[#3F5148] truncate">
+            <span className="hidden sm:inline">{filteredItems.find((i) => i.href === location.pathname)?.adminOnly ? "Administration" : "Mon espace"} · </span>
+            <span className="font-semibold text-[#0B1F17]">{filteredItems.find((i) => i.href === location.pathname)?.label || "Tableau de bord"}</span>
+          </p>
           <NotificationBell />
         </header>
 
         {/* Content */}
-        <main className="flex-1 p-4 lg:p-8">{children}</main>
+        <main className="flex-1 px-4 py-6 lg:px-10 lg:py-9"><div className="mx-auto w-full max-w-[1280px]">{children}</div></main>
       </div>
     </div>
   );

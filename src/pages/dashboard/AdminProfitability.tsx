@@ -421,8 +421,7 @@ const AdminProfitability = () => {
       <div className="space-y-6">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold flex items-center gap-2">
-              <BarChart3 className="h-6 w-6 text-primary" />
+            <h1 className="ms-page-title">
               Rentabilité
             </h1>
             <p className="text-sm text-muted-foreground">
@@ -459,16 +458,16 @@ const AdminProfitability = () => {
           <Card>
             <CardHeader className="pb-2">
               <CardTitle className="text-sm font-medium flex items-center gap-2 text-muted-foreground">
-                <TrendingUp className="h-4 w-4 text-emerald-600" /> Recettes
+                <TrendingUp className="h-4 w-4 text-[#084734]" /> Recettes
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-2xl font-bold text-emerald-600">{eur(totals.revenue)}</p>
+              <p className="font-display text-3xl font-semibold tracking-[-0.02em] text-[#084734]">{eur(totals.revenue)}</p>
               <p className="text-xs text-muted-foreground mt-1">
                 {monthlyRows.length} mois analysés · confirmé, remises déduites
               </p>
               {totals.pendingRevenue > 0 && (
-                <p className="text-xs text-amber-600 mt-0.5">+ {eur(totals.pendingRevenue)} en attente</p>
+                <p className="text-xs text-[#7A3E0A] mt-0.5">+ {eur(totals.pendingRevenue)} en attente</p>
               )}
             </CardContent>
           </Card>
@@ -479,7 +478,7 @@ const AdminProfitability = () => {
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-2xl font-bold text-destructive">{eur(totals.expenses)}</p>
+              <p className="font-display text-3xl font-semibold tracking-[-0.02em] text-destructive">{eur(totals.expenses)}</p>
               <p className="text-xs text-muted-foreground mt-1">{eur(annualExpenses)} / an (récurrentes)</p>
             </CardContent>
           </Card>
@@ -490,7 +489,7 @@ const AdminProfitability = () => {
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <p className={`text-2xl font-bold ${totals.margin >= 0 ? "text-primary" : "text-destructive"}`}>
+              <p className={`font-display text-3xl font-semibold tracking-[-0.02em] ${totals.margin >= 0 ? "text-primary" : "text-destructive"}`}>
                 {eur(totals.margin)}
               </p>
               <p className="text-xs text-muted-foreground mt-1">
@@ -501,11 +500,11 @@ const AdminProfitability = () => {
           <Card>
             <CardHeader className="pb-2">
               <CardTitle className="text-sm font-medium flex items-center gap-2 text-muted-foreground">
-                <Landmark className="h-4 w-4 text-amber-600" /> Rendement
+                <Landmark className="h-4 w-4 text-[#7A3E0A]" /> Rendement
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-2xl font-bold text-amber-600">
+              <p className="font-display text-3xl font-semibold tracking-[-0.02em] text-[#7A3E0A]">
                 {totals.yieldRate != null ? `${totals.yieldRate.toFixed(2)} %` : "—"}
               </p>
               <p className="text-xs text-muted-foreground mt-1">
@@ -689,8 +688,8 @@ const AdminProfitability = () => {
                         </Badge>
                       )}
                     </TableCell>
-                    <TableCell className="text-right text-emerald-600">{eur(r.revenue)}</TableCell>
-                    <TableCell className="text-right text-amber-600">
+                    <TableCell className="text-right text-[#084734]">{eur(r.revenue)}</TableCell>
+                    <TableCell className="text-right text-[#7A3E0A]">
                       {r.pendingRevenue > 0 ? eur(r.pendingRevenue) : "—"}
                     </TableCell>
                     <TableCell className="text-right text-destructive">{eur(r.expenses)}</TableCell>
@@ -702,8 +701,8 @@ const AdminProfitability = () => {
                 ))}
                 <TableRow className="border-t-2 font-bold">
                   <TableCell>Total</TableCell>
-                  <TableCell className="text-right text-emerald-600">{eur(totals.revenue)}</TableCell>
-                  <TableCell className="text-right text-amber-600">
+                  <TableCell className="text-right text-[#084734]">{eur(totals.revenue)}</TableCell>
+                  <TableCell className="text-right text-[#7A3E0A]">
                     {totals.pendingRevenue > 0 ? eur(totals.pendingRevenue) : "—"}
                   </TableCell>
                   <TableCell className="text-right text-destructive">{eur(totals.expenses)}</TableCell>

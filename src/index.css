@@ -58,10 +58,10 @@
 
     /* Chart colors */
     --chart-1: 162 80% 15%;
-    --chart-2: 25 95% 53%;
-    --chart-3: 200 80% 50%;
-    --chart-4: 280 65% 55%;
-    --chart-5: 45 93% 47%;
+    --chart-2: 148 51% 67%;
+    --chart-3: 155 35% 40%;
+    --chart-4: 30 70% 60%;
+    --chart-5: 140 15% 70%;
 
     /* Custom tokens */
     --warm: 0 0% 100%;
@@ -182,4 +182,14 @@
 @keyframes ms-progress {
   from { transform: scaleX(0); }
   to { transform: scaleX(1); }
+}
+
+/* Titre de page du tableau de bord (charte 2027) */
+.ms-page-title {
+  font-family: "Outfit", "Geist", system-ui, sans-serif;
+  font-weight: 600;
+  font-size: clamp(1.9rem, 1.4rem + 1.4vw, 2.6rem);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  color: #084734;
 }

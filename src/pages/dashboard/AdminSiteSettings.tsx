@@ -330,9 +330,9 @@ const AdminSiteSettings = () => {
 
   return (
     <DashboardLayout>
-      <div className="max-w-4xl mx-auto space-y-6">
+      <div className="max-w-4xl space-y-6">
         <div>
-          <h1 className="font-display text-2xl font-bold">Paramètres du site</h1>
+          <h1 className="ms-page-title">Paramètres du site</h1>
           <p className="text-muted-foreground text-sm">Gérez les textes et contenus de la page d'accueil.</p>
         </div>
 

@@ -311,7 +311,7 @@ const SessionRegistrationDialog = ({
           {/* Category */}
           {activity?.category && (
             <Badge variant="secondary" className="text-xs">
-              {activity.category}
+              {({ yoga: "Yoga", pilates: "Pilates", meditation: "Méditation", fitness: "Renforcement", danse: "Danse", sophrologie: "Sophrologie", nutrition: "Nutrition", autre: "Atelier" } as Record<string, string>)[activity.category] || activity.category}
             </Badge>
           )}
 

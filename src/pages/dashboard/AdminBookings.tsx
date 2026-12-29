@@ -890,7 +890,7 @@ const AdminBookings = () => {
         {/* Header */}
         <div className="flex items-center justify-between flex-wrap gap-3">
           <div>
-            <h2 className="font-display text-xl font-bold">Toutes les réservations</h2>
+            <h2 className="ms-page-title">Toutes les réservations</h2>
             <p className="text-muted-foreground text-sm mt-0.5">
               Validez ou refusez les demandes de réservation.
             </p>

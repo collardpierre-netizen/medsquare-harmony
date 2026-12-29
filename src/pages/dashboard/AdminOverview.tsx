@@ -134,9 +134,9 @@ const AdminOverview = ({ embedded = false }: { embedded?: boolean }) => {
   const privEnding = rooms.filter((r) => r.privatized_until && new Date(r.privatized_until) > new Date() && new Date(r.privatized_until).getTime() - Date.now() < 60 * 24 * 3600 * 1000);
 
   const todo = [
-    pending > 0 && { to: "/dashboard/admin/bookings", text: `${pending} réservation${pending > 1 ? "s" : ""} en attente de validation`, dot: "bg-[#D9731A]" },
-    leads.unread > 0 && { to: "/dashboard/admin/practitioners", text: `${leads.unread} demande${leads.unread > 1 ? "s" : ""} de patients pas encore traitée${leads.unread > 1 ? "s" : ""} par les locataires`, dot: "bg-[#D9731A]" },
-    ...packages.map((p) => ({ to: "/dashboard/admin/contracts", text: `Forfait « ${p.package_label} » de ${names[p.practitioner_id] || "un locataire"} : fin le ${longFmt.format(new Date(p.end_date!))}`, dot: "bg-[#D9731A]" })),
+    pending > 0 && { to: "/dashboard/admin/bookings", text: `${pending} réservation${pending > 1 ? "s" : ""} en attente de validation`, dot: "bg-[#C97A35]" },
+    leads.unread > 0 && { to: "/dashboard/admin/practitioners", text: `${leads.unread} demande${leads.unread > 1 ? "s" : ""} de patients pas encore traitée${leads.unread > 1 ? "s" : ""} par les locataires`, dot: "bg-[#C97A35]" },
+    ...packages.map((p) => ({ to: "/dashboard/admin/contracts", text: `Forfait « ${p.package_label} » de ${names[p.practitioner_id] || "un locataire"} : fin le ${longFmt.format(new Date(p.end_date!))}`, dot: "bg-[#C97A35]" })),
     ...privEnding.map((r) => ({ to: "/dashboard/admin/privatizations", text: `${r.name} : privatisation jusqu’au ${longFmt.format(new Date(r.privatized_until!))}`, dot: "bg-[#7FD6A8]" })),
   ].filter(Boolean) as { to: string; text: string; dot: string }[];
 

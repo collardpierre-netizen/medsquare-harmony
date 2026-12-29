@@ -172,9 +172,9 @@ const MyRegistrations = () => {
 
   return (
     <SmartDashboardLayout>
-      <div className="max-w-3xl mx-auto space-y-6">
+      <div className="max-w-3xl space-y-6">
         <div>
-          <h2 className="font-display text-xl font-semibold">Mes inscriptions</h2>
+          <h2 className="ms-page-title">Mes inscriptions</h2>
           <p className="text-sm text-muted-foreground mt-1">
             Retrouvez ici toutes vos inscriptions aux séances d'activités.
           </p>
