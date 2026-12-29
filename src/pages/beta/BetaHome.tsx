@@ -5,6 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import BetaLayout from "@/components/beta/BetaLayout";
 import PractitionerAvatar from "@/components/beta/PractitionerAvatar";
 import { cn } from "@/lib/utils";
+import { HOME_DEFAULTS, HomeContent, nbsp, normalizeHome } from "@/lib/homeContent";
 import {
   NEEDS,
   PresenceBooking,
@@ -90,12 +91,19 @@ const BetaHome = () => {
   const [sessions, setSessions] = useState<UpcomingSession[]>([]);
   const [need, setNeed] = useState("stress");
   const [centrePhotos, setCentrePhotos] = useState<string[]>([]);
+  const [home, setHome] = useState<HomeContent>(HOME_DEFAULTS);
 
   useEffect(() => {
     document.title = "MedSquare — soins, thérapies et cours à Ath";
     fetchPractitioners().then(setPros);
     fetchUpcomingBookings().then(setBookings);
     fetchUpcomingSessions(10).then(setSessions);
+    supabase
+      .from("settings")
+      .select("value")
+      .eq("key", "home_content")
+      .maybeSingle()
+      .then(({ data }) => data?.value && setHome(normalizeHome(data.value)));
     // Vraies photos des espaces (salle d’abord, puis cabinets)
     supabase
       .from("rooms")
@@ -147,10 +155,10 @@ const BetaHome = () => {
               {pros.length ? `${pros.length} praticiens · ` : ""}Meslin-l’Évêque, Ath
             </p>
             <h1 className="font-display font-semibold text-[56px] md:text-[104px] leading-[0.92] tracking-[-0.045em]">
-              Qu’est-ce qui vous amène&nbsp;?
+              {nbsp(home.hero_title)}
             </h1>
             <p className="text-lg md:text-xl leading-relaxed text-[#C9DDD2] max-w-[560px]">
-              Dites-nous ce que vous vivez. On vous montre qui, au centre, peut vous aider, et quand.
+              {home.hero_text}
             </p>
             <div className="flex flex-wrap gap-2.5" role="group" aria-label="Choisir un besoin">
               {HOME_NEEDS.map((id) => {
@@ -226,7 +234,7 @@ const BetaHome = () => {
       <section className="mx-auto max-w-[1320px] px-5 md:px-8 pt-20 pb-10 flex flex-col gap-8">
         <div className="flex flex-wrap justify-between items-end gap-5">
           <h2 className="font-display font-semibold text-[40px] md:text-[64px] leading-none tracking-[-0.04em] text-[#084734] max-w-[760px]">
-            Le corps, la tête, et tout ce qu’il y a entre les deux.
+            {nbsp(home.disciplines_title)}
           </h2>
           <Link to="/orientation" className="font-semibold text-[#084734]">
             Toutes les disciplines →
@@ -250,9 +258,9 @@ const BetaHome = () => {
       <section className="mx-auto max-w-[1320px] px-5 md:px-8 py-12 flex flex-col gap-7">
         <div className="flex flex-wrap justify-between items-end gap-5">
           <div className="flex flex-col gap-2.5">
-            <p className="text-sm font-semibold text-[#084734] tracking-[0.08em] uppercase">Prochainement au centre</p>
+            <p className="text-sm font-semibold text-[#084734] tracking-[0.08em] uppercase">{home.courses_kicker}</p>
             <h2 className="font-display font-semibold text-[36px] md:text-[52px] tracking-[-0.035em] leading-none">
-              Venez pour un soin, revenez pour un cours.
+              {nbsp(home.courses_title)}
             </h2>
           </div>
           <Link to="/activites" className="rounded-full bg-[#084734] text-white px-5 py-3.5 text-[15px] font-semibold">
@@ -291,9 +299,9 @@ const BetaHome = () => {
 
       <section id="centre" className="mx-auto max-w-[1320px] px-5 md:px-8 py-12 grid grid-cols-1 lg:grid-cols-12 gap-4">
         <div className="lg:col-span-5 bg-[#052E21] text-white rounded-[28px] p-8 md:p-9 flex flex-col gap-5">
-          <h2 className="font-display font-semibold text-4xl md:text-[44px] leading-none tracking-[-0.03em]">Un centre à taille humaine, à deux pas d’Ath.</h2>
+          <h2 className="font-display font-semibold text-4xl md:text-[44px] leading-none tracking-[-0.03em]">{nbsp(home.centre_title)}</h2>
           <p className="text-[#C9DDD2] leading-relaxed">
-            25 rue de la Procession, 7822 Meslin-l’Évêque. Grand parking sur place, cabinets de plain-pied, ouvert en soirée et le week-end.
+            {home.centre_text}
           </p>
           <div className="flex gap-2.5 flex-wrap mt-auto">
             <a
@@ -333,12 +341,12 @@ const BetaHome = () => {
       <section className="mx-auto max-w-[1320px] px-5 md:px-8 pt-8 pb-20">
         <div className="bg-[#7FD6A8] text-[#052E21] rounded-[36px] p-8 md:p-12 flex flex-wrap gap-8 items-center justify-between">
           <div className="flex-[1_1_520px] flex flex-col gap-3.5">
-            <p className="text-sm font-semibold tracking-[0.08em] uppercase">Vous êtes praticien&nbsp;?</p>
+            <p className="text-sm font-semibold tracking-[0.08em] uppercase">{nbsp(home.pros_kicker)}</p>
             <h2 className="font-display font-semibold text-4xl md:text-[56px] leading-none tracking-[-0.04em]">
-              Un cabinet dès 7&nbsp;€ de l’heure. Et des patients qui vous trouvent.
+              {nbsp(home.pros_title)}
             </h2>
             <p className="text-[17px] leading-relaxed text-[#0B3326] max-w-[620px]">
-              À l’heure, au forfait ou privatisé. Vos demandes arrivent dans votre cockpit, votre fiche passe sur l’écran de l’accueil.
+              {home.pros_text}
             </p>
           </div>
           <div className="flex flex-col gap-2.5">

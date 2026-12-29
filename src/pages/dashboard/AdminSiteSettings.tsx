@@ -21,6 +21,7 @@ import {
 import { supabase } from "@/integrations/supabase/client";
 import ImageUpload from "@/components/dashboard/ImageUpload";
 import SiteAssetUpload from "@/components/dashboard/SiteAssetUpload";
+import HomeContentSettings from "@/components/dashboard/HomeContentSettings";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 const ICON_OPTIONS = ["Heart", "Users", "Shield", "Clock", "Star", "Zap", "Award", "Smile", "ThumbsUp", "CheckCircle"];
@@ -333,11 +334,12 @@ const AdminSiteSettings = () => {
       <div className="max-w-4xl space-y-6">
         <div>
           <h1 className="ms-page-title">Paramètres du site</h1>
-          <p className="text-muted-foreground text-sm">Réseaux sociaux, vidéo et galerie de la page Le centre, écrans de la salle d’attente.</p>
+          <p className="text-muted-foreground text-sm">Textes de l’accueil, réseaux sociaux, vidéo et galerie de la page Le centre, écrans de la salle d’attente.</p>
         </div>
 
-        <Tabs defaultValue="centre" className="space-y-4">
+        <Tabs defaultValue="accueil" className="space-y-4">
         <TabsList className="flex w-fit">
+            <TabsTrigger value="accueil">Accueil</TabsTrigger>
             <TabsTrigger value="socials">Réseaux</TabsTrigger>
             <TabsTrigger value="centre">Centre</TabsTrigger>
             <TabsTrigger value="widgets" className="flex items-center gap-1"><Tv className="h-3 w-3" />Widgets</TabsTrigger>
@@ -862,6 +864,10 @@ const AdminSiteSettings = () => {
             </Card>
           </TabsContent>
           {/* WIDGETS */}
+          <TabsContent value="accueil">
+            <HomeContentSettings />
+          </TabsContent>
+
           <TabsContent value="widgets">
             <WidgetManager />
           </TabsContent>
