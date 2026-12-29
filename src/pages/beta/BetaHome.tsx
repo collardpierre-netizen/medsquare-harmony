@@ -120,11 +120,21 @@ const BetaHome = () => {
   const seed = useMemo(() => Object.fromEntries(pros.map((p) => [p.id, Math.random()])), [pros]);
   const results = useMemo(() => {
     const list = matchNeed(pros, current).map((p) => ({ p, next: nextPresence(bookings, p.id), r: seed[p.id] ?? Math.random() }));
-    // Ordre aléatoire à chaque visite, en gardant devant ceux qui sont au centre dans les 14 jours
-    const soon = (x: (typeof list)[number]) => !!x.next && +new Date(x.next.start_time) - Date.now() < 14 * 24 * 3600 * 1000;
-    list.sort((a, b) => Number(soon(b)) - Number(soon(a)) || a.r - b.r);
+    // Ordre tiré au hasard à chaque visite, pour tout le monde (plus de priorité figée)
+    list.sort((a, b) => a.r - b.r);
     return list;
   }, [pros, bookings, current, seed]);
+
+  // On montre 3 personnes à la fois et on fait tourner toutes celles qui correspondent
+  const [page, setPage] = useState(0);
+  const pages = Math.max(1, Math.ceil(results.length / 3));
+  useEffect(() => {
+    setPage(0);
+    if (pages < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t = setInterval(() => setPage((x) => (x + 1) % pages), 6000);
+    return () => clearInterval(t);
+  }, [pages, need]);
+  const shown = results.slice(page * 3, page * 3 + 3);
 
   const ticker = useMemo(() => {
     const seen = new Set<string>();
@@ -186,11 +196,22 @@ const BetaHome = () => {
           </div>
 
           <div className="flex-[1_1_420px] min-w-0 bg-[#F6F5F0] text-[#0B1F17] rounded-[32px] p-5 md:p-7 flex flex-col gap-3.5">
-            <div className="flex justify-between items-baseline gap-3">
-              <p className="font-display text-2xl font-semibold text-[#084734] tracking-tight">{current.title}</p>
-              <p className="text-sm text-[#3F5148]">{results.length} au centre</p>
+            <div className="flex justify-between items-start gap-3">
+              <div>
+                <p className="font-display text-2xl font-semibold text-[#084734] tracking-tight leading-tight">
+                  {results.length ? `${results.length} praticien${results.length > 1 ? "s" : ""} pour vous aider` : current.title}
+                </p>
+                <p className="text-sm text-[#3F5148] mt-0.5">{current.label}</p>
+              </div>
+              {pages > 1 && (
+                <div className="flex gap-1.5 pt-2" aria-hidden="true">
+                  {Array.from({ length: pages }, (_, i) => (
+                    <span key={i} className={cn("h-1.5 rounded-full transition-all", i === page ? "w-5 bg-[#084734]" : "w-1.5 bg-[#C9D6CD]")} />
+                  ))}
+                </div>
+              )}
             </div>
-            {results.slice(0, 3).map(({ p, next }) => (
+            {shown.map(({ p, next }) => (
               <Link key={p.id} to={`/praticiens/${p.id}`} className="bg-white rounded-[22px] p-4 flex gap-3.5 items-center hover:shadow-md transition-shadow">
                 <PractitionerAvatar p={p} size={56} />
                 <div className="flex-1 min-w-0">
@@ -207,6 +228,11 @@ const BetaHome = () => {
               <p className="text-[15px] text-[#3F5148] bg-white rounded-[22px] p-4">
                 Personne pour ce besoin pour l’instant. Écrivez-nous, on vous oriente.
               </p>
+            )}
+            {results.length > 3 && (
+              <Link to={`/praticiens?besoin=${need}`} className="text-center text-[15px] font-semibold text-[#084734] underline underline-offset-4">
+                Voir les {results.length}
+              </Link>
             )}
             <Link
               to={`/orientation?besoin=${need}`}
