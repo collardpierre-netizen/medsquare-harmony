@@ -21,6 +21,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import ConsentEmbed from "@/components/legal/ConsentEmbed";
+import { supabase } from "@/integrations/supabase/client";
 import PrivacyNote from "@/components/legal/PrivacyNote";
 import { useToast } from "@/hooks/use-toast";
 
@@ -81,18 +82,27 @@ const Contact = () => {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const form = e.currentTarget;
+    const f = new FormData(form);
     setIsSubmitting(true);
-
-    // Simulate form submission
-    await new Promise((resolve) => setTimeout(resolve, 1000));
-
-    toast({
-      title: "Message envoyé !",
-      description: "Nous vous répondrons dans les plus brefs délais.",
+    const labels: Record<string, string> = { rdv: "Prise de rendez-vous", info: "Demande d'information", espace: "Réservation d'espace", autre: "Autre" };
+    const { error } = await supabase.functions.invoke("rental-inquiry", {
+      body: {
+        kind: "contact",
+        name: f.get("name"),
+        email: f.get("email"),
+        subject: labels[String(f.get("subject") || "")] || "",
+        message: f.get("message"),
+        website: f.get("website"),
+      },
     });
-
     setIsSubmitting(false);
-    (e.target as HTMLFormElement).reset();
+    if (error) {
+      toast({ variant: "destructive", title: "Envoi impossible", description: "Réessayez ou appelez le +32 498 64 41 30." });
+      return;
+    }
+    toast({ title: "Message envoyé !", description: "Nous vous répondrons dans les plus brefs délais." });
+    form.reset();
   };
 
   return (
@@ -132,11 +142,13 @@ const Contact = () => {
             >
               <h2 className="font-display text-2xl font-bold mb-6">Envoyez-nous un message</h2>
               <form onSubmit={handleSubmit} className="space-y-5">
+                <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <Label htmlFor="name">Nom complet</Label>
                     <Input
                       id="name"
+                      name="name"
                       placeholder="Votre nom"
                       required
                       maxLength={100}
@@ -147,6 +159,7 @@ const Contact = () => {
                     <Label htmlFor="email">Email</Label>
                     <Input
                       id="email"
+                      name="email"
                       type="email"
                       placeholder="votre@email.com"
                       required
@@ -158,7 +171,7 @@ const Contact = () => {
 
                 <div>
                   <Label htmlFor="subject">Sujet</Label>
-                  <Select required>
+                  <Select required name="subject">
                     <SelectTrigger className="mt-1.5">
                       <SelectValue placeholder="Choisir un sujet" />
                     </SelectTrigger>
@@ -175,6 +188,7 @@ const Contact = () => {
                   <Label htmlFor="message">Message</Label>
                   <Textarea
                     id="message"
+                    name="message"
                     placeholder="Votre message..."
                     rows={5}
                     required

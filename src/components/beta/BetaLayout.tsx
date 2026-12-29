@@ -8,7 +8,7 @@ const NAV = [
   { to: "/beta/orientation", label: "Trouver un soin" },
   { to: "/beta/praticiens", label: "Praticiens" },
   { to: "/beta/activites", label: "Cours & ateliers" },
-  { to: "/centre", label: "Le centre" },
+  { to: "/beta/centre", label: "Le centre" },
   { to: "/beta/louer", label: "Pour les praticiens" },
 ];
 
@@ -167,7 +167,7 @@ const BetaLayout = ({ children, dark = true, banner = true }: { children: ReactN
               <Link to="/beta/activites" className="hover:text-white">Cours & ateliers</Link>
               <Link to="/beta/louer" className="hover:text-white">Louer un espace</Link>
               <Link to="/beta/login" className="hover:text-white">Espace locataire</Link>
-              <Link to="/contact" className="hover:text-white">Contact</Link>
+              <Link to="/beta/contact" className="hover:text-white">Contact</Link>
             </nav>
           </div>
           <div className="mt-12 pt-6 border-t border-[#1E5C48] flex flex-wrap justify-between gap-3 text-xs text-[#A9C9B8]">

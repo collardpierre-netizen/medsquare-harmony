@@ -304,7 +304,7 @@ const BetaHome = () => {
             >
               Itinéraire
             </a>
-            <Link to="/contact" className="rounded-full border border-[#2C6B55] px-5 py-3 text-[15px]">
+            <Link to="/beta/contact" className="rounded-full border border-[#2C6B55] px-5 py-3 text-[15px]">
               Nous écrire
             </Link>
           </div>

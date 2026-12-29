@@ -4,7 +4,7 @@ import { format } from "date-fns";
 import { fr } from "date-fns/locale";
 import { motion } from "framer-motion";
 import { Calendar, Clock, MapPin, Tag, CheckCircle, XCircle, AlertTriangle, Loader2, ArrowLeft } from "lucide-react";
-import Layout from "@/components/layout/Layout";
+import BetaLayout from "@/components/beta/BetaLayout";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
@@ -92,7 +92,7 @@ const GuestRegistration = () => {
   const room = session?.rooms;
 
   return (
-    <Layout>
+    <BetaLayout dark={false} banner={false}>
       <div className="max-w-lg mx-auto px-4 py-12">
         <Link
           to="/activites"
@@ -253,7 +253,7 @@ const GuestRegistration = () => {
           )}
         </motion.div>
       </div>
-    </Layout>
+    </BetaLayout>
   );
 };
 

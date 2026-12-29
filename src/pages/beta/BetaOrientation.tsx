@@ -111,7 +111,7 @@ const BetaOrientation = () => {
                   <span className="text-sm text-[#3F5148]">{n.hint}</span>
                 </button>
               ))}
-              <Link to="/contact" className="bg-[#DCE8E0] rounded-3xl p-6 min-h-[128px] flex flex-col justify-end gap-2">
+              <Link to="/beta/contact" className="bg-[#DCE8E0] rounded-3xl p-6 min-h-[128px] flex flex-col justify-end gap-2">
                 <span className="font-display text-[22px] font-semibold text-[#084734]">Je ne sais pas trop</span>
                 <span className="text-sm text-[#3F5148]">Écrivez-nous, on vous oriente sans engagement</span>
               </Link>
@@ -167,7 +167,7 @@ const BetaOrientation = () => {
             {results.length === 0 && (
               <p className="text-lg bg-white rounded-3xl p-6">
                 Personne au centre ne correspond exactement pour l’instant.{" "}
-                <Link to="/contact" className="font-semibold text-[#084734] underline">
+                <Link to="/beta/contact" className="font-semibold text-[#084734] underline">
                   Écrivez-nous
                 </Link>
                 , on vous oriente vers la bonne personne.
@@ -203,7 +203,7 @@ const BetaOrientation = () => {
             </div>
             <p className="text-[15px] text-[#3F5148]">
               Pas sûr·e&nbsp;?{" "}
-              <Link to="/contact" className="font-semibold text-[#084734] underline">
+              <Link to="/beta/contact" className="font-semibold text-[#084734] underline">
                 Écrivez-nous
               </Link>
               , on vous oriente.

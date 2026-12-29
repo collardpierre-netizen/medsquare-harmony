@@ -1,9 +1,9 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import Layout from "@/components/layout/Layout";
+import BetaLayout from "@/components/beta/BetaLayout";
 
 const NotFound = () => (
-  <Layout>
+  <BetaLayout dark={false} banner={false}>
     <section className="container mx-auto px-4 py-28 md:py-40 max-w-xl">
       <p className="text-sm text-muted-foreground mb-4">Erreur 404</p>
       <h1 className="font-display font-semibold text-4xl md:text-5xl tracking-tight mb-5">Cette page n'existe pas.</h1>
@@ -15,7 +15,7 @@ const NotFound = () => (
         <Link to="/praticiens"><Button variant="outline" className="rounded-full h-11 px-6">Voir les praticiens</Button></Link>
       </div>
     </section>
-  </Layout>
+  </BetaLayout>
 );
 
 export default NotFound;

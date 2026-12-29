@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import Layout from "@/components/layout/Layout";
+import AuthShell from "@/components/auth/AuthShell";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -36,8 +36,8 @@ const ForgotPassword = () => {
   };
 
   return (
-    <Layout>
-      <section className="py-20 md:py-28 bg-warm min-h-[70vh] flex items-center">
+    <AuthShell>
+      <section className="">
         <div className="container mx-auto px-4">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -45,11 +45,11 @@ const ForgotPassword = () => {
             transition={{ duration: 0.5 }}
             className="max-w-md mx-auto"
           >
-            <div className="bg-card rounded-2xl shadow-lg p-8 border border-border">
+            <div className="">
               {sent ? (
                 <div className="text-center space-y-4">
                   <CheckCircle className="h-12 w-12 text-primary mx-auto" />
-                  <h1 className="font-display text-2xl font-bold">Email envoyé !</h1>
+                  <h1 className="font-display text-4xl font-semibold tracking-[-0.03em] text-[#084734]">Email envoyé !</h1>
                   <p className="text-muted-foreground text-sm">
                     Si un compte existe avec l'adresse <strong>{email}</strong>, vous recevrez un lien pour réinitialiser votre mot de passe.
                   </p>
@@ -63,7 +63,7 @@ const ForgotPassword = () => {
               ) : (
                 <>
                   <div className="text-center mb-8">
-                    <h1 className="font-display text-2xl font-bold mb-2">
+                    <h1 className="font-display text-4xl font-semibold tracking-[-0.03em] text-[#084734] mb-2">
                       Mot de passe oublié
                     </h1>
                     <p className="text-muted-foreground text-sm">
@@ -107,7 +107,7 @@ const ForgotPassword = () => {
           </motion.div>
         </div>
       </section>
-    </Layout>
+    </AuthShell>
   );
 };
 

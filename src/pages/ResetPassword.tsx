@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Link, useNavigate } from "react-router-dom";
-import Layout from "@/components/layout/Layout";
+import AuthShell from "@/components/auth/AuthShell";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -129,8 +129,8 @@ const ResetPassword = () => {
   };
 
   return (
-    <Layout>
-      <section className="py-20 md:py-28 bg-warm min-h-[70vh] flex items-center">
+    <AuthShell>
+      <section className="">
         <div className="container mx-auto px-4">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -138,7 +138,7 @@ const ResetPassword = () => {
             transition={{ duration: 0.5 }}
             className="max-w-md mx-auto"
           >
-            <div className="bg-card rounded-2xl shadow-lg p-8 border border-border">
+            <div className="">
               {checking && !done ? (
                 <div className="flex flex-col items-center justify-center gap-3 py-8">
                   <div className="h-6 w-6 rounded-full border-2 border-primary border-t-transparent animate-spin" />
@@ -149,14 +149,14 @@ const ResetPassword = () => {
               ) : done ? (
                 <div className="text-center space-y-4">
                   <CheckCircle className="h-12 w-12 text-primary mx-auto" />
-                  <h1 className="font-display text-2xl font-bold">Mot de passe modifié</h1>
+                  <h1 className="font-display text-4xl font-semibold tracking-[-0.03em] text-[#084734]">Mot de passe modifié</h1>
                   <p className="text-muted-foreground text-sm">
                     Redirection vers la connexion…
                   </p>
                 </div>
               ) : !isRecovery ? (
                 <div className="text-center space-y-4">
-                  <h1 className="font-display text-2xl font-bold">Lien invalide ou expiré</h1>
+                  <h1 className="font-display text-4xl font-semibold tracking-[-0.03em] text-[#084734]">Lien invalide ou expiré</h1>
                   <p className="text-muted-foreground text-sm">
                     Ce lien de réinitialisation n'est plus valide. Veuillez en demander un nouveau.
                   </p>
@@ -170,7 +170,7 @@ const ResetPassword = () => {
               ) : (
                 <>
                   <div className="text-center mb-8">
-                    <h1 className="font-display text-2xl font-bold mb-2">
+                    <h1 className="font-display text-4xl font-semibold tracking-[-0.03em] text-[#084734] mb-2">
                       Nouveau mot de passe
                     </h1>
                     <p className="text-muted-foreground text-sm">
@@ -232,7 +232,7 @@ const ResetPassword = () => {
           </motion.div>
         </div>
       </section>
-    </Layout>
+    </AuthShell>
   );
 };
 

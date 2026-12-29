@@ -61,6 +61,8 @@ import CookieBanner from "./components/legal/CookieBanner";
 import BetaActivites from "./pages/beta/BetaActivites";
 import BetaActiviteDetail from "./pages/beta/BetaActiviteDetail";
 import BetaPraticiens from "./pages/beta/BetaPraticiens";
+import BetaCentre from "./pages/beta/BetaCentre";
+import BetaContact from "./pages/beta/BetaContact";
 import ScrollToTop from "./components/ScrollToTop";
 
 const queryClient = new QueryClient();
@@ -92,6 +94,8 @@ const App = () => (
             <Route path="/beta/louer" element={<BetaLouer />} />
             <Route path="/beta/activites" element={<BetaActivites />} />
             <Route path="/beta/praticiens" element={<BetaPraticiens />} />
+            <Route path="/beta/centre" element={<BetaCentre />} />
+            <Route path="/beta/contact" element={<BetaContact />} />
             <Route path="/beta/praticiens/:id" element={<PraticienDetail beta />} />
             <Route path="/beta/activites/:id" element={<BetaActiviteDetail />} />
             <Route path="/beta/espaces/:id" element={<BetaEspace />} />

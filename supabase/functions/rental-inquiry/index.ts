@@ -50,6 +50,9 @@ serve(async (req) => {
     const space = String(b.space ?? "").trim().slice(0, 80);
     const formula = String(b.formula ?? "").trim().slice(0, 80);
     const message = String(b.message ?? "").trim().slice(0, 2000);
+    // kind = "contact" : message du formulaire de contact général (même destinataire)
+    const isContact = b.kind === "contact";
+    const subjectLine = String(b.subject ?? "").trim().slice(0, 120);
 
     if (name.length < 2 || !EMAIL_RE.test(email)) return json({ error: "Nom et e-mail requis" }, 400);
 
@@ -57,15 +60,16 @@ serve(async (req) => {
     if (!resendKey) return json({ error: "Envoi indisponible" }, 503);
 
     const html = medsquareEmail({
-      title: "Nouvelle demande de location",
-      preheader: `${name} s'intéresse à un espace MedSquare`,
+      title: isContact ? "Nouveau message de contact" : "Nouvelle demande de location",
+      preheader: isContact ? `${name} vous écrit via le site` : `${name} s'intéresse à un espace MedSquare`,
       content: `
-        <p>Une demande vient d'arriver via la page « Louer un espace ».</p>
+        <p>${isContact ? "Un message vient d'arriver via la page Contact." : "Une demande vient d'arriver via la page « Louer un espace »."}</p>
         ${infoTable(
           infoRow("Nom", esc(name)) +
             (profession ? infoRow("Métier", esc(profession)) : "") +
             infoRow("E-mail", `<a href="mailto:${esc(email)}" style="color:#084734;">${esc(email)}</a>`) +
             (phone ? infoRow("Téléphone", esc(phone)) : "") +
+            (subjectLine ? infoRow("Sujet", esc(subjectLine)) : "") +
             (space ? infoRow("Espace", esc(space)) : "") +
             (formula ? infoRow("Formule", esc(formula)) : ""),
         )}
@@ -81,7 +85,7 @@ serve(async (req) => {
         from: "MedSquare <noreply@medsquare.be>",
         to: [ADMIN_EMAIL],
         reply_to: email,
-        subject: `Location : ${name}${space ? ` · ${space}` : ""}`,
+        subject: isContact ? `Contact : ${name}${subjectLine ? ` · ${subjectLine}` : ""}` : `Location : ${name}${space ? ` · ${space}` : ""}`,
         html,
       }),
     });
