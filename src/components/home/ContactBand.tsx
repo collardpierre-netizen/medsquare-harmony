@@ -22,7 +22,7 @@ const ContactBand = () => {
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-14">
           <div className="lg:col-span-5">
             <p className="text-sm text-muted-foreground mb-4">Venir au centre</p>
-            <h2 className="font-display font-normal text-4xl md:text-5xl leading-[1.05] tracking-tight mb-8 text-balance">
+            <h2 className="font-display font-semibold text-4xl md:text-5xl leading-[1.05] tracking-tight mb-8 text-balance">
               {c.title}
             </h2>
 

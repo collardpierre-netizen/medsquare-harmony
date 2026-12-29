@@ -12,7 +12,7 @@ const TestimonialsSection = () => {
       <div className="container mx-auto px-4">
         <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }} className="text-center mb-16">
           <span className="text-sm text-muted-foreground">{t.badge}</span>
-          <h2 className="font-display text-3xl md:text-4xl font-normal tracking-tight mt-3 mb-4">{t.title}</h2>
+          <h2 className="font-display text-3xl md:text-4xl font-semibold tracking-tight mt-3 mb-4">{t.title}</h2>
         </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">

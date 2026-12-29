@@ -5,6 +5,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import DashboardLayout from "@/components/dashboard/DashboardLayout";
 import ProfileCompletionBanner from "@/components/dashboard/ProfileCompletionBanner";
 import PractitionerNoticeBanner from "@/components/dashboard/PractitionerNoticeBanner";
+import MyShowcaseCard from "@/components/dashboard/MyShowcaseCard";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -135,6 +136,8 @@ const Dashboard = () => {
             Voici un aperçu de votre activité.
           </p>
         </div>
+
+        {!isAdmin && profile?.id && <MyShowcaseCard practitionerId={profile.id} firstName={profile.first_name || ""} />}
 
         {/* Pending bookings alert (admin only: practitioners must not self-approve) */}
         {isAdmin && pendingBookings.length > 0 && (

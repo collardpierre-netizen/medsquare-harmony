@@ -70,7 +70,7 @@ const Espaces = () => {
             <span className="text-sm text-muted-foreground">
               Nos locaux
             </span>
-            <h1 className="font-display text-4xl md:text-5xl font-normal tracking-tight mt-3 mb-6">
+            <h1 className="font-display text-4xl md:text-5xl font-semibold tracking-tight mt-3 mb-6">
               Nos espaces
             </h1>
             <p className="text-muted-foreground text-lg leading-relaxed">

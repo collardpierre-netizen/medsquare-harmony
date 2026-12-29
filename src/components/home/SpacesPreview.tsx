@@ -43,7 +43,7 @@ const SpacesPreview = () => {
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
             <div>
               <p className="text-sm text-muted-foreground mb-4">Les lieux</p>
-              <h2 className="font-display font-normal text-4xl md:text-5xl leading-[1.05] tracking-tight max-w-xl text-balance">
+              <h2 className="font-display font-semibold text-4xl md:text-5xl leading-[1.05] tracking-tight max-w-xl text-balance">
                 Des cabinets au calme, une grande salle lumineuse
               </h2>
             </div>
@@ -116,7 +116,7 @@ const SpacesPreview = () => {
         <div className="container mx-auto px-4 py-16 md:py-20 grid lg:grid-cols-12 gap-8 items-end">
           <div className="lg:col-span-7">
             <p className="text-sm text-primary-foreground/70 mb-4">Vous êtes praticien ?</p>
-            <h2 className="font-display font-normal text-4xl md:text-5xl leading-[1.05] tracking-tight text-balance">
+            <h2 className="font-display font-semibold text-4xl md:text-5xl leading-[1.05] tracking-tight text-balance">
               Installez votre pratique à Medsquare.
             </h2>
           </div>
@@ -126,13 +126,13 @@ const SpacesPreview = () => {
               patients et des confrères de disciplines complémentaires sous le même toit.
             </p>
             <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-              <Link to="/contact">
+              <Link to="/louer#visite">
                 <Button size="lg" variant="secondary" className="h-12 px-6 rounded-full text-[15px]">
                   Visiter le centre
                 </Button>
               </Link>
               <Link
-                to="/espaces"
+                to="/louer"
                 className="group inline-flex items-center gap-1.5 text-[15px] font-medium underline-offset-4 hover:underline"
               >
                 Voir les disponibilités

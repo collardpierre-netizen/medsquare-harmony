@@ -10,6 +10,7 @@ import Centre from "./pages/Centre";
 import Praticiens from "./pages/Praticiens";
 import PraticienDetail from "./pages/PraticienDetail";
 import Espaces from "./pages/Espaces";
+import Louer from "./pages/Louer";
 import EspaceDetail from "./pages/EspaceDetail";
 import Activites from "./pages/Activites";
 import ActiviteDetail from "./pages/ActiviteDetail";
@@ -67,6 +68,7 @@ const App = () => (
             <Route path="/praticiens" element={<Praticiens />} />
             <Route path="/praticiens/:id" element={<PraticienDetail />} />
             <Route path="/espaces" element={<Espaces />} />
+            <Route path="/louer" element={<Louer />} />
             <Route path="/espaces/:id" element={<EspaceDetail />} />
             <Route path="/activites" element={<Activites />} />
             <Route path="/activites/:id" element={<ActiviteDetail />} />

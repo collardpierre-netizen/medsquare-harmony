@@ -78,7 +78,7 @@ const Centre = () => {
             <span className="text-sm text-muted-foreground">
               Notre centre
             </span>
-            <h1 className="font-display text-4xl md:text-5xl font-normal tracking-tight mt-3 mb-6">
+            <h1 className="font-display text-4xl md:text-5xl font-semibold tracking-tight mt-3 mb-6">
               Un lieu de soins pensé pour vous
             </h1>
             <p className="text-muted-foreground text-lg leading-relaxed">
@@ -94,7 +94,7 @@ const Centre = () => {
       <section className="py-20 md:py-28">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
-            <h2 className="font-display text-3xl md:text-4xl font-normal tracking-tight mb-4">Nos valeurs</h2>
+            <h2 className="font-display text-3xl md:text-4xl font-semibold tracking-tight mb-4">Nos valeurs</h2>
             <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
               Trois choses qu'on a voulu bien faire dès le départ.
             </p>
@@ -122,7 +122,7 @@ const Centre = () => {
       <section className="py-20 md:py-28 bg-warm">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
-            <h2 className="font-display text-3xl md:text-4xl font-normal tracking-tight mb-4">Nos espaces</h2>
+            <h2 className="font-display text-3xl md:text-4xl font-semibold tracking-tight mb-4">Nos espaces</h2>
             <p className="text-muted-foreground text-lg">
               Découvrez notre centre en images.
             </p>
@@ -174,7 +174,7 @@ const Centre = () => {
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
             <div className="text-center mb-12">
-              <h2 className="font-display text-3xl md:text-4xl font-normal tracking-tight mb-4">Nous trouver</h2>
+              <h2 className="font-display text-3xl md:text-4xl font-semibold tracking-tight mb-4">Nous trouver</h2>
               <p className="text-muted-foreground text-lg">
                 25 rue de la Procession, 7822 Meslin-l'Évêque
               </p>

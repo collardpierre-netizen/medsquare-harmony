@@ -5,11 +5,12 @@ import WidgetPractitioners from "@/components/widgets/WidgetPractitioners";
 import WidgetActivities from "@/components/widgets/WidgetActivities";
 import WidgetRooms from "@/components/widgets/WidgetRooms";
 import WidgetSchedule from "@/components/widgets/WidgetSchedule";
+import WidgetRental from "@/components/widgets/WidgetRental";
 
 export interface WidgetConfig {
   id: string;
   name: string;
-  type: "practitioners" | "activities" | "rooms" | "schedule";
+  type: "practitioners" | "activities" | "rooms" | "schedule" | "rental";
   template: string;
   settings: {
     autoScroll?: boolean;
@@ -28,6 +29,22 @@ const Widget = () => {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
+    // Widgets prêts à l'emploi, sans configuration dans l'admin (ex. /widget/louer pour Balooh)
+    const builtIn: Record<string, WidgetConfig> = {
+      louer: {
+        id: "louer",
+        name: "Espaces à louer",
+        type: "rental",
+        template: "grid",
+        settings: { autoScroll: true, scrollInterval: 6, maxItems: 4 },
+      },
+    };
+    if (id && builtIn[id]) {
+      setWidget(builtIn[id]);
+      setLoading(false);
+      return;
+    }
+
     const fetchWidget = async () => {
       const { data } = await supabase
         .from("settings")
@@ -62,6 +79,15 @@ const Widget = () => {
     return (
       <div className="h-screen w-screen flex items-center justify-center bg-background">
         <p className="text-muted-foreground">{error || "Widget introuvable"}</p>
+      </div>
+    );
+  }
+
+  // Écran plein cadre (réseau Balooh) : pas d'en-tête ni de marges
+  if (widget.type === "rental") {
+    return (
+      <div className="h-screen w-screen overflow-hidden">
+        <WidgetRental config={widget} />
       </div>
     );
   }

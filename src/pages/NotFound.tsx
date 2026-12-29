@@ -6,7 +6,7 @@ const NotFound = () => (
   <Layout>
     <section className="container mx-auto px-4 py-28 md:py-40 max-w-xl">
       <p className="text-sm text-muted-foreground mb-4">Erreur 404</p>
-      <h1 className="font-display font-normal text-4xl md:text-5xl tracking-tight mb-5">Cette page n'existe pas.</h1>
+      <h1 className="font-display font-semibold text-4xl md:text-5xl tracking-tight mb-5">Cette page n'existe pas.</h1>
       <p className="text-muted-foreground text-lg mb-8">
         Le lien est peut-être ancien ou mal recopié. Repartez de l'accueil ou consultez la liste des praticiens.
       </p>

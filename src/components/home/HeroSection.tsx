@@ -77,8 +77,8 @@ const HeroSection = () => {
               {hero.badge} · Meslin-l'Évêque, Ath
             </p>
 
-            <h1 className="font-display font-normal text-[2.75rem] leading-[1.02] md:text-6xl xl:text-7xl tracking-tight mb-6 text-balance">
-              {hero.title} <em className="text-primary">{hero.titleAccent}</em>
+            <h1 className="font-display font-semibold text-[2.75rem] leading-[1.02] md:text-6xl xl:text-7xl tracking-tight mb-6 text-balance">
+              {hero.title} <span className="text-primary">{hero.titleAccent}</span>
             </h1>
 
             <p className="text-lg text-muted-foreground leading-relaxed max-w-md mb-8">{hero.subtitle}</p>
@@ -102,7 +102,7 @@ const HeroSection = () => {
               {facts.map((f) => (
                 <div key={f.label}>
                   <dt className="sr-only">{f.label}</dt>
-                  <dd className="font-display text-3xl md:text-4xl leading-none">{f.value}</dd>
+                  <dd className="font-display font-semibold text-3xl md:text-4xl leading-none">{f.value}</dd>
                   <dd className="text-xs md:text-sm text-muted-foreground mt-2 leading-snug">{f.label}</dd>
                 </div>
               ))}

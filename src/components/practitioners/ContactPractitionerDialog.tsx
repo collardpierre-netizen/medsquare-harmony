@@ -28,11 +28,11 @@ interface ContactPractitionerDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   practitionerName: string;
-  practitionerEmail: string;
+  practitionerId: string;
 }
 
 const ContactPractitionerDialog = ({
-  open, onOpenChange, practitionerName, practitionerEmail,
+  open, onOpenChange, practitionerName, practitionerId,
 }: ContactPractitionerDialogProps) => {
   const [sending, setSending] = useState(false);
 
@@ -46,8 +46,7 @@ const ContactPractitionerDialog = ({
     try {
       const { data, error } = await supabase.functions.invoke("contact-practitioner", {
         body: {
-          practitioner_email: practitionerEmail,
-          practitioner_name: practitionerName,
+          practitioner_id: practitionerId,
           sender_name: values.name,
           sender_email: values.email,
           sender_phone: values.phone || undefined,

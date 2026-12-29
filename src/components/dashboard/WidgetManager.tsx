@@ -15,6 +15,7 @@ const WIDGET_TYPES = [
   { value: "activities", label: "Activités" },
   { value: "rooms", label: "Espaces / Salles" },
   { value: "schedule", label: "Planning semaine" },
+  { value: "rental", label: "Espaces à louer (écrans Balooh)" },
 ] as const;
 
 const TEMPLATES = [

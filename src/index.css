@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Geist:wght@300..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Geist:wght@300..700&family=Saira:ital,wght@1,300&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,7 +6,7 @@
 
 @layer base {
   :root {
-    --background: 45 20% 97%;
+    --background: 50 22% 95%;
     --foreground: 160 15% 10%;
 
     --card: 0 0% 100%;
@@ -15,17 +15,17 @@
     --popover: 0 0% 100%;
     --popover-foreground: 160 15% 10%;
 
-    --primary: 158 42% 20%;
+    --primary: 162 80% 15%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 42 22% 92%;
-    --secondary-foreground: 160 15% 10%;
+    --secondary: 140 22% 89%;
+    --secondary-foreground: 162 80% 15%;
 
     --muted: 42 18% 93%;
     --muted-foreground: 160 6% 38%;
 
-    --accent: 150 18% 91%;
-    --accent-foreground: 158 42% 18%;
+    --accent: 140 22% 89%;
+    --accent-foreground: 162 80% 15%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 100%;
@@ -38,30 +38,30 @@
 
     --border: 40 12% 86%;
     --input: 40 12% 86%;
-    --ring: 158 42% 20%;
+    --ring: 162 80% 15%;
 
     --radius: 0.5rem;
 
     --sidebar-background: 40 20% 97%;
     --sidebar-foreground: 220 15% 30%;
-    --sidebar-primary: 158 42% 20%;
+    --sidebar-primary: 162 80% 15%;
     --sidebar-primary-foreground: 0 0% 100%;
     --sidebar-accent: 160 25% 93%;
     --sidebar-accent-foreground: 160 90% 14%;
     --sidebar-border: 35 15% 90%;
-    --sidebar-ring: 158 42% 20%;
+    --sidebar-ring: 162 80% 15%;
 
     /* Chart colors */
-    --chart-1: 158 42% 20%;
+    --chart-1: 162 80% 15%;
     --chart-2: 25 95% 53%;
     --chart-3: 200 80% 50%;
     --chart-4: 280 65% 55%;
     --chart-5: 45 93% 47%;
 
     /* Custom tokens */
-    --warm: 42 30% 94%;
-    --sage: 140 22% 72%;
-    --sage-dark: 158 42% 18%;
+    --warm: 0 0% 100%;
+    --sage: 148 51% 67%;
+    --sage-dark: 162 80% 12%;
   }
 
   .dark {
@@ -135,15 +135,21 @@
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Newsreader', Georgia, serif;
-    letter-spacing: -0.015em;
+    font-family: 'Outfit', 'Geist', system-ui, sans-serif;
+    letter-spacing: -0.02em;
   }
 }
 
 @layer utilities {
   .font-display {
-    font-family: 'Newsreader', Georgia, serif;
-    letter-spacing: -0.015em;
+    font-family: 'Outfit', 'Geist', system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  .font-signature {
+    font-family: 'Saira', 'Geist', sans-serif;
+    font-style: italic;
+    font-weight: 300;
   }
 
   .font-body {

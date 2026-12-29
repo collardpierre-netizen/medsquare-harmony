@@ -21,6 +21,7 @@ interface SocialLinks {
 
 interface PractitionerInfoSidebarProps {
   practitioner: {
+    id: string;
     first_name: string;
     last_name: string;
     specialty: string | null;
@@ -74,7 +75,7 @@ const PractitionerInfoSidebar = ({ practitioner, scheduleSlots }: PractitionerIn
         open={showContact}
         onOpenChange={setShowContact}
         practitionerName={practitionerFullName}
-        practitionerEmail={practitioner.contact_email || ""}
+        practitionerId={practitioner.id}
       />
 
       {practitioner.phone && (

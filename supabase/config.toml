@@ -26,3 +26,9 @@ verify_jwt = false
 
 [functions.notify-upcoming-privatization]
 verify_jwt = false
+
+[functions.contact-practitioner]
+verify_jwt = false
+
+[functions.rental-inquiry]
+verify_jwt = false

@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 const navLinks = [
   { label: "Le centre", href: "/centre" },
   { label: "Praticiens", href: "/praticiens" },
-  { label: "Espaces", href: "/espaces" },
+  { label: "Louer un espace", href: "/louer" },
   { label: "Activités", href: "/activites" },
   { label: "Contact", href: "/contact" },
 ];

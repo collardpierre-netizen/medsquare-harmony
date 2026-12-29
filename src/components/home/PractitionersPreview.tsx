@@ -50,7 +50,7 @@ const PractitionersPreview = () => {
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
           <div>
             <p className="text-sm text-muted-foreground mb-4">{total > 0 ? `${total} praticiens` : "L'équipe"}</p>
-            <h2 className="font-display font-normal text-4xl md:text-5xl leading-[1.05] tracking-tight max-w-xl text-balance">
+            <h2 className="font-display font-semibold text-4xl md:text-5xl leading-[1.05] tracking-tight max-w-xl text-balance">
               Ceux qui consultent au centre
             </h2>
           </div>
