@@ -109,7 +109,7 @@ const BetaPraticiens = () => {
           {list.map(({ p, next }) => (
             <Link
               key={p.id}
-              to={`/beta/praticiens/${p.id}`}
+              to={`/praticiens/${p.id}`}
               className="group rounded-[24px] bg-white border border-[#E3E5DE] hover:border-[#084734] transition-colors p-5 flex gap-4 items-start"
             >
               <PractitionerAvatar p={p} size={84} className="shrink-0 rounded-[20px]" />
@@ -137,7 +137,7 @@ const BetaPraticiens = () => {
             <h2 className="font-display text-3xl md:text-4xl font-semibold tracking-[-0.03em] text-[#084734]">Vous ne savez pas vers qui aller ?</h2>
             <p className="mt-2 text-[#3F5148]">Trois questions, et on vous montre les personnes qui peuvent vous aider, avec leurs prochaines dates au centre.</p>
           </div>
-          <Link to="/beta/orientation" className="rounded-full bg-[#084734] text-white px-6 py-3.5 font-semibold inline-flex items-center gap-2">
+          <Link to="/orientation" className="rounded-full bg-[#084734] text-white px-6 py-3.5 font-semibold inline-flex items-center gap-2">
             Me laisser orienter <ArrowRight className="h-4 w-4" />
           </Link>
         </div>

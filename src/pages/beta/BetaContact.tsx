@@ -9,9 +9,9 @@ import { cn } from "@/lib/utils";
 // Contact : on oriente d'abord (patient, praticien, location), puis un vrai formulaire qui arrive dans la boîte du centre.
 
 const TOPICS = [
-  { id: "rdv", label: "Je cherche un praticien", hint: "Les rendez-vous se prennent avec le praticien lui-même.", to: "/beta/orientation", cta: "Trouver la bonne personne" },
-  { id: "espace", label: "Je veux louer un espace", hint: "Disponibilités et tarifs en ligne, visite sur demande.", to: "/beta/louer", cta: "Voir les espaces" },
-  { id: "cours", label: "Un cours ou un atelier", hint: "Inscription en ligne, avec ou sans compte.", to: "/beta/activites", cta: "Voir l’agenda" },
+  { id: "rdv", label: "Je cherche un praticien", hint: "Les rendez-vous se prennent avec le praticien lui-même.", to: "/orientation", cta: "Trouver la bonne personne" },
+  { id: "espace", label: "Je veux louer un espace", hint: "Disponibilités et tarifs en ligne, visite sur demande.", to: "/louer", cta: "Voir les espaces" },
+  { id: "cours", label: "Un cours ou un atelier", hint: "Inscription en ligne, avec ou sans compte.", to: "/activites", cta: "Voir l’agenda" },
   { id: "autre", label: "Autre chose", hint: "Écrivez-nous, on vous répond rapidement.", to: null, cta: null },
 ] as const;
 

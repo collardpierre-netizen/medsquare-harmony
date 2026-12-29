@@ -4,7 +4,6 @@ import { motion } from "framer-motion";
 import { ArrowLeft, CalendarDays, Check, Clock, CreditCard, FileDown, MapPin, Share2 } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
-import Layout from "@/components/layout/Layout";
 import BetaLayout from "@/components/beta/BetaLayout";
 const BetaShell = ({ children }: { children: React.ReactNode }) => (
   <BetaLayout dark={false}>
@@ -87,9 +86,9 @@ interface Collaborator {
 
 const DAYS_ORDER = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"];
 
-const PraticienDetail = ({ beta = false }: { beta?: boolean }) => {
-  const Shell = beta ? BetaShell : Layout;
-  const listUrl = beta ? "/beta/praticiens" : "/praticiens";
+const PraticienDetail = () => {
+  const Shell = BetaShell;
+  const listUrl = "/praticiens";
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const [practitioner, setPractitioner] = useState<PractitionerProfile | null>(null);

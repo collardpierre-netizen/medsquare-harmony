@@ -180,7 +180,7 @@ const BetaEspace = ({ eventMode }: { eventMode?: boolean }) => {
       <BetaLayout>
         <div className="mx-auto max-w-[800px] px-6 py-32 text-center flex flex-col gap-5 items-center">
           <h1 className="font-display text-4xl font-semibold">Cet espace n’existe plus.</h1>
-          <Link to="/beta/louer" className="rounded-full bg-[#084734] text-white px-6 py-3.5 font-semibold">
+          <Link to="/louer" className="rounded-full bg-[#084734] text-white px-6 py-3.5 font-semibold">
             Voir les espaces
           </Link>
         </div>
@@ -396,7 +396,7 @@ const BetaEspace = ({ eventMode }: { eventMode?: boolean }) => {
         <section className="bg-[#052E21] text-white">
           <div className="mx-auto max-w-[1320px] px-5 md:px-8 pt-6 pb-14 flex flex-col gap-6">
             <nav aria-label="Fil d’Ariane" className="text-sm text-[#C9DDD2] flex gap-2">
-              <Link to="/beta/louer">Louer un espace</Link>
+              <Link to="/louer">Louer un espace</Link>
               <span aria-hidden="true">/</span>
               <span>{room.name}</span>
             </nav>
@@ -486,7 +486,7 @@ const BetaEspace = ({ eventMode }: { eventMode?: boolean }) => {
     <BetaLayout>
       <div className="mx-auto max-w-[1320px] px-5 md:px-8 pt-6 pb-20 flex flex-col gap-6">
         <nav aria-label="Fil d’Ariane" className="text-sm text-[#3F5148] flex gap-2">
-          <Link to="/beta/louer">Louer un espace</Link>
+          <Link to="/louer">Louer un espace</Link>
           <span aria-hidden="true">/</span>
           <span>{room.name}</span>
         </nav>
@@ -541,7 +541,7 @@ const BetaEspace = ({ eventMode }: { eventMode?: boolean }) => {
             <h2 className="font-display text-3xl font-semibold tracking-tight">Les autres espaces</h2>
             <div className="grid md:grid-cols-3 gap-4">
               {others.slice(0, 3).map((o) => (
-                <Link key={o.id} to={(o.capacity || 0) >= 20 ? "/beta/salle" : `/beta/espaces/${o.id}`} className="bg-white rounded-3xl overflow-hidden flex flex-col">
+                <Link key={o.id} to={(o.capacity || 0) >= 20 ? "/salle" : `/espaces/${o.id}`} className="bg-white rounded-3xl overflow-hidden flex flex-col">
                   <div className="relative aspect-[16/10] bg-[#DCE8E0]">{o.photos?.[0] && <img src={o.photos[0]} alt={o.name} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />}</div>
                   <div className="p-4 flex justify-between items-baseline gap-2">
                     <span className="font-display text-xl font-semibold">{o.name}</span>

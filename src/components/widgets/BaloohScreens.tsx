@@ -342,7 +342,7 @@ export const ScreenOrientation = () => {
             ))}
           </div>
         </div>
-        <QR url={`${SITE}/beta/orientation`} label="Trouver la bonne personne en 3 questions" />
+        <QR url={`${SITE}/orientation`} label="Trouver la bonne personne en 3 questions" />
       </div>
     </Frame>
   );

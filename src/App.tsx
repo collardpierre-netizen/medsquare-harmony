@@ -5,16 +5,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { AuthProvider } from "@/contexts/AuthContext";
 import ProtectedRoute from "@/components/auth/ProtectedRoute";
-import Index from "./pages/Index";
-import Centre from "./pages/Centre";
-import Praticiens from "./pages/Praticiens";
 import PraticienDetail from "./pages/PraticienDetail";
-import Espaces from "./pages/Espaces";
-import Louer from "./pages/Louer";
-import EspaceDetail from "./pages/EspaceDetail";
-import Activites from "./pages/Activites";
-import ActiviteDetail from "./pages/ActiviteDetail";
-import Contact from "./pages/Contact";
 import Login from "./pages/Login";
 import ForgotPassword from "./pages/ForgotPassword";
 import ResetPassword from "./pages/ResetPassword";
@@ -63,6 +54,7 @@ import BetaActiviteDetail from "./pages/beta/BetaActiviteDetail";
 import BetaPraticiens from "./pages/beta/BetaPraticiens";
 import BetaCentre from "./pages/beta/BetaCentre";
 import BetaContact from "./pages/beta/BetaContact";
+import BetaRedirect from "./components/beta/BetaRedirect";
 import ScrollToTop from "./components/ScrollToTop";
 
 const queryClient = new QueryClient();
@@ -77,36 +69,27 @@ const App = () => (
           <ScrollToTop />
           <Routes>
             {/* Public pages */}
-            <Route path="/" element={<Index />} />
-            <Route path="/centre" element={<Centre />} />
-            <Route path="/praticiens" element={<Praticiens />} />
+            <Route path="/" element={<BetaHome />} />
+            <Route path="/orientation" element={<BetaOrientation />} />
+            <Route path="/centre" element={<BetaCentre />} />
+            <Route path="/praticiens" element={<BetaPraticiens />} />
             <Route path="/praticiens/:id" element={<PraticienDetail />} />
-            <Route path="/espaces" element={<Espaces />} />
-            <Route path="/louer" element={<Louer />} />
-            <Route path="/espaces/:id" element={<EspaceDetail />} />
-            <Route path="/activites" element={<Activites />} />
-            <Route path="/activites/:id" element={<ActiviteDetail />} />
+            <Route path="/louer" element={<BetaLouer />} />
+            <Route path="/espaces" element={<Navigate to="/louer" replace />} />
+            <Route path="/espaces/:id" element={<BetaEspace />} />
+            <Route path="/salle" element={<BetaEspace eventMode />} />
+            <Route path="/activites" element={<BetaActivites />} />
+            <Route path="/activites/:id" element={<BetaActiviteDetail />} />
             <Route path="/mon-inscription" element={<GuestRegistration />} />
             <Route path="/widget/:id" element={<Widget />} />
-            {/* Version bêta de la refonte, en test avant bascule */}
-            <Route path="/beta" element={<BetaHome />} />
-            <Route path="/beta/orientation" element={<BetaOrientation />} />
-            <Route path="/beta/louer" element={<BetaLouer />} />
-            <Route path="/beta/activites" element={<BetaActivites />} />
-            <Route path="/beta/praticiens" element={<BetaPraticiens />} />
-            <Route path="/beta/centre" element={<BetaCentre />} />
-            <Route path="/beta/contact" element={<BetaContact />} />
-            <Route path="/beta/praticiens/:id" element={<PraticienDetail beta />} />
-            <Route path="/beta/activites/:id" element={<BetaActiviteDetail />} />
-            <Route path="/beta/espaces/:id" element={<BetaEspace />} />
-            <Route path="/beta/salle" element={<BetaEspace eventMode />} />
-            <Route path="/contact" element={<Contact />} />
+            {/* Anciennes adresses de la bêta : on renvoie vers la page définitive */}
+            <Route path="/beta" element={<Navigate to="/" replace />} />
+            <Route path="/beta/*" element={<BetaRedirect />} />
+            <Route path="/contact" element={<BetaContact />} />
             <Route path="/login" element={<Login />} />
-            <Route path="/beta/login" element={<Login />} />
             <Route path="/mentions-legales" element={<MentionsLegales />} />
             <Route path="/confidentialite" element={<Confidentialite />} />
             <Route path="/cookies" element={<Cookies />} />
-            <Route path="/beta/dashboard/*" element={<Navigate to="/dashboard" replace />} />
             <Route path="/forgot-password" element={<ForgotPassword />} />
             <Route path="/reset-password" element={<ResetPassword />} />
 

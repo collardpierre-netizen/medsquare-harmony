@@ -288,7 +288,7 @@ const BetaActivites = () => {
                     return (
                       <Link
                         key={s.id}
-                        to={`/beta/activites/${a.id}`}
+                        to={`/activites/${a.id}`}
                         className="rounded-[20px] bg-white border border-[#E3E5DE] hover:border-[#084734] transition-colors p-4 md:p-5 grid grid-cols-[auto_1fr] md:grid-cols-[130px_1fr_auto] gap-x-5 gap-y-3 items-center"
                       >
                         <div className="flex flex-col">
@@ -350,7 +350,7 @@ const BetaActivites = () => {
             <h2 className="font-display text-3xl md:text-4xl font-semibold tracking-[-0.03em]">Vous donnez des cours ?</h2>
             <p className="mt-2 text-[#0B3326]">La salle polyvalente accueille jusqu’à 40 personnes, avec parking. Vos inscriptions se gèrent en ligne.</p>
           </div>
-          <Link to="/beta/salle" className="rounded-full bg-[#052E21] text-white px-6 py-3.5 font-semibold inline-flex items-center gap-2">
+          <Link to="/salle" className="rounded-full bg-[#052E21] text-white px-6 py-3.5 font-semibold inline-flex items-center gap-2">
             Découvrir la salle <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
@@ -390,14 +390,14 @@ const ActivityGrid = ({
           const price = priceOf(a);
           return (
             <article key={a.id} className="rounded-[24px] bg-white border border-[#E3E5DE] overflow-hidden flex flex-col">
-              <Link to={`/beta/activites/${a.id}`} className="relative block aspect-[4/3] bg-[#DCE8E0]">
+              <Link to={`/activites/${a.id}`} className="relative block aspect-[4/3] bg-[#DCE8E0]">
                 <img src={imgOf(a)} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
                 {a.category && a.category !== "autre" && CATS[a.category] && (
                   <span className="absolute left-3 top-3 rounded-full bg-white/95 text-[#084734] px-3 py-1 text-xs font-semibold">{CATS[a.category]}</span>
                 )}
               </Link>
               <div className="p-4 flex flex-col gap-2.5 flex-1">
-                <Link to={`/beta/activites/${a.id}`} className="font-display text-lg font-semibold leading-tight line-clamp-2 min-h-[2.6em] hover:text-[#084734]">
+                <Link to={`/activites/${a.id}`} className="font-display text-lg font-semibold leading-tight line-clamp-2 min-h-[2.6em] hover:text-[#084734]">
                   {base}
                 </Link>
                 {a.profiles && (
@@ -424,7 +424,7 @@ const ActivityGrid = ({
                 {levels.length > 1 && (
                   <div className="flex flex-wrap gap-1.5">
                     {levels.map((l) => (
-                      <Link key={l.id} to={`/beta/activites/${l.id}`} className="rounded-full border border-[#C9D3CC] px-2.5 py-1 text-xs hover:border-[#084734]">
+                      <Link key={l.id} to={`/activites/${l.id}`} className="rounded-full border border-[#C9D3CC] px-2.5 py-1 text-xs hover:border-[#084734]">
                         {l.level}
                       </Link>
                     ))}

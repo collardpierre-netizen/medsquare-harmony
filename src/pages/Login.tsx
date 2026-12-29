@@ -110,7 +110,7 @@ const Login = () => {
       <aside className="relative hidden lg:flex flex-col justify-between bg-[#052E21] text-white p-12 overflow-hidden">
         {roomPhoto && <img src={roomPhoto} alt="" className="absolute inset-0 h-full w-full object-cover opacity-25" />}
         <div className="absolute inset-0 bg-gradient-to-b from-[#052E21]/40 via-[#052E21]/70 to-[#052E21]" />
-        <Link to="/beta" className="relative">
+        <Link to="/" className="relative">
           <img src="/logo-medsquare-white.png" alt="MedSquare" className="h-10 w-auto max-w-none object-contain" />
         </Link>
         <div className="relative flex flex-col gap-5 max-w-[480px]">
@@ -129,10 +129,10 @@ const Login = () => {
 
       <main className="flex flex-col">
         <div className="flex items-center justify-between px-6 md:px-10 h-20">
-          <Link to="/beta" className="lg:hidden">
+          <Link to="/" className="lg:hidden">
             <img src="/logo-medsquare-tight.png" alt="MedSquare" className="h-8 w-auto max-w-none object-contain" />
           </Link>
-          <Link to="/beta" className="ml-auto text-sm text-[#3F5148] hover:text-[#084734]">
+          <Link to="/" className="ml-auto text-sm text-[#3F5148] hover:text-[#084734]">
             ← Retour au site
           </Link>
         </div>

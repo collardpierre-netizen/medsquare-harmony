@@ -333,19 +333,13 @@ const AdminSiteSettings = () => {
       <div className="max-w-4xl space-y-6">
         <div>
           <h1 className="ms-page-title">Paramètres du site</h1>
-          <p className="text-muted-foreground text-sm">Gérez les textes et contenus de la page d'accueil.</p>
+          <p className="text-muted-foreground text-sm">Réseaux sociaux, vidéo et galerie de la page Le centre, écrans de la salle d’attente.</p>
         </div>
 
-        <Tabs defaultValue="hero" className="space-y-4">
-        <TabsList className="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-9 w-full">
-            <TabsTrigger value="hero">Hero</TabsTrigger>
-            <TabsTrigger value="why">Valeurs</TabsTrigger>
-            <TabsTrigger value="testimonials">Témoignages</TabsTrigger>
-            <TabsTrigger value="faq">FAQ</TabsTrigger>
-            <TabsTrigger value="contact">Contact</TabsTrigger>
+        <Tabs defaultValue="centre" className="space-y-4">
+        <TabsList className="flex w-fit">
             <TabsTrigger value="socials">Réseaux</TabsTrigger>
             <TabsTrigger value="centre">Centre</TabsTrigger>
-            <TabsTrigger value="categories">Catégories</TabsTrigger>
             <TabsTrigger value="widgets" className="flex items-center gap-1"><Tv className="h-3 w-3" />Widgets</TabsTrigger>
           </TabsList>
 

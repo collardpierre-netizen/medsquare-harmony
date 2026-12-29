@@ -83,7 +83,7 @@ const PatientHome = () => {
             <>
               <h2 className="font-display text-3xl font-semibold tracking-[-0.03em] leading-tight">Pas de séance prévue pour l’instant.</h2>
               <p className="text-[#C9DDD2]">Yoga, pilates, danse, ateliers : inscrivez-vous en ligne, vous recevez une confirmation et un rappel.</p>
-              <Link to="/beta/activites" className="mt-auto self-start rounded-full bg-[#7FD6A8] text-[#052E21] px-5 py-3 font-semibold inline-flex items-center gap-2">
+              <Link to="/activites" className="mt-auto self-start rounded-full bg-[#7FD6A8] text-[#052E21] px-5 py-3 font-semibold inline-flex items-center gap-2">
                 Voir les cours & ateliers <ArrowRight className="h-4 w-4" />
               </Link>
             </>
@@ -91,7 +91,7 @@ const PatientHome = () => {
         </section>
 
         <section className="lg:col-span-5 flex flex-col gap-4">
-          <Link to="/beta/orientation" className="rounded-[28px] bg-[#7FD6A8] text-[#052E21] p-6 flex flex-col gap-2 group">
+          <Link to="/orientation" className="rounded-[28px] bg-[#7FD6A8] text-[#052E21] p-6 flex flex-col gap-2 group">
             <p className="font-display text-2xl font-semibold tracking-[-0.02em]">Besoin d’un praticien ?</p>
             <p className="text-[#0B3326]">Trois questions, et on vous montre qui peut vous aider, avec ses prochaines dates au centre.</p>
             <span className="mt-1 font-semibold inline-flex items-center gap-1.5">
@@ -120,7 +120,7 @@ const PatientHome = () => {
         <section className="flex flex-col gap-4">
           <div className="flex flex-wrap justify-between items-end gap-3">
             <h2 className="font-display text-2xl md:text-3xl font-semibold tracking-[-0.03em] text-[#084734]">Bientôt au centre</h2>
-            <Link to="/beta/activites" className="font-semibold text-[#084734]">
+            <Link to="/activites" className="font-semibold text-[#084734]">
               Tout l’agenda →
             </Link>
           </div>
@@ -129,7 +129,7 @@ const PatientHome = () => {
               const pl = placesLabel(s);
               const [base, ...lvl] = s.activity!.title.split(" / ");
               return (
-                <Link key={s.id} to={`/beta/activites/${s.activity!.id}`} className="rounded-[22px] bg-white border border-[#E3E5DE] hover:border-[#084734] p-5 flex flex-col gap-1.5 transition-colors">
+                <Link key={s.id} to={`/activites/${s.activity!.id}`} className="rounded-[22px] bg-white border border-[#E3E5DE] hover:border-[#084734] p-5 flex flex-col gap-1.5 transition-colors">
                   <p className="text-sm text-[#3F5148] capitalize">
                     {fmtDay(s.start_time)} · {fmtTime(s.start_time)}
                   </p>

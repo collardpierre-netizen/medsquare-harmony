@@ -70,7 +70,7 @@ const BetaCentre = () => {
               soin, on revient pour un cours.
             </p>
             <div className="flex flex-wrap gap-2.5">
-              <Link to="/beta/praticiens" className="rounded-full bg-[#7FD6A8] text-[#052E21] px-5 py-3.5 font-semibold inline-flex items-center gap-2">
+              <Link to="/praticiens" className="rounded-full bg-[#7FD6A8] text-[#052E21] px-5 py-3.5 font-semibold inline-flex items-center gap-2">
                 Voir les praticiens <ArrowRight className="h-4 w-4" />
               </Link>
               <a href="#venir" className="rounded-full border border-[#2C6B55] px-5 py-3.5 font-semibold hover:bg-[#0D3D2E]">
@@ -106,14 +106,14 @@ const BetaCentre = () => {
             {disciplines.map(({ n, count }) => (
               <Link
                 key={n.id}
-                to={`/beta/praticiens?besoin=${n.id}`}
+                to={`/praticiens?besoin=${n.id}`}
                 className="rounded-full bg-white border border-[#C9D3CC] hover:border-[#084734] px-5 py-3 text-[15px] inline-flex items-center gap-2"
               >
                 {n.label}
                 <span className="rounded-full bg-[#DCE8E0] text-[#084734] text-xs font-semibold px-2 py-0.5">{count}</span>
               </Link>
             ))}
-            <Link to="/beta/activites" className="rounded-full bg-[#084734] text-white px-5 py-3 text-[15px] font-semibold inline-flex items-center gap-2">
+            <Link to="/activites" className="rounded-full bg-[#084734] text-white px-5 py-3 text-[15px] font-semibold inline-flex items-center gap-2">
               Cours & ateliers <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
@@ -123,13 +123,13 @@ const BetaCentre = () => {
       <section className="mx-auto max-w-[1320px] px-5 md:px-8 py-14 flex flex-col gap-6">
         <div className="flex flex-wrap justify-between items-end gap-4">
           <h2 className="font-display text-3xl md:text-5xl font-semibold tracking-[-0.035em] text-[#084734]">Les espaces</h2>
-          <Link to="/beta/louer" className="font-semibold text-[#084734]">
+          <Link to="/louer" className="font-semibold text-[#084734]">
             Louer un espace →
           </Link>
         </div>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {rooms.map((r) => (
-            <Link key={r.id} to={(r.capacity || 0) >= 20 ? "/beta/salle" : `/beta/espaces/${r.id}`} className="group rounded-[24px] bg-white border border-[#E3E5DE] overflow-hidden hover:border-[#084734] transition-colors">
+            <Link key={r.id} to={(r.capacity || 0) >= 20 ? "/salle" : `/espaces/${r.id}`} className="group rounded-[24px] bg-white border border-[#E3E5DE] overflow-hidden hover:border-[#084734] transition-colors">
               <div className="relative aspect-[4/3] bg-[#DCE8E0]">
                 {r.photos?.[0] && <img src={r.photos[0]} alt={r.name} loading="lazy" className="absolute inset-0 h-full w-full object-cover group-hover:scale-[1.02] transition-transform duration-500" />}
               </div>
@@ -182,7 +182,7 @@ const BetaCentre = () => {
             >
               Itinéraire
             </a>
-            <Link to="/beta/contact" className="rounded-full border border-[#2C6B55] px-5 py-3 font-semibold">
+            <Link to="/contact" className="rounded-full border border-[#2C6B55] px-5 py-3 font-semibold">
               Nous écrire
             </Link>
           </div>

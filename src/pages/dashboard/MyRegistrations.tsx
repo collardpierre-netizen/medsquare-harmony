@@ -172,7 +172,7 @@ const MyRegistrations = () => {
             <CheckCircle className="h-8 w-8 text-[#7FD6A8]" />
             <p className="font-display text-2xl font-semibold">Aucune inscription pour le moment.</p>
             <p className="text-[#3F5148]">Yoga, pilates, danse, ateliers : choisissez une séance, vous recevez une confirmation et un rappel.</p>
-            <Link to="/beta/activites" className="mt-1 rounded-full bg-[#084734] text-white px-5 py-3 font-semibold">
+            <Link to="/activites" className="mt-1 rounded-full bg-[#084734] text-white px-5 py-3 font-semibold">
               Voir les cours & ateliers
             </Link>
           </div>

@@ -1,15 +1,16 @@
 import { ReactNode, useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { Menu, X } from "lucide-react";
+import { Facebook, Globe, Instagram, Linkedin, Menu, Twitter, X, Youtube } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
 import { cn } from "@/lib/utils";
 import { openCookieSettings } from "@/lib/consent";
 
 const NAV = [
-  { to: "/beta/orientation", label: "Trouver un soin" },
-  { to: "/beta/praticiens", label: "Praticiens" },
-  { to: "/beta/activites", label: "Cours & ateliers" },
-  { to: "/beta/centre", label: "Le centre" },
-  { to: "/beta/louer", label: "Pour les praticiens" },
+  { to: "/orientation", label: "Trouver un soin" },
+  { to: "/praticiens", label: "Praticiens" },
+  { to: "/activites", label: "Cours & ateliers" },
+  { to: "/centre", label: "Le centre" },
+  { to: "/louer", label: "Pour les praticiens" },
 ];
 
 export const BetaLogo = ({ className, light = true }: { className?: string; light?: boolean }) => (
@@ -20,10 +21,34 @@ export const BetaLogo = ({ className, light = true }: { className?: string; ligh
   />
 );
 
-const BetaLayout = ({ children, dark = true, banner = true }: { children: ReactNode; dark?: boolean; banner?: boolean }) => {
+const SOCIALS = [
+  ["facebook", Facebook, "Facebook"],
+  ["instagram", Instagram, "Instagram"],
+  ["linkedin", Linkedin, "LinkedIn"],
+  ["twitter", Twitter, "X"],
+  ["youtube", Youtube, "YouTube"],
+  ["website", Globe, "Site web"],
+] as const;
+
+// Réseaux sociaux réglés dans Paramètres du site → Réseaux
+const useSocials = () => {
+  const [v, setV] = useState<Record<string, string>>({});
+  useEffect(() => {
+    supabase
+      .from("settings")
+      .select("value")
+      .eq("key", "medsquare_socials")
+      .maybeSingle()
+      .then(({ data }) => data?.value && setV(data.value as Record<string, string>));
+  }, []);
+  return v;
+};
+
+const BetaLayout = ({ children, dark = true, banner = false }: { children: ReactNode; dark?: boolean; banner?: boolean }) => {
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
   const [scrolled, setScrolled] = useState(false);
+  const socials = useSocials();
   useEffect(() => setOpen(false), [pathname]);
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 8);
@@ -53,7 +78,7 @@ const BetaLayout = ({ children, dark = true, banner = true }: { children: ReactN
       )}
       <header className={cn("sticky top-0 z-50 transition-shadow", scrolled && "shadow-[0_6px_24px_rgba(5,46,33,0.12)]", dark ? "bg-[#052E21] text-white" : "bg-white/95 backdrop-blur text-[#0B1F17] border-b border-[#E3E5DE]")}>
         <div className="mx-auto max-w-[1320px] px-5 md:px-8 py-4 flex items-center justify-between gap-4">
-          <Link to="/beta" aria-label="MedSquare, accueil">
+          <Link to="/" aria-label="MedSquare, accueil">
             <BetaLogo light={dark} />
           </Link>
           <nav aria-label="Navigation principale" className="hidden lg:flex items-center gap-1 text-[15px]">
@@ -70,11 +95,11 @@ const BetaLayout = ({ children, dark = true, banner = true }: { children: ReactN
             ))}
           </nav>
           <div className="flex items-center gap-2">
-            <Link to="/beta/login" className={cn("hidden md:inline px-2 py-2.5 text-[15px]", dark ? "text-[#C9DDD2]" : "text-[#3F5148]")}>
+            <Link to="/login" className={cn("hidden md:inline px-2 py-2.5 text-[15px]", dark ? "text-[#C9DDD2]" : "text-[#3F5148]")}>
               Espace locataire
             </Link>
             <Link
-              to="/beta/orientation"
+              to="/orientation"
               className="rounded-full bg-[#7FD6A8] text-[#052E21] px-4 md:px-5 py-2.5 md:py-3 text-[15px] font-semibold whitespace-nowrap"
             >
               <span className="sm:hidden">Rendez-vous</span>
@@ -111,10 +136,10 @@ const BetaLayout = ({ children, dark = true, banner = true }: { children: ReactN
               </NavLink>
             ))}
             <div className="mt-6 flex flex-col gap-3">
-              <Link to="/beta/orientation" className="rounded-full bg-[#7FD6A8] text-[#052E21] py-4 text-center font-semibold">
+              <Link to="/orientation" className="rounded-full bg-[#7FD6A8] text-[#052E21] py-4 text-center font-semibold">
                 Prendre rendez-vous
               </Link>
-              <Link to="/beta/login" className={cn("rounded-full border py-4 text-center font-semibold", dark ? "border-[#2C6B55]" : "border-[#C9D3CC]")}>
+              <Link to="/login" className={cn("rounded-full border py-4 text-center font-semibold", dark ? "border-[#2C6B55]" : "border-[#C9D3CC]")}>
                 Espace locataire
               </Link>
               <a href="tel:+32498644130" className={cn("text-center py-2 text-sm", dark ? "text-[#C9DDD2]" : "text-[#3F5148]")}>
@@ -133,6 +158,15 @@ const BetaLayout = ({ children, dark = true, banner = true }: { children: ReactN
               <p className="text-sm leading-relaxed max-w-[320px]">
                 Centre paramédical pluridisciplinaire à Meslin-l’Évêque (Ath) : cabinets de consultation, salle polyvalente et cours collectifs.
               </p>
+              {SOCIALS.some(([k]) => socials[k]) && (
+                <div className="flex gap-2">
+                  {SOCIALS.filter(([k]) => socials[k]).map(([k, Icon, label]) => (
+                    <a key={k} href={socials[k]} target="_blank" rel="noreferrer" aria-label={label} className="h-10 w-10 rounded-full border border-[#1E5C48] grid place-items-center hover:bg-[#0D3D2E] hover:text-white">
+                      <Icon className="h-4 w-4" />
+                    </a>
+                  ))}
+                </div>
+              )}
             </div>
             <div className="lg:col-span-3 flex flex-col gap-2.5 text-sm">
               <p className="text-[#7FD6A8] font-semibold">Nous trouver</p>
@@ -162,12 +196,12 @@ const BetaLayout = ({ children, dark = true, banner = true }: { children: ReactN
             </div>
             <nav aria-label="Pied de page" className="lg:col-span-2 flex flex-col gap-2.5 text-sm">
               <p className="text-[#7FD6A8] font-semibold">Le site</p>
-              <Link to="/beta/orientation" className="hover:text-white">Trouver un soin</Link>
-              <Link to="/beta/praticiens" className="hover:text-white">Praticiens</Link>
-              <Link to="/beta/activites" className="hover:text-white">Cours & ateliers</Link>
-              <Link to="/beta/louer" className="hover:text-white">Louer un espace</Link>
-              <Link to="/beta/login" className="hover:text-white">Espace locataire</Link>
-              <Link to="/beta/contact" className="hover:text-white">Contact</Link>
+              <Link to="/orientation" className="hover:text-white">Trouver un soin</Link>
+              <Link to="/praticiens" className="hover:text-white">Praticiens</Link>
+              <Link to="/activites" className="hover:text-white">Cours & ateliers</Link>
+              <Link to="/louer" className="hover:text-white">Louer un espace</Link>
+              <Link to="/login" className="hover:text-white">Espace locataire</Link>
+              <Link to="/contact" className="hover:text-white">Contact</Link>
             </nav>
           </div>
           <div className="mt-12 pt-6 border-t border-[#1E5C48] flex flex-wrap justify-between gap-3 text-xs text-[#A9C9B8]">

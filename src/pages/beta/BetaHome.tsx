@@ -29,25 +29,25 @@ const DISCIPLINES = [
     imgs: ["/illustrations/psychologie.webp", "/illustrations/sophrologie.webp", "/illustrations/meditation.webp"],
     title: "Esprit",
     text: "Psychologie, hypnose, deuil, émotions",
-    to: "/beta/orientation?besoin=stress",
+    to: "/orientation?besoin=stress",
   },
   {
     imgs: ["/illustrations/neuropsychologie.webp", "/illustrations/logopedie.webp", "/illustrations/famille.webp"],
     title: "Enfants & famille",
     text: "Neuropsychologie, TDAH, autisme, apprentissages",
-    to: "/beta/orientation?besoin=enfant",
+    to: "/orientation?besoin=enfant",
   },
   {
     imgs: ["/illustrations/massage.webp", "/illustrations/headspa.webp", "/illustrations/podologie.webp", "/illustrations/nutrition.webp"],
     title: "Soins",
     text: "Massage, head spa, pédicure, naturopathie",
-    to: "/beta/orientation?besoin=soin",
+    to: "/orientation?besoin=soin",
   },
   {
     imgs: ["/illustrations/yoga.webp", "/illustrations/pilates.webp", "/illustrations/danse.webp", "/illustrations/fitness.webp"],
     title: "Bouger",
     text: "Yoga, pilates, danse, renforcement",
-    to: "/beta/activites",
+    to: "/activites",
   },
 ];
 
@@ -172,7 +172,7 @@ const BetaHome = () => {
                 );
               })}
             </div>
-            <Link to="/beta/praticiens" className="self-start text-[15px] text-[#C9DDD2] underline underline-offset-4">
+            <Link to="/praticiens" className="self-start text-[15px] text-[#C9DDD2] underline underline-offset-4">
               Ou parcourir tous les praticiens par nom ou discipline
             </Link>
           </div>
@@ -183,7 +183,7 @@ const BetaHome = () => {
               <p className="text-sm text-[#3F5148]">{results.length} au centre</p>
             </div>
             {results.slice(0, 3).map(({ p, next }) => (
-              <Link key={p.id} to={`/beta/praticiens/${p.id}`} className="bg-white rounded-[22px] p-4 flex gap-3.5 items-center hover:shadow-md transition-shadow">
+              <Link key={p.id} to={`/praticiens/${p.id}`} className="bg-white rounded-[22px] p-4 flex gap-3.5 items-center hover:shadow-md transition-shadow">
                 <PractitionerAvatar p={p} size={56} />
                 <div className="flex-1 min-w-0">
                   <p className="font-semibold">{fullName(p)}</p>
@@ -201,7 +201,7 @@ const BetaHome = () => {
               </p>
             )}
             <Link
-              to={`/beta/orientation?besoin=${need}`}
+              to={`/orientation?besoin=${need}`}
               className="mt-auto text-center text-[15px] font-semibold text-[#084734] py-3 border border-[#C9D6CD] rounded-full hover:bg-white"
             >
               Affiner en 3 questions
@@ -228,7 +228,7 @@ const BetaHome = () => {
           <h2 className="font-display font-semibold text-[40px] md:text-[64px] leading-none tracking-[-0.04em] text-[#084734] max-w-[760px]">
             Le corps, la tête, et tout ce qu’il y a entre les deux.
           </h2>
-          <Link to="/beta/orientation" className="font-semibold text-[#084734]">
+          <Link to="/orientation" className="font-semibold text-[#084734]">
             Toutes les disciplines →
           </Link>
         </div>
@@ -255,7 +255,7 @@ const BetaHome = () => {
               Venez pour un soin, revenez pour un cours.
             </h2>
           </div>
-          <Link to="/beta/activites" className="rounded-full bg-[#084734] text-white px-5 py-3.5 text-[15px] font-semibold">
+          <Link to="/activites" className="rounded-full bg-[#084734] text-white px-5 py-3.5 text-[15px] font-semibold">
             Tout l’agenda
           </Link>
         </div>
@@ -263,7 +263,7 @@ const BetaHome = () => {
           {weekCards.map((s) => {
             const pl = placesLabel(s);
             return (
-              <Link key={s.id} to={`/beta/activites/${s.activity!.id}`} className="bg-white rounded-3xl p-5 flex flex-col gap-3 min-h-[190px] hover:shadow-md transition-shadow">
+              <Link key={s.id} to={`/activites/${s.activity!.id}`} className="bg-white rounded-3xl p-5 flex flex-col gap-3 min-h-[190px] hover:shadow-md transition-shadow">
                 <p className="text-sm text-[#3F5148] capitalize">
                   {fmtDay(s.start_time)} · {fmtTime(s.start_time)} – {fmtTime(s.end_time)}
                 </p>
@@ -282,7 +282,7 @@ const BetaHome = () => {
           <div className="bg-[#084734] text-white rounded-3xl p-5 flex flex-col gap-3">
             <p className="font-display text-2xl font-semibold leading-tight">Un lieu pour vos stages et conférences</p>
             <p className="text-sm text-[#C9DDD2]">60 m² lumineux, jusqu’à 50 places assises, parking sur place.</p>
-            <Link to="/beta/salle" className="mt-auto self-start rounded-full bg-[#7FD6A8] text-[#052E21] px-4 py-2.5 text-sm font-semibold">
+            <Link to="/salle" className="mt-auto self-start rounded-full bg-[#7FD6A8] text-[#052E21] px-4 py-2.5 text-sm font-semibold">
               Découvrir la grande salle
             </Link>
           </div>
@@ -304,7 +304,7 @@ const BetaHome = () => {
             >
               Itinéraire
             </a>
-            <Link to="/beta/contact" className="rounded-full border border-[#2C6B55] px-5 py-3 text-[15px]">
+            <Link to="/contact" className="rounded-full border border-[#2C6B55] px-5 py-3 text-[15px]">
               Nous écrire
             </Link>
           </div>
@@ -342,10 +342,10 @@ const BetaHome = () => {
             </p>
           </div>
           <div className="flex flex-col gap-2.5">
-            <Link to="/beta/louer" className="rounded-full bg-[#052E21] text-white px-6 py-4 font-semibold text-center inline-flex items-center gap-2 justify-center">
+            <Link to="/louer" className="rounded-full bg-[#052E21] text-white px-6 py-4 font-semibold text-center inline-flex items-center gap-2 justify-center">
               Voir les espaces <ArrowRight className="h-4 w-4" />
             </Link>
-            <Link to="/beta/louer#visite" className="rounded-full border-[1.5px] border-[#052E21] px-6 py-4 font-semibold text-center">
+            <Link to="/louer#visite" className="rounded-full border-[1.5px] border-[#052E21] px-6 py-4 font-semibold text-center">
               Planifier une visite
             </Link>
           </div>

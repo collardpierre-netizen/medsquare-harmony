@@ -113,7 +113,7 @@ const BetaActiviteDetail = () => {
       <BetaLayout>
         <div className="mx-auto max-w-[700px] px-5 py-24 text-center flex flex-col items-center gap-5">
           <h1 className="font-display text-4xl font-semibold text-[#084734]">Cette activité n’est plus proposée.</h1>
-          <Link to="/beta/activites" className="rounded-full bg-[#084734] text-white px-6 py-3 font-semibold">
+          <Link to="/activites" className="rounded-full bg-[#084734] text-white px-6 py-3 font-semibold">
             Voir les cours & ateliers
           </Link>
         </div>
@@ -168,7 +168,7 @@ const BetaActiviteDetail = () => {
       <section className="bg-[#052E21] text-white">
         <div className="mx-auto max-w-[1320px] px-5 md:px-8 pt-6 pb-12 grid lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-7 flex flex-col gap-5 order-2 lg:order-1">
-            <Link to="/beta/activites" className="inline-flex items-center gap-1.5 text-sm text-[#C9DDD2] hover:text-white w-fit">
+            <Link to="/activites" className="inline-flex items-center gap-1.5 text-sm text-[#C9DDD2] hover:text-white w-fit">
               <ArrowLeft className="h-4 w-4" /> Cours & ateliers
             </Link>
             <div className="flex flex-wrap gap-2">
@@ -176,7 +176,7 @@ const BetaActiviteDetail = () => {
               {level && <span className="rounded-full bg-[#7FD6A8] text-[#052E21] px-3 py-1 text-sm font-semibold">{level}</span>}
             </div>
             <h1 className="font-display text-[42px] md:text-[64px] font-semibold leading-[0.95] tracking-[-0.045em]">{base}</h1>
-            <Link to={`/beta/praticiens/${p.id}`} className="inline-flex items-center gap-3 w-fit group">
+            <Link to={`/praticiens/${p.id}`} className="inline-flex items-center gap-3 w-fit group">
               <PractitionerAvatar p={p} size={48} />
               <span>
                 <span className="block font-semibold group-hover:underline">
@@ -200,7 +200,7 @@ const BetaActiviteDetail = () => {
             </div>
             <div className="flex flex-wrap gap-2.5 pt-1">
               {individual ? (
-                <Link to={`/beta/praticiens/${p.id}#demande`} className="rounded-full bg-[#7FD6A8] text-[#052E21] px-6 py-3.5 font-semibold">
+                <Link to={`/praticiens/${p.id}#demande`} className="rounded-full bg-[#7FD6A8] text-[#052E21] px-6 py-3.5 font-semibold">
                   Demander un rendez-vous
                 </Link>
               ) : nextOpen ? (
@@ -239,7 +239,7 @@ const BetaActiviteDetail = () => {
               </div>
               {sessions.length === 0 ? (
                 <p className="rounded-[20px] bg-white border border-[#E3E5DE] p-6 text-[#3F5148]">
-                  Pas de date prévue pour l’instant. Écrivez à {p.first_name} depuis sa <Link to={`/beta/praticiens/${p.id}#demande`} className="underline">fiche</Link> pour être
+                  Pas de date prévue pour l’instant. Écrivez à {p.first_name} depuis sa <Link to={`/praticiens/${p.id}#demande`} className="underline">fiche</Link> pour être
                   prévenu.
                 </p>
               ) : (

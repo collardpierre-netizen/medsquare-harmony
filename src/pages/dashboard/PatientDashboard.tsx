@@ -20,17 +20,17 @@ const PatientDashboardLayout = ({ children }: { children: ReactNode }) => {
     <div className="min-h-screen bg-[#F6F5F0] text-[#0B1F17] flex flex-col">
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-[#E3E5DE]">
         <div className="mx-auto max-w-[1180px] px-5 md:px-8 h-[72px] flex items-center gap-4">
-          <Link to="/beta" aria-label="MedSquare, accueil" className="shrink-0">
+          <Link to="/" aria-label="MedSquare, accueil" className="shrink-0">
             <img src="/logo-medsquare-tight.png" alt="MedSquare" className="h-8 md:h-9 w-auto object-contain" />
           </Link>
           <nav aria-label="Site" className="hidden md:flex items-center gap-1 text-[15px] ml-4 text-[#3F5148]">
-            <Link to="/beta/orientation" className="px-3 py-2 rounded-full hover:bg-[#F6F5F0]">
+            <Link to="/orientation" className="px-3 py-2 rounded-full hover:bg-[#F6F5F0]">
               Trouver un soin
             </Link>
-            <Link to="/beta/praticiens" className="px-3 py-2 rounded-full hover:bg-[#F6F5F0]">
+            <Link to="/praticiens" className="px-3 py-2 rounded-full hover:bg-[#F6F5F0]">
               Praticiens
             </Link>
-            <Link to="/beta/activites" className="px-3 py-2 rounded-full hover:bg-[#F6F5F0]">
+            <Link to="/activites" className="px-3 py-2 rounded-full hover:bg-[#F6F5F0]">
               Cours & ateliers
             </Link>
           </nav>
@@ -40,7 +40,7 @@ const PatientDashboardLayout = ({ children }: { children: ReactNode }) => {
               type="button"
               onClick={async () => {
                 await signOut();
-                navigate("/beta");
+                navigate("/");
               }}
               className="inline-flex items-center gap-2 rounded-full px-3 py-2 text-sm text-[#3F5148] hover:bg-[#F6F5F0]"
             >
@@ -81,7 +81,7 @@ const PatientDashboardLayout = ({ children }: { children: ReactNode }) => {
             <Link to="/confidentialite" className="hover:text-[#084734]">
               Confidentialité
             </Link>
-            <Link to="/beta/contact" className="hover:text-[#084734]">
+            <Link to="/contact" className="hover:text-[#084734]">
               Contact
             </Link>
           </div>

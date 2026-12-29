@@ -129,7 +129,7 @@ const BetaLouer = () => {
           {list.map(({ room, rentable, free }) => {
             const isSalle = (room.capacity || 0) >= 20;
             return (
-              <Link key={room.id} to={isSalle ? "/beta/salle" : `/beta/espaces/${room.id}`} className="bg-white rounded-[28px] overflow-hidden flex flex-col hover:shadow-lg transition-shadow">
+              <Link key={room.id} to={isSalle ? "/salle" : `/espaces/${room.id}`} className="bg-white rounded-[28px] overflow-hidden flex flex-col hover:shadow-lg transition-shadow">
                 <div className="relative aspect-[4/3] bg-[#DCE8E0]">
                   {room.photos?.[0] && <img src={room.photos[0]} alt={room.name} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />}
                   <span className={cn("absolute left-3.5 top-3.5 rounded-full px-3 py-1.5 text-xs font-semibold", rentable ? "bg-white text-[#084734]" : "bg-[#FBE7D3] text-[#7A3E0A]")}>
