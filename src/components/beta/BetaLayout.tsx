@@ -15,7 +15,7 @@ export const BetaLogo = ({ className, light = true }: { className?: string; ligh
   <img
     src={light ? "/logo-medsquare-white.png" : "/logo-medsquare-tight.png"}
     alt="MedSquare"
-    className={cn("h-9 w-auto", className)}
+    className={cn("h-9 w-auto self-start object-contain object-left", className)}
   />
 );
 
@@ -51,7 +51,7 @@ const BetaLayout = ({ children, dark = true }: { children: ReactNode; dark?: boo
             ))}
           </nav>
           <div className="flex items-center gap-2">
-            <Link to="/login" className={cn("hidden md:inline px-2 py-2.5 text-[15px]", dark ? "text-[#C9DDD2]" : "text-[#3F5148]")}>
+            <Link to="/beta/login" className={cn("hidden md:inline px-2 py-2.5 text-[15px]", dark ? "text-[#C9DDD2]" : "text-[#3F5148]")}>
               Espace locataire
             </Link>
             <Link
@@ -78,7 +78,7 @@ const BetaLayout = ({ children, dark = true }: { children: ReactNode; dark?: boo
                 {n.label}
               </Link>
             ))}
-            <Link to="/login" className="py-3">
+            <Link to="/beta/login" className="py-3">
               Espace locataire
             </Link>
           </nav>
@@ -86,18 +86,54 @@ const BetaLayout = ({ children, dark = true }: { children: ReactNode; dark?: boo
       </header>
       <main>{children}</main>
       <footer className="bg-[#052E21] text-[#C9DDD2]">
-        <div className="mx-auto max-w-[1320px] px-5 md:px-8 py-12 flex flex-wrap gap-8 items-end justify-between">
-          <div className="flex flex-col gap-3">
-            <BetaLogo />
-            <p className="text-sm">25 rue de la Procession · 7822 Meslin-l’Évêque (Ath)</p>
+        <div className="mx-auto max-w-[1320px] px-5 md:px-8 pt-14 pb-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10">
+            <div className="lg:col-span-4 flex flex-col gap-4 items-start">
+              <BetaLogo className="h-10" />
+              <p className="text-sm leading-relaxed max-w-[320px]">
+                Centre paramédical pluridisciplinaire à Meslin-l’Évêque (Ath) : cabinets de consultation, salle polyvalente et cours collectifs.
+              </p>
+            </div>
+            <div className="lg:col-span-3 flex flex-col gap-2.5 text-sm">
+              <p className="text-[#7FD6A8] font-semibold">Nous trouver</p>
+              <p className="leading-relaxed">
+                MedSquare SRL
+                <br />
+                25 rue de la Procession
+                <br />
+                7822 Meslin-l’Évêque (Ath)
+              </p>
+              <a
+                href="https://www.google.com/maps/dir/?api=1&destination=25+rue+de+la+Procession+7822+Meslin-l%27%C3%89v%C3%AAque"
+                target="_blank"
+                rel="noreferrer"
+                className="text-white underline underline-offset-4"
+              >
+                Itinéraire
+              </a>
+            </div>
+            <div className="lg:col-span-3 flex flex-col gap-2.5 text-sm">
+              <p className="text-[#7FD6A8] font-semibold">Contact</p>
+              <a href="tel:+32498644130" className="hover:text-white">+32 498 64 41 30</a>
+              <a href="mailto:medsquare7822@gmail.com" className="hover:text-white break-all">medsquare7822@gmail.com</a>
+              <p className="text-[#7FD6A8] font-semibold mt-3">Horaires</p>
+              <p>Lun – ven · 08h00 – 22h00</p>
+              <p>Sam – dim · 09h00 – 21h00</p>
+            </div>
+            <nav aria-label="Pied de page" className="lg:col-span-2 flex flex-col gap-2.5 text-sm">
+              <p className="text-[#7FD6A8] font-semibold">Le site</p>
+              <Link to="/beta/orientation" className="hover:text-white">Trouver un soin</Link>
+              <Link to="/praticiens" className="hover:text-white">Praticiens</Link>
+              <Link to="/activites" className="hover:text-white">Cours & ateliers</Link>
+              <Link to="/beta/louer" className="hover:text-white">Louer un espace</Link>
+              <Link to="/beta/login" className="hover:text-white">Espace locataire</Link>
+              <Link to="/contact" className="hover:text-white">Contact</Link>
+            </nav>
           </div>
-          <nav aria-label="Pied de page" className="flex flex-wrap gap-6 text-sm">
-            <Link to="/praticiens">Praticiens</Link>
-            <Link to="/activites">Cours</Link>
-            <Link to="/beta/louer">Louer un espace</Link>
-            <Link to="/login">Espace locataire</Link>
-            <Link to="/contact">Contact</Link>
-          </nav>
+          <div className="mt-12 pt-6 border-t border-[#1E5C48] flex flex-wrap justify-between gap-3 text-xs text-[#A9C9B8]">
+            <p>© {new Date().getFullYear()} MedSquare SRL · 25 rue de la Procession, 7822 Meslin-l’Évêque</p>
+            <Link to="/contact" className="hover:text-white">Nous contacter</Link>
+          </div>
         </div>
       </footer>
     </div>

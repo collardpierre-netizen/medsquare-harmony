@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { ReactNode, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, CalendarCheck, FileSignature, Lock, PiggyBank, TrendingUp, Tv, Users } from "lucide-react";
 import SmartDashboardLayout from "@/components/dashboard/SmartDashboardLayout";
@@ -50,7 +50,9 @@ const LINKS = [
   { to: "/dashboard/admin/site-settings", label: "Écrans et widgets", icon: Tv },
 ];
 
-const AdminOverview = () => {
+const Plain = ({ children }: { children: ReactNode }) => <>{children}</>;
+
+const AdminOverview = ({ embedded = false }: { embedded?: boolean }) => {
   const [rooms, setRooms] = useState<Room[]>([]);
   const [bookings, setBookings] = useState<Booking[]>([]);
   const [pending, setPending] = useState(0);
@@ -138,13 +140,18 @@ const AdminOverview = () => {
     ...privEnding.map((r) => ({ to: "/dashboard/admin/privatizations", text: `${r.name} : privatisation jusqu’au ${longFmt.format(new Date(r.privatized_until!))}`, dot: "bg-[#7FD6A8]" })),
   ].filter(Boolean) as { to: string; text: string; dot: string }[];
 
+  const Wrap = embedded ? Plain : SmartDashboardLayout;
   return (
-    <SmartDashboardLayout>
+    <Wrap>
       <div className="max-w-7xl space-y-5">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="text-sm text-muted-foreground">7 prochains jours · espaces à louer à l’heure</p>
-            <h1 className="font-display text-4xl md:text-5xl font-semibold tracking-tight">Vue d’ensemble</h1>
+            {embedded ? (
+              <h2 className="font-display text-4xl md:text-5xl font-semibold tracking-tight">Le centre cette semaine</h2>
+            ) : (
+              <h1 className="font-display text-4xl md:text-5xl font-semibold tracking-tight">Vue d’ensemble</h1>
+            )}
           </div>
           <Link to="/beta" className="rounded-full border border-border bg-card px-4 py-2.5 text-sm font-semibold">
             Voir le site bêta
@@ -262,7 +269,7 @@ const AdminOverview = () => {
           ))}
         </section>
       </div>
-    </SmartDashboardLayout>
+    </Wrap>
   );
 };
 

@@ -1,7 +1,6 @@
-import { useState } from "react";
-import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import Layout from "@/components/layout/Layout";
+import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -21,6 +20,20 @@ const Login = () => {
   const { signIn, signUp } = useAuth();
   const { toast } = useToast();
   const navigate = useNavigate();
+  const [roomPhoto, setRoomPhoto] = useState<string | null>(null);
+
+  useEffect(() => {
+    document.title = "Espace locataire — MedSquare";
+    supabase
+      .from("rooms")
+      .select("photos, capacity")
+      .order("capacity", { ascending: false })
+      .limit(1)
+      .then(({ data }) => {
+        const ph = (data as any[])?.[0]?.photos?.[0];
+        if (ph) setRoomPhoto(ph);
+      });
+  }, []);
 
   const notifyAdminsByEmail = async (firstName: string, lastName: string, email: string) => {
     try {
@@ -93,27 +106,45 @@ const Login = () => {
   };
 
   return (
-    <Layout>
-      <section className="py-20 md:py-28 bg-warm min-h-[70vh] flex items-center">
-        <div className="container mx-auto px-4">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="max-w-md mx-auto"
-          >
-            <div className="bg-card rounded-2xl shadow-lg p-8 border border-border">
-              <div className="text-center mb-8">
-                <h1 className="font-display text-2xl font-bold mb-2">
-                  {isSignUp ? "Créer un compte" : "Espace praticien"}
-                </h1>
-                <p className="text-muted-foreground text-sm">
-                  {isSignUp
-                    ? "Inscrivez-vous pour accéder à votre espace"
-                    : "Connectez-vous pour accéder à votre tableau de bord"}
-                </p>
-              </div>
+    <div className="min-h-screen bg-[#F6F5F0] text-[#0B1F17] grid lg:grid-cols-2">
+      <aside className="relative hidden lg:flex flex-col justify-between bg-[#052E21] text-white p-12 overflow-hidden">
+        {roomPhoto && <img src={roomPhoto} alt="" className="absolute inset-0 h-full w-full object-cover opacity-25" />}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#052E21]/40 via-[#052E21]/70 to-[#052E21]" />
+        <Link to="/beta" className="relative">
+          <img src="/logo-medsquare-white.png" alt="MedSquare" className="h-10 w-auto max-w-none object-contain" />
+        </Link>
+        <div className="relative flex flex-col gap-5 max-w-[480px]">
+          <p className="text-xs font-semibold tracking-[0.08em] uppercase text-[#7FD6A8]">Espace locataire</p>
+          <h1 className="font-display text-5xl font-semibold leading-[0.95] tracking-[-0.04em]">
+            Vos salles, vos patients, vos cours. Au même endroit.
+          </h1>
+          <ul className="flex flex-col gap-2.5 text-[#C9DDD2]">
+            <li>Réservez une salle en quelques clics, le prix s’affiche tout de suite.</li>
+            <li>Retrouvez les demandes de patients reçues via votre fiche.</li>
+            <li>Suivez les inscrits à vos cours et ateliers.</li>
+          </ul>
+        </div>
+        <p className="relative text-sm text-[#A9C9B8]">MedSquare SRL · 25 rue de la Procession, 7822 Meslin-l’Évêque</p>
+      </aside>
 
+      <main className="flex flex-col">
+        <div className="flex items-center justify-between px-6 md:px-10 h-20">
+          <Link to="/beta" className="lg:hidden">
+            <img src="/logo-medsquare-tight.png" alt="MedSquare" className="h-8 w-auto max-w-none object-contain" />
+          </Link>
+          <Link to="/beta" className="ml-auto text-sm text-[#3F5148] hover:text-[#084734]">
+            ← Retour au site
+          </Link>
+        </div>
+        <div className="flex-1 flex items-center justify-center px-6 pb-16">
+          <div className="w-full max-w-[420px]">
+            <h2 className="font-display text-4xl font-semibold tracking-[-0.03em] text-[#084734]">
+              {isSignUp ? "Créer un compte" : "Bon retour."}
+            </h2>
+            <p className="text-[#3F5148] mt-2 mb-8">
+              {isSignUp ? "Inscrivez-vous pour accéder à votre espace." : "Connectez-vous pour accéder à votre tableau de bord."}
+            </p>
+            <div className="[&_input]:h-12 [&_input]:rounded-xl [&_input]:bg-white [&_button[type=submit]]:h-12 [&_button[type=submit]]:rounded-full [&_button[type=submit]]:text-[15px] [&_button[type=submit]]:font-semibold">
               <form onSubmit={handleSubmit} className="space-y-5">
                 {isSignUp && (
                   <>
@@ -247,19 +278,11 @@ const Login = () => {
                 </button>
               </div>
 
-              <div className="mt-6 text-center">
-                <Link
-                  to="/"
-                  className="text-muted-foreground text-sm hover:text-foreground transition-colors"
-                >
-                  ← Retour au site
-                </Link>
-              </div>
             </div>
-          </motion.div>
+          </div>
         </div>
-      </section>
-    </Layout>
+      </main>
+    </div>
   );
 };
 

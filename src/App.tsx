@@ -89,6 +89,8 @@ const App = () => (
             <Route path="/beta/salle" element={<BetaEspace eventMode />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/login" element={<Login />} />
+            <Route path="/beta/login" element={<Login />} />
+            <Route path="/beta/dashboard/*" element={<Navigate to="/dashboard" replace />} />
             <Route path="/forgot-password" element={<ForgotPassword />} />
             <Route path="/reset-password" element={<ResetPassword />} />
 

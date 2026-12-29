@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, SquareParking } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
 import BetaLayout from "@/components/beta/BetaLayout";
 import PractitionerAvatar from "@/components/beta/PractitionerAvatar";
 import { cn } from "@/lib/utils";
@@ -24,11 +25,62 @@ import {
 const HOME_NEEDS = ["stress", "epreuve", "enfant", "bouger", "soin", "pieds"];
 
 const DISCIPLINES = [
-  { img: "/illustrations/psychologie.webp", alt: "Cabinet de consultation lumineux", title: "Esprit", text: "Psychologie, hypnose, deuil, émotions", to: "/beta/orientation?besoin=stress" },
-  { img: "/illustrations/neuropsychologie.webp", alt: "Séance avec des blocs en bois", title: "Enfants & famille", text: "Neuropsychologie, TDAH, autisme, apprentissages", to: "/beta/orientation?besoin=enfant" },
-  { img: "/illustrations/massage.webp", alt: "Massage des épaules", title: "Soins", text: "Massage, head spa, pédicure, naturopathie", to: "/beta/orientation?besoin=soin" },
-  { img: "/illustrations/yoga.webp", alt: "Cours de yoga", title: "Bouger", text: "Yoga, pilates, danse, renforcement", to: "/activites" },
+  {
+    imgs: ["/illustrations/psychologie.webp", "/illustrations/sophrologie.webp", "/illustrations/meditation.webp"],
+    title: "Esprit",
+    text: "Psychologie, hypnose, deuil, émotions",
+    to: "/beta/orientation?besoin=stress",
+  },
+  {
+    imgs: ["/illustrations/neuropsychologie.webp", "/illustrations/logopedie.webp", "/illustrations/famille.webp"],
+    title: "Enfants & famille",
+    text: "Neuropsychologie, TDAH, autisme, apprentissages",
+    to: "/beta/orientation?besoin=enfant",
+  },
+  {
+    imgs: ["/illustrations/massage.webp", "/illustrations/headspa.webp", "/illustrations/podologie.webp", "/illustrations/nutrition.webp"],
+    title: "Soins",
+    text: "Massage, head spa, pédicure, naturopathie",
+    to: "/beta/orientation?besoin=soin",
+  },
+  {
+    imgs: ["/illustrations/yoga.webp", "/illustrations/pilates.webp", "/illustrations/danse.webp", "/illustrations/fitness.webp"],
+    title: "Bouger",
+    text: "Yoga, pilates, danse, renforcement",
+    to: "/activites",
+  },
 ];
+
+// Fondu enchaîné entre plusieurs images ; immobile si l’utilisateur limite les animations.
+const Slideshow = ({ imgs, alt, offset = 0, every = 4500, className }: { imgs: string[]; alt: string; offset?: number; every?: number; className?: string }) => {
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    if (imgs.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let t: ReturnType<typeof setInterval>;
+    const start = setTimeout(() => {
+      setI((x) => (x + 1) % imgs.length);
+      t = setInterval(() => setI((x) => (x + 1) % imgs.length), every);
+    }, every + offset);
+    return () => {
+      clearTimeout(start);
+      clearInterval(t);
+    };
+  }, [imgs.length, every, offset]);
+  return (
+    <>
+      {imgs.map((src, k) => (
+        <img
+          key={src}
+          src={src}
+          alt={k === i ? alt : ""}
+          aria-hidden={k !== i}
+          loading={k === 0 ? "lazy" : undefined}
+          className={cn("absolute inset-0 h-full w-full object-cover transition-opacity duration-1000", k === i ? "opacity-100" : "opacity-0", className)}
+        />
+      ))}
+    </>
+  );
+};
 
 const toneClass = { ok: "bg-[#DCE8E0] text-[#084734]", few: "bg-[#FBE7D3] text-[#7A3E0A]", full: "bg-[#E9EDE6] text-[#3F5148]" };
 
@@ -37,12 +89,22 @@ const BetaHome = () => {
   const [bookings, setBookings] = useState<PresenceBooking[]>([]);
   const [sessions, setSessions] = useState<UpcomingSession[]>([]);
   const [need, setNeed] = useState("stress");
+  const [centrePhotos, setCentrePhotos] = useState<string[]>([]);
 
   useEffect(() => {
     document.title = "MedSquare — soins, thérapies et cours à Ath";
     fetchPractitioners().then(setPros);
     fetchUpcomingBookings().then(setBookings);
     fetchUpcomingSessions(10).then(setSessions);
+    // Vraies photos des espaces (salle d’abord, puis cabinets)
+    supabase
+      .from("rooms")
+      .select("photos, capacity")
+      .order("capacity", { ascending: false })
+      .then(({ data }) => {
+        const all = ((data as any[]) || []).flatMap((r) => (r.photos || []) as string[]);
+        setCentrePhotos(Array.from(new Set(all)).slice(0, 8));
+      });
   }, []);
 
   const current = NEEDS.find((n) => n.id === need)!;
@@ -168,12 +230,14 @@ const BetaHome = () => {
           </Link>
         </div>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          {DISCIPLINES.map((d) => (
+          {DISCIPLINES.map((d, idx) => (
             <Link key={d.title} to={d.to} className="relative block rounded-[28px] overflow-hidden aspect-[3/4] bg-[#DCE8E0] group">
-              <img src={d.img} alt={d.alt} loading="lazy" className="absolute inset-0 h-full w-full object-cover group-hover:scale-[1.03] transition-transform duration-500" />
-              <div className="absolute left-3 right-3 bottom-3 bg-white rounded-[20px] p-4 flex flex-col gap-1">
+              <div className="absolute inset-0 group-hover:scale-[1.03] transition-transform duration-500">
+                <Slideshow imgs={d.imgs} alt={d.title} offset={idx * 1100} />
+              </div>
+              <div className="absolute left-3 right-3 bottom-3 bg-white rounded-[20px] p-4 flex flex-col gap-1 sm:h-[104px]">
                 <p className="font-display text-xl font-semibold text-[#084734]">{d.title}</p>
-                <p className="text-sm text-[#3F5148] hidden sm:block">{d.text}</p>
+                <p className="text-sm text-[#3F5148] hidden sm:block line-clamp-2">{d.text}</p>
               </div>
             </Link>
           ))}
@@ -246,17 +310,20 @@ const BetaHome = () => {
           {[
             [String(pros.length || 15), "praticiens et enseignants", "bg-white"],
             ["22h", "ouvert en semaine", "bg-white"],
-            ["P", "parking gratuit sur place", "bg-[#DCE8E0]"],
+            [<SquareParking key="p" className="h-11 w-11" strokeWidth={1.75} aria-label="Parking" />, "parking gratuit sur place", "bg-[#DCE8E0]"],
             ["7/7", "cours aussi le week-end", "bg-[#DCE8E0]"],
           ].map(([a, b, bg]) => (
-            <div key={b} className={cn("rounded-3xl p-5 flex flex-col justify-between gap-2 min-h-[140px]", bg)}>
+            <div key={b as string} className={cn("rounded-3xl p-5 flex flex-col justify-between gap-2 min-h-[140px]", bg as string)}>
               <p className="font-display text-5xl font-semibold text-[#084734] leading-none">{a}</p>
               <p className="text-sm text-[#3F5148]">{b}</p>
             </div>
           ))}
         </div>
         <div className="lg:col-span-3 rounded-[28px] overflow-hidden min-h-[280px] relative bg-[#DCE8E0]">
-          <img src="/illustrations/atelier.webp" alt="Atelier en cercle dans une salle lumineuse" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+          {centrePhotos.length > 0 ? (
+            <Slideshow imgs={centrePhotos} alt="Les espaces du centre MedSquare" every={5000} />
+          ) : null}
+          <span className="absolute left-3 bottom-3 rounded-full bg-white/90 text-[#052E21] text-xs font-semibold px-3 py-1.5">Photos du centre</span>
         </div>
       </section>
 

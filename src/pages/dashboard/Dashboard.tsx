@@ -7,6 +7,7 @@ import ProfileCompletionBanner from "@/components/dashboard/ProfileCompletionBan
 import PractitionerNoticeBanner from "@/components/dashboard/PractitionerNoticeBanner";
 import MyShowcaseCard from "@/components/dashboard/MyShowcaseCard";
 import TenantCockpit from "@/components/dashboard/TenantCockpit";
+import AdminOverview from "@/pages/dashboard/AdminOverview";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -129,8 +130,10 @@ const Dashboard = () => {
         )}
         {(!isAdmin || demoMode) && <ProfileCompletionBanner demoMode={demoMode} />}
         <PractitionerNoticeBanner />
-        {!isAdmin && profile?.id ? (
+        {profile?.id && (!isAdmin || demoMode) ? (
           <TenantCockpit practitionerId={profile.id} firstName={profile.first_name || ""} />
+        ) : isAdmin ? (
+          <AdminOverview embedded />
         ) : (
           <div>
             <h2 className="font-display text-2xl font-bold">
@@ -230,7 +233,8 @@ const Dashboard = () => {
           </Card>
         )}
 
-        {/* Stats */}
+        {/* Stats (les admins ont la vue d’ensemble au-dessus) */}
+        {!isAdmin && (<>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <Card>
             <CardContent className="flex items-center gap-4 pt-6">
@@ -306,6 +310,7 @@ const Dashboard = () => {
             )}
           </CardContent>
         </Card>
+        </>)}
       </div>
     </DashboardLayout>
   );

@@ -112,7 +112,7 @@ const DashboardLayout = ({ children }: { children: ReactNode }) => {
   const filteredItems = navItems.filter((item) => !item.adminOnly || isAdmin);
 
   return (
-    <div className="min-h-screen flex bg-muted/30">
+    <div className="min-h-screen flex bg-[#F6F5F0]">
       {/* Mobile overlay */}
       {sidebarOpen && (
         <div
@@ -124,23 +124,23 @@ const DashboardLayout = ({ children }: { children: ReactNode }) => {
       {/* Sidebar */}
       <aside
         className={cn(
-          "fixed lg:sticky top-0 left-0 z-50 h-screen w-64 bg-card border-r border-border flex flex-col transition-transform duration-200",
+          "fixed lg:sticky top-0 left-0 z-50 h-screen w-64 bg-[#052E21] text-[#C9DDD2] flex flex-col transition-transform duration-200",
           sidebarOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
         )}
       >
         {/* Logo */}
-        <div className="h-16 flex items-center px-6 border-b border-border">
+        <div className="h-16 flex items-center px-6 border-b border-[#0D3D2E]">
           <Link to="/" className="flex items-center gap-2">
-            <img src="/logo-medsquare.png" alt="Medsquare" className="h-12 w-auto" />
+            <img src="/logo-medsquare-white.png" alt="MedSquare" className="h-8 w-auto max-w-none object-contain" />
           </Link>
         </div>
 
         {/* User info */}
-        <div className="p-4 border-b border-border">
-          <p className="font-semibold text-sm truncate">
+        <div className="px-6 py-4 border-b border-[#0D3D2E]">
+          <p className="font-semibold text-sm text-white truncate">
             {profile?.first_name} {profile?.last_name}
           </p>
-          <p className="text-xs text-muted-foreground truncate">
+          <p className="text-xs text-[#7FD6A8] truncate">
             {isAdmin ? "Administrateur" : "Praticien"}
           </p>
         </div>
@@ -148,7 +148,7 @@ const DashboardLayout = ({ children }: { children: ReactNode }) => {
         {/* Navigation */}
         <nav className="flex-1 p-3 space-y-1 overflow-y-auto">
           {isAdmin && (
-            <p className="px-3 py-2 text-[10px] font-semibold tracking-widest uppercase text-muted-foreground">
+            <p className="px-3 py-2 text-[10px] font-semibold tracking-widest uppercase text-[#7FD6A8]">
               Mon espace
             </p>
           )}
@@ -160,10 +160,10 @@ const DashboardLayout = ({ children }: { children: ReactNode }) => {
                 to={item.href}
                 onClick={() => setSidebarOpen(false)}
                 className={cn(
-                  "flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-colors",
+                  "flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm transition-colors",
                   location.pathname === item.href
-                    ? "bg-primary text-primary-foreground"
-                    : "text-muted-foreground hover:text-foreground hover:bg-accent"
+                    ? "bg-[#7FD6A8] text-[#052E21] font-semibold"
+                    : "text-[#C9DDD2] hover:text-white hover:bg-[#0D3D2E]"
                 )}
               >
                 <item.icon className="h-4 w-4 shrink-0" />
@@ -178,7 +178,7 @@ const DashboardLayout = ({ children }: { children: ReactNode }) => {
 
           {isAdmin && (
             <>
-              <p className="px-3 py-2 mt-4 text-[10px] font-semibold tracking-widest uppercase text-muted-foreground">
+              <p className="px-3 py-2 mt-4 text-[10px] font-semibold tracking-widest uppercase text-[#7FD6A8]">
                 Administration
               </p>
               {filteredItems
@@ -189,10 +189,10 @@ const DashboardLayout = ({ children }: { children: ReactNode }) => {
                     to={item.href}
                     onClick={() => setSidebarOpen(false)}
                     className={cn(
-                      "flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-colors",
+                      "flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm transition-colors",
                       location.pathname === item.href
-                        ? "bg-primary text-primary-foreground"
-                        : "text-muted-foreground hover:text-foreground hover:bg-accent"
+                        ? "bg-[#7FD6A8] text-[#052E21] font-semibold"
+                        : "text-[#C9DDD2] hover:text-white hover:bg-[#0D3D2E]"
                     )}
                   >
                     <item.icon className="h-4 w-4 shrink-0" />
@@ -204,10 +204,10 @@ const DashboardLayout = ({ children }: { children: ReactNode }) => {
         </nav>
 
         {/* Sign out */}
-        <div className="p-3 border-t border-border">
+        <div className="p-3 border-t border-[#0D3D2E]">
           <button
             onClick={handleSignOut}
-            className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-muted-foreground hover:text-foreground hover:bg-accent w-full transition-colors"
+            className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-[#C9DDD2] hover:text-white hover:bg-[#0D3D2E] w-full transition-colors"
           >
             <LogOut className="h-4 w-4" />
             Se déconnecter
@@ -218,14 +218,14 @@ const DashboardLayout = ({ children }: { children: ReactNode }) => {
       {/* Main */}
       <div className="flex-1 flex flex-col min-h-screen">
         {/* Top bar */}
-        <header className="h-16 bg-card border-b border-border flex items-center px-4 lg:px-8 sticky top-0 z-30">
+        <header className="h-16 bg-[#F6F5F0]/95 backdrop-blur border-b border-[#E3E5DE] flex items-center px-4 lg:px-8 sticky top-0 z-30">
           <button
             className="lg:hidden p-2 rounded-md hover:bg-accent mr-3"
             onClick={() => setSidebarOpen(true)}
           >
             <Menu className="h-5 w-5" />
           </button>
-          <h1 className="font-display text-lg font-semibold flex-1">
+          <h1 className="font-display text-xl font-semibold tracking-tight flex-1">
             {filteredItems.find((i) => i.href === location.pathname)?.label || "Dashboard"}
           </h1>
           <NotificationBell />
