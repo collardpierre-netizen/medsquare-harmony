@@ -172,7 +172,7 @@ const BetaHome = () => {
                 );
               })}
             </div>
-            <Link to="/praticiens" className="self-start text-[15px] text-[#C9DDD2] underline underline-offset-4">
+            <Link to="/beta/praticiens" className="self-start text-[15px] text-[#C9DDD2] underline underline-offset-4">
               Ou parcourir tous les praticiens par nom ou discipline
             </Link>
           </div>
@@ -183,7 +183,7 @@ const BetaHome = () => {
               <p className="text-sm text-[#3F5148]">{results.length} au centre</p>
             </div>
             {results.slice(0, 3).map(({ p, next }) => (
-              <Link key={p.id} to={`/praticiens/${p.id}`} className="bg-white rounded-[22px] p-4 flex gap-3.5 items-center hover:shadow-md transition-shadow">
+              <Link key={p.id} to={`/beta/praticiens/${p.id}`} className="bg-white rounded-[22px] p-4 flex gap-3.5 items-center hover:shadow-md transition-shadow">
                 <PractitionerAvatar p={p} size={56} />
                 <div className="flex-1 min-w-0">
                   <p className="font-semibold">{fullName(p)}</p>

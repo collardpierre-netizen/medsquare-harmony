@@ -176,7 +176,7 @@ const BetaActiviteDetail = () => {
               {level && <span className="rounded-full bg-[#7FD6A8] text-[#052E21] px-3 py-1 text-sm font-semibold">{level}</span>}
             </div>
             <h1 className="font-display text-[42px] md:text-[64px] font-semibold leading-[0.95] tracking-[-0.045em]">{base}</h1>
-            <Link to={`/praticiens/${p.id}`} className="inline-flex items-center gap-3 w-fit group">
+            <Link to={`/beta/praticiens/${p.id}`} className="inline-flex items-center gap-3 w-fit group">
               <PractitionerAvatar p={p} size={48} />
               <span>
                 <span className="block font-semibold group-hover:underline">
@@ -200,7 +200,7 @@ const BetaActiviteDetail = () => {
             </div>
             <div className="flex flex-wrap gap-2.5 pt-1">
               {individual ? (
-                <Link to={`/praticiens/${p.id}#demande`} className="rounded-full bg-[#7FD6A8] text-[#052E21] px-6 py-3.5 font-semibold">
+                <Link to={`/beta/praticiens/${p.id}#demande`} className="rounded-full bg-[#7FD6A8] text-[#052E21] px-6 py-3.5 font-semibold">
                   Demander un rendez-vous
                 </Link>
               ) : nextOpen ? (
@@ -239,7 +239,7 @@ const BetaActiviteDetail = () => {
               </div>
               {sessions.length === 0 ? (
                 <p className="rounded-[20px] bg-white border border-[#E3E5DE] p-6 text-[#3F5148]">
-                  Pas de date prévue pour l’instant. Écrivez à {p.first_name} depuis sa <Link to={`/praticiens/${p.id}#demande`} className="underline">fiche</Link> pour être
+                  Pas de date prévue pour l’instant. Écrivez à {p.first_name} depuis sa <Link to={`/beta/praticiens/${p.id}#demande`} className="underline">fiche</Link> pour être
                   prévenu.
                 </p>
               ) : (

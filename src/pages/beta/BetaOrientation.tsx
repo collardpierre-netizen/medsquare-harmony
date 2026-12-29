@@ -195,7 +195,7 @@ const BetaOrientation = () => {
                       <span className="text-sm text-[#3F5148]">Sur rendez-vous, à convenir ensemble</span>
                     )}
                   </div>
-                  <Link to={`/praticiens/${p.id}#demande`} className="mt-auto rounded-full bg-[#084734] text-white py-3.5 text-center font-semibold">
+                  <Link to={`/beta/praticiens/${p.id}#demande`} className="mt-auto rounded-full bg-[#084734] text-white py-3.5 text-center font-semibold">
                     Prendre rendez-vous
                   </Link>
                 </article>

@@ -52,7 +52,7 @@ export const fetchPractitioners = async (): Promise<PublicPractitioner[]> => {
     .order("display_order" as any)
     .order("last_name");
   // Écarte les profils techniques sans nom de famille (ex. comptes de test)
-  return ((data as PublicPractitioner[]) || []).filter((p) => (p.last_name || "").trim().length > 0);
+  return ((data as PublicPractitioner[]) || []).filter((p) => (p.first_name || "").trim().length > 0 && ((p.last_name || "").trim().length > 0 || (p.specialty || "").trim().length > 0));
 };
 
 export interface PresenceBooking {

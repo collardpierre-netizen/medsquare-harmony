@@ -6,7 +6,7 @@ import { openCookieSettings } from "@/lib/consent";
 
 const NAV = [
   { to: "/beta/orientation", label: "Trouver un soin" },
-  { to: "/praticiens", label: "Praticiens" },
+  { to: "/beta/praticiens", label: "Praticiens" },
   { to: "/beta/activites", label: "Cours & ateliers" },
   { to: "/centre", label: "Le centre" },
   { to: "/beta/louer", label: "Pour les praticiens" },
@@ -163,7 +163,7 @@ const BetaLayout = ({ children, dark = true, banner = true }: { children: ReactN
             <nav aria-label="Pied de page" className="lg:col-span-2 flex flex-col gap-2.5 text-sm">
               <p className="text-[#7FD6A8] font-semibold">Le site</p>
               <Link to="/beta/orientation" className="hover:text-white">Trouver un soin</Link>
-              <Link to="/praticiens" className="hover:text-white">Praticiens</Link>
+              <Link to="/beta/praticiens" className="hover:text-white">Praticiens</Link>
               <Link to="/beta/activites" className="hover:text-white">Cours & ateliers</Link>
               <Link to="/beta/louer" className="hover:text-white">Louer un espace</Link>
               <Link to="/beta/login" className="hover:text-white">Espace locataire</Link>

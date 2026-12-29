@@ -60,6 +60,7 @@ import { MentionsLegales, Confidentialite, Cookies } from "./pages/Legal";
 import CookieBanner from "./components/legal/CookieBanner";
 import BetaActivites from "./pages/beta/BetaActivites";
 import BetaActiviteDetail from "./pages/beta/BetaActiviteDetail";
+import BetaPraticiens from "./pages/beta/BetaPraticiens";
 import ScrollToTop from "./components/ScrollToTop";
 
 const queryClient = new QueryClient();
@@ -90,6 +91,8 @@ const App = () => (
             <Route path="/beta/orientation" element={<BetaOrientation />} />
             <Route path="/beta/louer" element={<BetaLouer />} />
             <Route path="/beta/activites" element={<BetaActivites />} />
+            <Route path="/beta/praticiens" element={<BetaPraticiens />} />
+            <Route path="/beta/praticiens/:id" element={<PraticienDetail beta />} />
             <Route path="/beta/activites/:id" element={<BetaActiviteDetail />} />
             <Route path="/beta/espaces/:id" element={<BetaEspace />} />
             <Route path="/beta/salle" element={<BetaEspace eventMode />} />

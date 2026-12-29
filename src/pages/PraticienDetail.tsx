@@ -5,6 +5,12 @@ import { ArrowLeft, CalendarDays, Check, Clock, CreditCard, FileDown, MapPin, Sh
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import Layout from "@/components/layout/Layout";
+import BetaLayout from "@/components/beta/BetaLayout";
+const BetaShell = ({ children }: { children: React.ReactNode }) => (
+  <BetaLayout dark={false}>
+    <div className="[&_.container]:max-w-[1320px] [&_.container]:px-5 md:[&_.container]:px-8">{children}</div>
+  </BetaLayout>
+);
 import { Button } from "@/components/ui/button";
 import PractitionerActivities from "@/components/practitioners/PractitionerActivities";
 import PractitionerRequestCard from "@/components/practitioners/detail/PractitionerRequestCard";
@@ -81,7 +87,9 @@ interface Collaborator {
 
 const DAYS_ORDER = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"];
 
-const PraticienDetail = () => {
+const PraticienDetail = ({ beta = false }: { beta?: boolean }) => {
+  const Shell = beta ? BetaShell : Layout;
+  const listUrl = beta ? "/beta/praticiens" : "/praticiens";
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const [practitioner, setPractitioner] = useState<PractitionerProfile | null>(null);
@@ -286,24 +294,24 @@ const PraticienDetail = () => {
 
   if (loading) {
     return (
-      <Layout>
+      <Shell>
         <div className="flex items-center justify-center min-h-[60vh]">
           <div className="h-8 w-8 rounded-full border-2 border-primary border-t-transparent animate-spin" />
         </div>
-      </Layout>
+      </Shell>
     );
   }
 
   if (notFound || !practitioner) {
     return (
-      <Layout>
+      <Shell>
         <div className="flex items-center justify-center min-h-[60vh] text-center">
           <div>
             <h1 className="font-display text-3xl font-bold mb-4">Praticien introuvable</h1>
-            <Link to="/praticiens"><Button>Retour aux praticiens</Button></Link>
+            <Link to={listUrl}><Button>Retour aux praticiens</Button></Link>
           </div>
         </div>
-      </Layout>
+      </Shell>
     );
   }
 
@@ -358,12 +366,12 @@ const PraticienDetail = () => {
   };
 
   return (
-    <Layout>
+    <Shell>
       {/* En-tête vitrine */}
       <section className="border-b border-border/70">
         <div className="container mx-auto px-4 pt-6 pb-10 md:pb-14 print:py-2">
           <Link
-            to="/praticiens"
+            to={listUrl}
             className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors mb-6 print:hidden"
           >
             <ArrowLeft className="h-4 w-4" />
@@ -468,7 +476,7 @@ const PraticienDetail = () => {
             <section id="a-propos" className="scroll-mt-36">
               <h2 className="font-display text-3xl font-semibold mb-4">À propos</h2>
               {practitioner.bio ? (
-                <p className="text-lg leading-relaxed text-foreground/85 whitespace-pre-line max-w-3xl">{practitioner.bio}</p>
+                <p className="text-lg leading-relaxed text-foreground/85 whitespace-pre-line max-w-3xl [overflow-wrap:anywhere]">{practitioner.bio}</p>
               ) : (
                 <p className="text-muted-foreground">
                   {practitioner.first_name} consulte à MedSquare{practitioner.specialty ? ` en ${practitioner.specialty.toLowerCase()}` : ""}. Écrivez-lui pour en savoir plus sur sa pratique.
@@ -574,7 +582,7 @@ const PraticienDetail = () => {
           <div className="container mx-auto px-4 py-14 md:py-16">
             <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-8">
               <h2 className="font-display text-3xl md:text-4xl font-semibold tracking-tight">Aussi à MedSquare</h2>
-              <Link to="/praticiens" className="text-sm font-semibold text-primary hover:underline">Les {totalActive} praticiens du centre</Link>
+              <Link to={listUrl} className="text-sm font-semibold text-primary hover:underline">Les {totalActive} praticiens du centre</Link>
             </div>
             <ul className="grid grid-cols-2 md:grid-cols-4 gap-5">
               {others.map((o) => (
@@ -625,7 +633,7 @@ const PraticienDetail = () => {
           price: a.price, is_free: a.is_free, max_participants: a.max_participants, category: a.category,
         }))}
       />
-    </Layout>
+    </Shell>
   );
 };
 
