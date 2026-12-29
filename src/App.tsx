@@ -55,6 +55,7 @@ import BetaLouer from "./pages/beta/BetaLouer";
 import BetaEspace from "./pages/beta/BetaEspace";
 import AdminOverview from "./pages/dashboard/AdminOverview";
 import Leads from "./pages/dashboard/Leads";
+import BookingGrid from "./pages/dashboard/BookingGrid";
 import ScrollToTop from "./components/ScrollToTop";
 
 const queryClient = new QueryClient();
@@ -111,6 +112,7 @@ const App = () => (
 
             {/* Protected admin pages */}
             <Route path="/dashboard/admin/overview" element={<ProtectedRoute requireAdmin><AdminOverview /></ProtectedRoute>} />
+            <Route path="/dashboard/reserver" element={<ProtectedRoute allowedRoles={["practitioner"]}><BookingGrid /></ProtectedRoute>} />
             <Route path="/dashboard/demandes" element={<ProtectedRoute allowedRoles={["practitioner"]}><Leads /></ProtectedRoute>} />
             <Route path="/dashboard/admin/practitioners" element={<ProtectedRoute requireAdmin><AdminPractitioners /></ProtectedRoute>} />
             <Route path="/dashboard/admin/rooms" element={<ProtectedRoute requireAdmin><AdminRooms /></ProtectedRoute>} />

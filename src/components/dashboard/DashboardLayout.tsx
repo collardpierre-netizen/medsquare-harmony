@@ -26,7 +26,7 @@ import {
   Lock,
   FileSignature,
   Megaphone,
-  Tags, Inbox, Gauge } from "lucide-react";
+  Tags, Inbox, Gauge, LayoutGrid } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
 import NotificationBell from "./NotificationBell";
@@ -43,6 +43,7 @@ interface NavItem {
 
 const navItems: NavItem[] = [
   { label: "Tableau de bord", href: "/dashboard", icon: LayoutDashboard },
+  { label: "Réserver une salle", href: "/dashboard/reserver", icon: LayoutGrid },
   { label: "Mes demandes", href: "/dashboard/demandes", icon: Inbox },
   { label: "Mon profil", href: "/dashboard/profile", icon: User },
   { label: "Réservations", href: "/dashboard/bookings", icon: CalendarDays },

@@ -340,8 +340,43 @@ export const ScreenWeek = ({ d }: { d: ScreenData }) => {
 };
 
 // ---------- Infos pratiques ----------
+// Météo à Meslin-l’Évêque (Open-Meteo, gratuit, sans clé), rafraîchie toutes les 30 minutes
+const WMO: [number[], string][] = [
+  [[0], "Ciel dégagé"], [[1, 2], "Peu nuageux"], [[3], "Couvert"], [[45, 48], "Brouillard"],
+  [[51, 53, 55, 56, 57], "Bruine"], [[61, 63, 65, 66, 67, 80, 81, 82], "Pluie"],
+  [[71, 73, 75, 77, 85, 86], "Neige"], [[95, 96, 99], "Orage"],
+];
+const useWeather = () => {
+  const [w, setW] = useState<{ t: number; label: string; max: number; min: number } | null>(null);
+  useEffect(() => {
+    let alive = true;
+    const load = () =>
+      fetch("https://api.open-meteo.com/v1/forecast?latitude=50.65&longitude=3.84&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=Europe%2FBrussels&forecast_days=1")
+        .then((r) => (r.ok ? r.json() : null))
+        .then((j) => {
+          if (!alive || !j?.current) return;
+          const code = j.current.weather_code;
+          setW({
+            t: Math.round(j.current.temperature_2m),
+            label: WMO.find(([c]) => c.includes(code))?.[1] || "",
+            max: Math.round(j.daily?.temperature_2m_max?.[0]),
+            min: Math.round(j.daily?.temperature_2m_min?.[0]),
+          });
+        })
+        .catch(() => {});
+    load();
+    const t = setInterval(load, 30 * 60 * 1000);
+    return () => {
+      alive = false;
+      clearInterval(t);
+    };
+  }, []);
+  return w;
+};
+
 export const ScreenInfos = () => {
   const now = useNow(10000);
+  const weather = useWeather();
   const hh = new Intl.DateTimeFormat("fr-BE", { hour: "2-digit", minute: "2-digit" }).format(now);
   const day = new Intl.DateTimeFormat("fr-BE", { weekday: "long", day: "numeric", month: "long" }).format(now);
   const infos = [
@@ -351,11 +386,20 @@ export const ScreenInfos = () => {
     ["Une question ?", "Demandez à votre praticien ou écrivez-nous via le site."],
   ];
   return (
-    <Frame note="Heure en direct">
+    <Frame note={weather ? "Heure et météo en direct" : "Heure en direct"}>
       <div className="absolute inset-0 px-[4.4vw] pt-[4.4vw] pb-[8vw] flex gap-[3vw]">
         <div className="w-[32vw] flex flex-col justify-center gap-[0.9vw]">
           <p className="font-display text-[11.7vw] font-semibold leading-[0.9] tracking-[-0.05em] tabular-nums">{hh}</p>
           <p className="text-[2.2vw] text-[#C9DDD2] capitalize">{day}</p>
+          {weather && (
+            <p className="mt-[1.2vw] flex items-baseline gap-[1vw]">
+              <span className="font-display text-[4.4vw] font-semibold text-[#7FD6A8] leading-none">{weather.t}°</span>
+              <span className="text-[1.8vw] text-[#C9DDD2]">
+                {weather.label}
+                {Number.isFinite(weather.max) ? ` · ${weather.min}° / ${weather.max}°` : ""}
+              </span>
+            </p>
+          )}
         </div>
         <div className="flex-1 grid grid-cols-2 gap-[1.1vw] content-center">
           {infos.map(([a, b]) => (
