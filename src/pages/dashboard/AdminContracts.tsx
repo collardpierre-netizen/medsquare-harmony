@@ -240,7 +240,7 @@ const AdminContracts = () => {
                     <TableHead>Praticien</TableHead>
                     <TableHead>Salle</TableHead>
                     <TableHead>Forfait</TableHead>
-                    <TableHead className="text-right">Mensuel HTVA</TableHead>
+                    <TableHead className="text-right">Mensuel TTC</TableHead>
                     <TableHead>Validité</TableHead>
                     <TableHead>Statut</TableHead>
                     <TableHead className="w-[100px]"></TableHead>
@@ -372,7 +372,7 @@ const AdminContracts = () => {
                       <SelectContent>
                         {selectedRoom.pricing.map((it) => (
                           <SelectItem key={it.label} value={it.label}>
-                            {it.label} — {it.price} € HTVA
+                            {it.label} — {it.price} € TTC
                           </SelectItem>
                         ))}
                       </SelectContent>
@@ -396,7 +396,7 @@ const AdminContracts = () => {
                     />
                   </div>
                   <div className="space-y-1.5">
-                    <Label>Montant mensuel HTVA (€)</Label>
+                    <Label>Montant mensuel TTC (€)</Label>
                     <Input
                       type="number"
                       step="0.01"
@@ -410,7 +410,7 @@ const AdminContracts = () => {
               {editing.source === "grid" && editing.package_label && (
                 <div className="rounded-md border bg-muted/30 p-3 text-sm">
                   <span className="text-muted-foreground">Sélection :</span>{" "}
-                  <strong>{editing.package_label}</strong> — {editing.monthly_fee} € HTVA / mois
+                  <strong>{editing.package_label}</strong> — {editing.monthly_fee} € TTC / mois
                 </div>
               )}
 

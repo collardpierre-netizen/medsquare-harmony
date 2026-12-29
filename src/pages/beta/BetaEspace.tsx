@@ -209,7 +209,7 @@ const BetaEspace = ({ eventMode }: { eventMode?: boolean }) => {
     room.surface_area && ["Surface", `${room.surface_area} m²`],
     room.floor && ["Niveau", room.floor === "RDC" ? "Rez-de-chaussée" : `${room.floor} étage`],
     room.capacity && [isEvent ? "Cours collectif" : "Capacité", `${room.capacity} personnes`],
-    room.hourly_rate && ["À partir de", `${room.hourly_rate} €/h HTVA`],
+    room.hourly_rate && ["À partir de", `${room.hourly_rate} €/h TTC`],
   ].filter(Boolean) as string[][];
 
   const gallery = (
@@ -285,7 +285,7 @@ const BetaEspace = ({ eventMode }: { eventMode?: boolean }) => {
   const prices = (
     <section className="bg-white rounded-[28px] p-6 flex flex-col gap-4">
       <h2 className="font-display text-[28px] font-semibold tracking-tight">Tarifs</h2>
-      <p className="text-[15px] text-[#3F5148] -mt-2">Plus vous venez, moins l’heure coûte. Prix HTVA.</p>
+      <p className="text-[15px] text-[#3F5148] -mt-2">Plus vous venez, moins l’heure coûte. Prix TTC : MedSquare n’est pas assujettie à la TVA.</p>
       <div className="flex gap-2 flex-wrap" role="group" aria-label="Formules">
         {tabs.map((t) => (
           <button
@@ -471,7 +471,7 @@ const BetaEspace = ({ eventMode }: { eventMode?: boolean }) => {
                     </button>
                   </div>
                   <p className="font-display text-5xl font-semibold text-[#7FD6A8] leading-none">{hours * room.hourly_rate} €</p>
-                  <p className="text-[13px] text-[#C9DDD2]">HTVA, hors options. Tarif journée sur demande.</p>
+                  <p className="text-[13px] text-[#C9DDD2]">TTC, hors options. Tarif journée sur demande.</p>
                 </div>
               )}
             </div>

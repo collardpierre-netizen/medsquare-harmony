@@ -1,8 +1,9 @@
-// Écrans plein cadre 16:9 pour la salle d’attente (réseau Balooh), alimentés par les données réelles du site.
+// Écrans plein cadre pour la salle d’attente (réseau Balooh), en paysage comme en portrait, alimentés par les données réelles du site.
 import { ReactNode, useEffect, useMemo, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import WidgetQRCode from "./WidgetQRCode";
 import WidgetRental from "./WidgetRental";
+import { SquareParking } from "lucide-react";
 import { DEFAULT_PLAYLIST, PlaylistConfig, activeFeatured, isNight, normalizePlaylist } from "@/lib/playlist";
 import {
   NEEDS,
@@ -22,7 +23,7 @@ import {
 } from "@/lib/beta";
 
 const SITE = "https://www.medsquare.be";
-export const SCREEN_IDS = ["aujourdhui", "prochain-cours", "praticien", "activite", "locaux", "orientation", "respiration", "semaine", "infos", "chiffres", "louer", "salle-attente"] as const;
+export const SCREEN_IDS = ["aujourdhui", "prochain-cours", "praticien", "activite", "locaux", "orientation", "respiration", "semaine", "infos", "chiffres", "louer", "calme", "salle-attente"] as const;
 export type ScreenId = (typeof SCREEN_IDS)[number];
 
 interface Room {
@@ -107,23 +108,64 @@ const useNow = (ms = 1000) => {
   return now;
 };
 
-// Cadre commun : fond vert nuit, logo et pied de page, tailles en vw pour rester lisible à 3 m.
-const Frame = ({ children, note, light }: { children: ReactNode; note?: string; light?: boolean }) => (
-  <div className={`relative h-screen w-screen overflow-hidden font-sans ${light ? "bg-[#F6F5F0] text-[#0B1F17]" : "bg-[#052E21] text-white"}`}>
+
+// Format : une unité unique --u (1 u ≈ 1 % de la largeur en paysage). Rien ne défile : on pagine.
+const usePortrait = () => {
+  const [p, setP] = useState(() => typeof window !== "undefined" && window.innerHeight > window.innerWidth);
+  useEffect(() => {
+    const on = () => setP(window.innerHeight > window.innerWidth);
+    window.addEventListener("resize", on);
+    return () => window.removeEventListener("resize", on);
+  }, []);
+  return p;
+};
+const unitPx = () =>
+  typeof window === "undefined"
+    ? 19
+    : window.innerHeight > window.innerWidth
+      ? Math.min(window.innerWidth * 0.0125, window.innerHeight * 0.007)
+      : Math.min(window.innerWidth * 0.01, window.innerHeight * 0.017778);
+
+// Fait défiler des pages d'éléments au lieu de faire défiler l'écran.
+const usePages = <T,>(items: T[], perPage: number, ms = 5000) => {
+  const pages = Math.max(1, Math.ceil(items.length / perPage));
+  const [p, setP] = useState(0);
+  useEffect(() => {
+    setP(0);
+    if (pages < 2) return;
+    const t = setInterval(() => setP((x) => (x + 1) % pages), ms);
+    return () => clearInterval(t);
+  }, [pages, ms]);
+  return { page: items.slice(p * perPage, p * perPage + perPage), index: p, pages };
+};
+const PageDots = ({ index, pages }: { index: number; pages: number }) =>
+  pages < 2 ? null : (
+    <div className="flex gap-[calc(var(--u)*0.6)] items-center">
+      {Array.from({ length: pages }, (_, i) => (
+        <span key={i} className="h-[calc(var(--u)*0.7)] rounded-full transition-all duration-500" style={{ width: i === index ? "calc(var(--u)*2.4)" : "calc(var(--u)*0.7)", background: i === index ? "#7FD6A8" : "#1E5C48" }} />
+      ))}
+    </div>
+  );
+
+const Frame = ({ children, note, light, bg }: { children: ReactNode; note?: ReactNode; light?: boolean; bg?: ReactNode }) => (
+  <div
+    className={`ms-screen relative h-screen w-screen overflow-hidden font-sans ${light ? "bg-[#F6F5F0] text-[#0B1F17]" : "bg-[#052E21] text-white"}`}
+  >
+    {bg}
     {children}
-    <div className="absolute left-[4.4vw] right-[4.4vw] bottom-[2.6vw] flex justify-between items-center">
-      <img src={light ? "/logo-medsquare-tight.png" : "/logo-medsquare-white.png"} alt="MedSquare" className="h-[2.7vw] w-auto" />
-      {note && <span className={`text-[1.4vw] ${light ? "text-[#3F5148]" : "text-[#A9C9B8]"}`}>{note}</span>}
+    <div className="absolute left-[calc(var(--u)*4.4)] right-[calc(var(--u)*4.4)] bottom-[calc(var(--u)*2.6)] flex justify-between items-center gap-[calc(var(--u)*2)]">
+      <img src={light ? "/logo-medsquare-tight.png" : "/logo-medsquare-white.png"} alt="MedSquare" className="h-[calc(var(--u)*2.7)] w-auto" />
+      {note && <span className={`text-[calc(var(--u)*1.4)] text-right ${light ? "text-[#3F5148]" : "text-[#A9C9B8]"}`}>{note}</span>}
     </div>
   </div>
 );
 
-const QR = ({ url, label }: { url: string; label: string }) => (
-  <div className="flex flex-col items-center gap-[0.9vw]">
-    <div className="bg-white rounded-[1.8vw] p-[1vw]">
-      <WidgetQRCode url={url} size={Math.round(window.innerWidth * 0.13)} className="!p-0 !shadow-none" />
+const QR = ({ url, label, size = 13 }: { url: string; label?: string; size?: number }) => (
+  <div className="flex flex-col items-center gap-[calc(var(--u)*1.2)] shrink-0">
+    <div className="bg-white rounded-[calc(var(--u)*2)] p-[calc(var(--u)*1.2)]">
+      <WidgetQRCode url={url} size={Math.round(unitPx() * size)} className="!p-0 !shadow-none" />
     </div>
-    <span className="text-[1.4vw] text-[#C9DDD2] text-center max-w-[17vw] leading-snug">{label}</span>
+    {label && <span className="text-[calc(var(--u)*1.5)] text-[#C9DDD2] text-center max-w-[calc(var(--u)*18)] portrait:max-w-[calc(var(--u)*40)] leading-snug">{label}</span>}
   </div>
 );
 
@@ -131,53 +173,64 @@ const roomName = (d: ScreenData, id: string) => d.rooms.find((r) => r.id === id)
 
 // ---------- Aujourd’hui au centre ----------
 export const todayRows = (d: ScreenData, offset = 0) => {
-    const target = ymd(new Date(Date.now() + offset * 24 * 3600 * 1000));
-    const today = d.bookings.filter((b) => ymd(b.start_time) === target && new Date(b.end_time) > new Date());
-    const merged: { start: string; end: string; who: string; what: string; where: string }[] = [];
-    today.forEach((b) => {
-      const p = d.pros.find((x) => x.id === b.practitioner_id);
-      if (!p) return;
-      const last = merged.find((m) => m.who === fullName(p) && m.end === b.start_time);
-      if (last) last.end = b.end_time;
-      else merged.push({ start: b.start_time, end: b.end_time, who: fullName(p), what: p.specialty || "", where: roomName(d, b.room_id) });
-    });
-    d.sessions.filter((s) => ymd(s.start_time) === target && new Date(s.end_time) > new Date()).forEach((s) => merged.push({ start: s.start_time, end: s.end_time, who: s.activity!.title, what: "Cours collectif", where: s.activity!.location || "Salle polyvalente" }));
-    return merged.sort((a, b) => +new Date(a.start) - +new Date(b.start)).slice(0, 5);
+  const target = ymd(new Date(Date.now() + offset * 24 * 3600 * 1000));
+  const today = d.bookings.filter((b) => ymd(b.start_time) === target && new Date(b.end_time) > new Date());
+  const merged: { start: string; end: string; who: string; what: string; where: string }[] = [];
+  today.forEach((b) => {
+    const p = d.pros.find((x) => x.id === b.practitioner_id);
+    if (!p) return;
+    const last = merged.find((m) => m.who === fullName(p) && m.end === b.start_time);
+    if (last) last.end = b.end_time;
+    else merged.push({ start: b.start_time, end: b.end_time, who: fullName(p), what: p.specialty || "", where: roomName(d, b.room_id) });
+  });
+  d.sessions
+    .filter((s) => ymd(s.start_time) === target && new Date(s.end_time) > new Date())
+    .forEach((s) => merged.push({ start: s.start_time, end: s.end_time, who: s.activity!.title.split(" / ")[0], what: s.activity!.title.split(" / ").slice(1).join(" / ") || "Cours collectif", where: s.activity!.location || "Salle polyvalente" }));
+  return merged.sort((a, b) => +new Date(a.start) - +new Date(b.start));
 };
 
 export const ScreenToday = ({ d }: { d: ScreenData }) => {
-  // Aujourd’hui s’il se passe quelque chose, sinon le prochain jour avec du monde au centre
+  const portrait = usePortrait();
   const { rows, offset } = useMemo(() => {
     for (let o = 0; o < 7; o++) {
       const r = todayRows(d, o);
       if (r.length) return { rows: r, offset: o };
     }
-    return { rows: [], offset: 0 };
+    return { rows: [] as ReturnType<typeof todayRows>, offset: 0 };
   }, [d]);
+  const { page, index, pages } = usePages(rows, portrait ? 9 : 5, 5000);
   const dayDate = new Date(Date.now() + offset * 24 * 3600 * 1000);
   const date = new Intl.DateTimeFormat("fr-BE", { weekday: "long", day: "numeric", month: "long" }).format(dayDate);
   const title = offset === 0 ? "Aujourd’hui au centre" : offset === 1 ? "Demain au centre" : `${new Intl.DateTimeFormat("fr-BE", { weekday: "long" }).format(dayDate).replace(/^./, (c) => c.toUpperCase())} au centre`;
   return (
-    <Frame note="Le planning se met à jour tout seul">
-      <div className="absolute inset-0 px-[4.4vw] pt-[4.4vw] pb-[8vw] flex flex-col gap-[0.8vw]">
-        <div className="flex justify-between items-baseline">
-          <h1 className="font-display font-semibold text-[5.9vw] tracking-[-0.04em] leading-none">{title}</h1>
-          <span className="font-display text-[2.6vw] text-[#7FD6A8] font-medium capitalize">{date}</span>
+    <Frame note={<PageDots index={index} pages={pages} />}>
+      <div className="absolute inset-0 px-[calc(var(--u)*4.4)] pt-[calc(var(--u)*4.4)] pb-[calc(var(--u)*8)] flex flex-col gap-[calc(var(--u)*0.8)]">
+        <div className="flex portrait:flex-col justify-between items-baseline portrait:items-start gap-[calc(var(--u)*1)] mb-[calc(var(--u)*1)]">
+          <h1 className="font-display font-semibold text-[calc(var(--u)*5.9)] tracking-[-0.04em] leading-none">{title}</h1>
+          <span className="font-display text-[calc(var(--u)*2.6)] text-[#7FD6A8] font-medium capitalize">{date}</span>
         </div>
-        {rows.length === 0 && <p className="text-[2.4vw] text-[#C9DDD2] mt-[3vw]">Découvrez les praticiens et les cours de la semaine sur medsquare.be.</p>}
-        {rows.map((r, i) => (
-          <div key={i} className="grid grid-cols-[17vw_1fr_15vw] gap-[1.9vw] items-center py-[1.4vw] border-b border-[#1E5C48] motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4" style={{ animationDelay: `${i * 120}ms`, animationFillMode: "both" }}>
-            <span className="font-display text-[2.3vw] font-semibold text-[#7FD6A8]">
-              {fmtTime(r.start)} – {fmtTime(r.end)}
-            </span>
-            <span>
-              <b className="font-display text-[2.5vw] font-semibold">{r.who}</b>
-              <br />
-              <span className="text-[1.6vw] text-[#C9DDD2]">{r.what}</span>
-            </span>
-            <span className="text-[1.7vw] text-[#C9DDD2] text-right">{r.where}</span>
-          </div>
-        ))}
+        {rows.length === 0 && <p className="text-[calc(var(--u)*2.4)] text-[#C9DDD2] mt-[calc(var(--u)*3)]">Découvrez les praticiens et les cours de la semaine sur medsquare.be.</p>}
+        <div key={index} className="flex flex-col">
+          {page.map((r, i) => (
+            <div
+              key={i}
+              className="grid grid-cols-[calc(var(--u)*17)_1fr_calc(var(--u)*15)] portrait:grid-cols-[calc(var(--u)*22)_1fr] gap-[calc(var(--u)*1.9)] items-center py-[calc(var(--u)*1.4)] border-b border-[#1E5C48] motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4"
+              style={{ animationDelay: `${i * 90}ms`, animationFillMode: "both" }}
+            >
+              <span className="font-display text-[calc(var(--u)*2.3)] font-semibold text-[#7FD6A8] tabular-nums">
+                {fmtTime(r.start)} – {fmtTime(r.end)}
+              </span>
+              <span className="min-w-0">
+                <b className="font-display text-[calc(var(--u)*2.5)] font-semibold block truncate">{r.who}</b>
+                <span className="text-[calc(var(--u)*1.6)] text-[#C9DDD2] block truncate">
+                  {r.what}
+                  {portrait && r.where ? ` · ${r.where}` : ""}
+                </span>
+              </span>
+              <span className="text-[calc(var(--u)*1.7)] text-[#C9DDD2] text-right portrait:hidden truncate">{r.where}</span>
+            </div>
+          ))}
+        </div>
       </div>
     </Frame>
   );
@@ -192,20 +245,23 @@ export const ScreenNextClass = ({ d }: { d: ScreenData }) => {
   if (!s) return <ScreenWeek d={d} />;
   const diff = Math.max(0, Math.floor((+new Date(s.start_time) - +now) / 1000));
   const soon = diff < 3 * 3600;
-  const mm = String(Math.floor(diff / 60)).padStart(2, "0");
+  const hh = Math.floor(diff / 3600);
+  const mm = String(Math.floor((diff % 3600) / 60)).padStart(2, "0");
   const ss = String(diff % 60).padStart(2, "0");
   const pl = placesLabel(s);
+  const [base, ...lvl] = s.activity!.title.split(" / ");
   return (
     <Frame>
-      <div className="absolute inset-0 flex">
-        <div className="flex-1 px-[4.4vw] flex flex-col justify-center gap-[1.6vw]">
-          <p className="flex items-center gap-[0.9vw] text-[1.9vw] text-[#7FD6A8] font-semibold">
-            <span className="h-[1.1vw] w-[1.1vw] rounded-full bg-[#7FD6A8] motion-safe:animate-pulse" />
+      <div className="absolute inset-0 flex portrait:flex-col">
+        <div className="flex-1 px-[calc(var(--u)*4.4)] portrait:pt-[calc(var(--u)*8)] flex flex-col justify-center gap-[calc(var(--u)*1.6)] min-w-0">
+          <p className="flex items-center gap-[calc(var(--u)*0.9)] text-[calc(var(--u)*1.9)] text-[#7FD6A8] font-semibold">
+            <span className="h-[calc(var(--u)*1.1)] w-[calc(var(--u)*1.1)] rounded-full bg-[#7FD6A8] motion-safe:animate-pulse" />
             {soon ? "Prochain cours, dans" : `Prochain cours, ${fmtDay(s.start_time)}`}
           </p>
-          <p className="font-display text-[14vw] font-semibold leading-[0.85] tracking-[-0.05em] tabular-nums">{soon ? `${mm}:${ss}` : fmtTime(s.start_time)}</p>
-          <h1 className="font-display text-[5vw] font-semibold tracking-[-0.04em] leading-none">{s.activity!.title}</h1>
-          <p className="text-[2vw] text-[#C9DDD2]">
+          <p className="font-display text-[calc(var(--u)*13)] font-semibold leading-[0.85] tracking-[-0.05em] tabular-nums">{soon ? `${hh ? `${hh}:` : ""}${mm}:${ss}` : fmtTime(s.start_time)}</p>
+          <h1 className="font-display text-[calc(var(--u)*4.6)] font-semibold tracking-[-0.04em] leading-[1]">{base}</h1>
+          {lvl.length > 0 && <p className="text-[calc(var(--u)*2.2)] text-[#C9DDD2]">{lvl.join(" / ")}</p>}
+          <p className="text-[calc(var(--u)*2)] text-[#C9DDD2]">
             {fmtTime(s.start_time)} · {s.activity!.location || "Salle polyvalente"}
             {pl && (
               <>
@@ -215,7 +271,7 @@ export const ScreenNextClass = ({ d }: { d: ScreenData }) => {
             )}
           </p>
         </div>
-        <div className="w-[33vw] bg-[#0D3D2E] grid place-items-center">
+        <div className="w-[calc(var(--u)*33)] portrait:w-full portrait:h-[calc(var(--u)*52)] portrait:pb-[calc(var(--u)*8)] bg-[#0D3D2E] grid place-items-center">
           <QR url={`${SITE}/activites/${s.activity!.id}`} label="Scannez pour réserver votre place" />
         </div>
       </div>
@@ -232,27 +288,27 @@ export const ScreenSpotlight = ({ d, index = 0 }: { d: ScreenData; index?: numbe
   const next = d.bookings.find((b) => b.practitioner_id === p.id && new Date(b.end_time) > new Date()) || null;
   return (
     <Frame>
-      <div className="absolute inset-0 flex flex-row-reverse">
-        <div className="w-[36vw] h-full bg-[#0D3D2E] relative">
+      <div key={p.id} className="absolute inset-0 flex flex-row-reverse portrait:flex-col motion-safe:animate-in motion-safe:fade-in duration-700">
+        <div className="w-[calc(var(--u)*36)] h-full portrait:w-full portrait:h-[calc(var(--u)*62)] bg-[#0D3D2E] relative shrink-0">
           {p.avatar_url ? (
             <img src={p.avatar_url} alt="" className="absolute inset-0 h-full w-full object-cover" />
           ) : (
-            <span className="absolute inset-0 grid place-items-center font-display text-[10vw] text-[#7FD6A8]">{initials(p)}</span>
+            <span className="absolute inset-0 grid place-items-center font-display text-[calc(var(--u)*10)] text-[#7FD6A8]">{initials(p)}</span>
           )}
         </div>
-        <div className="flex-1 px-[4.4vw] flex flex-col justify-center gap-[1.6vw] pb-[5vw]">
-          <p className="text-[1.7vw] text-[#7FD6A8] font-semibold tracking-[0.1em] uppercase">À la une</p>
-          <h1 className="font-display text-[6.6vw] font-semibold tracking-[-0.045em] leading-[0.95] motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-6">{fullName(p)}</h1>
-          <p className="text-[2.3vw] leading-snug text-[#C9DDD2] max-w-[48vw]">{p.specialty}</p>
-          <div className="flex gap-[2.2vw] items-end mt-[1vw]">
+        <div className="flex-1 px-[calc(var(--u)*4.4)] flex flex-col justify-center gap-[calc(var(--u)*1.6)] pb-[calc(var(--u)*6)] portrait:pb-[calc(var(--u)*9)] min-w-0">
+          <p className="text-[calc(var(--u)*1.7)] text-[#7FD6A8] font-semibold tracking-[0.1em] uppercase">À la une</p>
+          <h1 className="font-display text-[calc(var(--u)*6.2)] font-semibold tracking-[-0.045em] leading-[0.95]">{fullName(p)}</h1>
+          <p className="text-[calc(var(--u)*2.3)] leading-snug text-[#C9DDD2] max-w-[calc(var(--u)*48)] portrait:max-w-none line-clamp-2">{p.specialty}</p>
+          <div className="flex gap-[calc(var(--u)*2.2)] items-end mt-[calc(var(--u)*1)]">
             {next && (
-              <div className="flex flex-col gap-[0.6vw]">
-                <span className="text-[1.5vw] text-[#A9C9B8]">Au centre</span>
-                <span className="font-display text-[2.9vw] font-semibold text-[#7FD6A8] capitalize">{presenceLabel(next)}</span>
+              <div className="flex flex-col gap-[calc(var(--u)*0.6)]">
+                <span className="text-[calc(var(--u)*1.5)] text-[#A9C9B8]">Au centre</span>
+                <span className="font-display text-[calc(var(--u)*2.9)] font-semibold text-[#7FD6A8] capitalize">{presenceLabel(next)}</span>
               </div>
             )}
             <div className="ml-auto">
-              <QR url={`${SITE}/praticiens/${p.id}`} label="Prendre rendez-vous" />
+              <QR url={`${SITE}/praticiens/${p.id}`} label="Prendre rendez-vous" size={11} />
             </div>
           </div>
         </div>
@@ -273,16 +329,16 @@ export const ScreenOrientation = () => {
   }, [reduced]);
   return (
     <Frame>
-      <div className="absolute inset-0 px-[4.4vw] pt-[4.4vw] pb-[8vw] flex items-center gap-[3.8vw]">
-        <div className="flex-1 flex flex-col gap-[2.2vw]">
-          <p className="text-[2.2vw] text-[#C9DDD2]">Vous venez pour</p>
-          <h1 key={i} className="font-display text-[9.4vw] font-semibold tracking-[-0.045em] leading-[0.95] text-[#7FD6A8] min-h-[19vw] motion-safe:animate-in motion-safe:fade-in">
+      <div className="absolute inset-0 px-[calc(var(--u)*4.4)] pt-[calc(var(--u)*4.4)] pb-[calc(var(--u)*8)] flex portrait:flex-col items-center portrait:items-start portrait:justify-center gap-[calc(var(--u)*3.8)]">
+        <div className="flex-1 portrait:flex-none flex flex-col gap-[calc(var(--u)*2.2)]">
+          <p className="text-[calc(var(--u)*2.2)] text-[#C9DDD2]">Vous venez pour</p>
+          <h1 key={i} className="font-display text-[calc(var(--u)*9)] font-semibold tracking-[-0.045em] leading-[0.95] text-[#7FD6A8] min-h-[calc(var(--u)*18)] motion-safe:animate-in motion-safe:fade-in">
             {ORIENT[i]}&nbsp;?
           </h1>
-          <p className="text-[2.5vw] leading-snug max-w-[50vw]">Au centre, quelqu’un peut sans doute vous aider. Dites-nous ce que vous vivez, on vous oriente.</p>
-          <div className="flex gap-[0.6vw]">
+          <p className="text-[calc(var(--u)*2.5)] leading-snug max-w-[calc(var(--u)*50)] portrait:max-w-none">Au centre, quelqu’un peut sans doute vous aider. Dites-nous ce que vous vivez, on vous oriente.</p>
+          <div className="flex gap-[calc(var(--u)*0.6)]">
             {ORIENT.map((_, j) => (
-              <span key={j} className="h-[0.9vw] rounded-full transition-all" style={{ width: j === i ? "3.1vw" : "0.9vw", background: j === i ? "#7FD6A8" : "#1E5C48" }} />
+              <span key={j} className="h-[calc(var(--u)*0.9)] rounded-full transition-all" style={{ width: j === i ? "calc(var(--u)*3.1)" : "calc(var(--u)*0.9)", background: j === i ? "#7FD6A8" : "#1E5C48" }} />
             ))}
           </div>
         </div>
@@ -293,37 +349,82 @@ export const ScreenOrientation = () => {
 };
 
 // ---------- Respiration ----------
+// Cycle lent : 4 s d'inspiration, 6 s d'expiration. Fond photo apaisant.
 export const ScreenBreathe = () => {
   const reduced = useReducedMotion();
   const [inhale, setInhale] = useState(true);
   useEffect(() => {
     if (reduced) return;
-    const t = setInterval(() => setInhale((v) => !v), 5000);
-    return () => clearInterval(t);
-  }, [reduced]);
+    const t = setTimeout(() => setInhale((v) => !v), inhale ? 4000 : 6000);
+    return () => clearTimeout(t);
+  }, [inhale, reduced]);
   return (
-    <Frame note="Proposé par l’équipe MedSquare">
-      <div className="absolute inset-0 flex flex-col items-center justify-center gap-[3vw] pb-[4vw]">
-        <div className="relative h-[30vw] w-[30vw] grid place-items-center">
+    <Frame
+      note="Une minute pour vous"
+      bg={
+        <>
+          <picture>
+            <source media="(orientation: portrait)" srcSet="/illustrations/respiration-portrait.webp" />
+            <img src="/illustrations/respiration-paysage.webp" alt="" className="absolute inset-0 h-full w-full object-cover" />
+          </picture>
+          <div className="absolute inset-0 bg-[#052E21]/35" />
+        </>
+      }
+    >
+      <div className="absolute inset-0 flex flex-col items-center justify-center gap-[calc(var(--u)*3.4)] pb-[calc(var(--u)*5)]">
+        <div className="relative h-[calc(var(--u)*28)] w-[calc(var(--u)*28)] portrait:h-[calc(var(--u)*56)] portrait:w-[calc(var(--u)*56)] grid place-items-center">
           <div
             aria-hidden="true"
-            className="absolute inset-0 rounded-full"
+            className="absolute inset-0 rounded-full border-[calc(var(--u)*0.2)] border-white/40"
+            style={{ transform: `scale(${reduced ? 0.85 : inhale ? 1 : 0.6})`, transition: reduced ? "none" : `transform ${inhale ? 4 : 6}s cubic-bezier(.45,.05,.55,.95)` }}
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-[8%] rounded-full backdrop-blur-[calc(var(--u)*0.6)]"
             style={{
-              background: "radial-gradient(circle, #7FD6A8 0%, #2E7A5C 70%)",
-              transform: `scale(${reduced ? 0.8 : inhale ? 1 : 0.55})`,
-              transition: reduced ? "none" : "transform 5s ease-in-out",
+              background: "radial-gradient(circle, rgba(127,214,168,.55) 0%, rgba(127,214,168,.18) 60%, rgba(127,214,168,0) 75%)",
+              transform: `scale(${reduced ? 0.85 : inhale ? 1 : 0.6})`,
+              transition: reduced ? "none" : `transform ${inhale ? 4 : 6}s cubic-bezier(.45,.05,.55,.95)`,
             }}
           />
-          <span className="relative font-display text-[3.6vw] font-semibold text-[#052E21]">{reduced ? "Respirez" : inhale ? "Inspirez" : "Expirez"}</span>
+          <span key={String(inhale)} className="relative font-display text-[calc(var(--u)*3.4)] font-medium tracking-[-0.02em] motion-safe:animate-in motion-safe:fade-in duration-1000">
+            {reduced ? "Respirez" : inhale ? "Inspirez" : "Expirez lentement"}
+          </span>
         </div>
-        <p className="text-[2.3vw] text-[#C9DDD2] text-center">Une minute pour vous. Suivez le cercle&nbsp;: 5 secondes, 5 secondes.</p>
+        <p className="text-[calc(var(--u)*2.1)] text-white/85 text-center max-w-[calc(var(--u)*60)] portrait:max-w-[calc(var(--u)*80)] leading-snug">Relâchez les épaules. Laissez le cercle guider votre souffle.</p>
       </div>
     </Frame>
   );
 };
 
+// ---------- Calme dans les locaux ----------
+export const ScreenCalm = () => (
+  <Frame light note="Merci pour les patients et les praticiens">
+    <div className="absolute inset-0 px-[calc(var(--u)*6)] pt-[calc(var(--u)*4.4)] pb-[calc(var(--u)*8)] flex portrait:flex-col items-center portrait:justify-center gap-[calc(var(--u)*5)]">
+      <div className="relative h-[calc(var(--u)*26)] w-[calc(var(--u)*26)] portrait:h-[calc(var(--u)*50)] portrait:w-[calc(var(--u)*50)] shrink-0 rounded-full bg-[#DCE8E0] grid place-items-center">
+        <span aria-hidden="true" className="absolute inset-[-calc(var(--u)*3)] rounded-full border-[calc(var(--u)*0.2)] border-[#DCE8E0] motion-safe:animate-ping [animation-duration:4s]" />
+        <span className="font-display text-[calc(var(--u)*7)] font-semibold text-[#084734] tracking-[-0.04em]">chut…</span>
+      </div>
+      <div className="flex flex-col gap-[calc(var(--u)*2)] portrait:items-center portrait:text-center">
+        <h1 className="font-display text-[calc(var(--u)*5.6)] font-semibold tracking-[-0.04em] leading-[0.98] text-[#084734]">Ici, on parle tout bas.</h1>
+        <p className="text-[calc(var(--u)*2.3)] text-[#3F5148] leading-snug max-w-[calc(var(--u)*52)] portrait:max-w-none">
+          Des consultations ont lieu derrière ces portes. Merci de garder le calme et de mettre votre téléphone en silencieux.
+        </p>
+        <div className="flex flex-wrap gap-[calc(var(--u)*1)] portrait:justify-center">
+          {["Téléphone en silencieux", "Voix basse", "Portes fermées doucement"].map((t) => (
+            <span key={t} className="rounded-full bg-white border border-[#C9D3CC] px-[calc(var(--u)*1.6)] py-[calc(var(--u)*0.8)] text-[calc(var(--u)*1.6)] text-[#084734]">
+              {t}
+            </span>
+          ))}
+        </div>
+      </div>
+    </div>
+  </Frame>
+);
+
 // ---------- Cette semaine ----------
 export const ScreenWeek = ({ d }: { d: ScreenData }) => {
+  const portrait = usePortrait();
   const days = useMemo(() => {
     const out: { key: string; label: string; items: UpcomingSession[] }[] = [];
     const base = new Date();
@@ -331,38 +432,46 @@ export const ScreenWeek = ({ d }: { d: ScreenData }) => {
     for (let i = 0; i < 7; i++) {
       const day = new Date(base.getTime() + i * 24 * 3600 * 1000);
       const key = ymd(day);
-      out.push({ key, label: fmtDay(day), items: d.sessions.filter((s) => ymd(s.start_time) === key) });
+      const items = d.sessions.filter((s) => ymd(s.start_time) === key);
+      if (items.length) out.push({ key, label: fmtDay(day), items });
     }
     return out;
   }, [d.sessions]);
+  const { page, index, pages } = usePages(days, portrait ? 4 : 4, 6000);
+  const cols = portrait ? 1 : Math.max(1, Math.min(4, page.length));
+  const maxPerDay = portrait ? 4 : 3;
   return (
-    <Frame>
-      <div className="absolute inset-0 px-[4.4vw] pt-[4.4vw] pb-[8vw] flex flex-col gap-[2.3vw]">
-        <div className="flex justify-between items-end">
-          <h1 className="font-display text-[5.6vw] font-semibold tracking-[-0.04em] leading-none">Cette semaine au centre</h1>
-          <div className="flex items-center gap-[1.4vw]">
-            <span className="text-[1.6vw] text-[#C9DDD2] text-right leading-snug">
+    <Frame note={<PageDots index={index} pages={pages} />}>
+      <div className="absolute inset-0 px-[calc(var(--u)*4.4)] pt-[calc(var(--u)*3.4)] pb-[calc(var(--u)*7)] flex flex-col gap-[calc(var(--u)*2)]">
+        <div className="flex justify-between items-center gap-[calc(var(--u)*2)]">
+          <h1 className="font-display text-[calc(var(--u)*4.8)] font-semibold tracking-[-0.04em] leading-none">Cette semaine au centre</h1>
+          <div className="flex items-center gap-[calc(var(--u)*1.6)] shrink-0">
+            <span className="text-[calc(var(--u)*1.6)] text-[#C9DDD2] text-right leading-snug portrait:hidden">
               Réservez
               <br />
               votre place
             </span>
-            <div className="bg-white rounded-[1.4vw] p-[0.8vw]">
-              <WidgetQRCode url={`${SITE}/activites`} size={Math.round(window.innerWidth * 0.085)} className="!p-0 !shadow-none" />
-            </div>
+            <QR url={`${SITE}/activites`} size={6.5} />
           </div>
         </div>
-        <div className="grid grid-cols-7 gap-[1.1vw]">
-          {days.map((day) => (
-            <div key={day.key} className="flex flex-col gap-[0.8vw]">
-              <div className="font-display text-[2.1vw] font-semibold pb-[0.8vw] border-b-[0.25vw] border-[#7FD6A8] capitalize">{day.label}</div>
-              {day.items.length === 0 && <p className="text-[1.4vw] text-[#6E9483]">—</p>}
-              {day.items.slice(0, 3).map((s) => (
-                <div key={s.id} className="bg-[#0D3D2E] rounded-[1.4vw] p-[1.1vw]">
-                  <p className="text-[1.4vw] text-[#7FD6A8] font-semibold">{fmtTime(s.start_time)}</p>
-                  <p className="font-display text-[1.5vw] font-semibold leading-tight mt-[0.3vw] line-clamp-2">{s.activity!.title.split(" / ")[0]}</p>
-                  {s.activity!.title.includes(" / ") && <p className="text-[1.2vw] text-[#C9DDD2] line-clamp-1">{s.activity!.title.split(" / ").slice(1).join(" / ")}</p>}
-                </div>
-              ))}
+        {days.length === 0 && <p className="text-[calc(var(--u)*2.4)] text-[#C9DDD2]">Les prochains cours arrivent bientôt. L’agenda complet est sur medsquare.be.</p>}
+        <div key={index} className="grid gap-[calc(var(--u)*1.6)] motion-safe:animate-in motion-safe:fade-in duration-700" style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}>
+          {page.map((day) => (
+            <div key={day.key} className={portrait ? "grid grid-cols-[calc(var(--u)*18)_1fr] gap-[calc(var(--u)*2)] items-start border-t border-[#1E5C48] pt-[calc(var(--u)*1.6)]" : "flex flex-col gap-[calc(var(--u)*1)]"}>
+              <div className={`font-display text-[calc(var(--u)*2.3)] font-semibold capitalize ${portrait ? "pt-[calc(var(--u)*0.8)]" : "pb-[calc(var(--u)*0.9)] border-b-[calc(var(--u)*0.25)] border-[#7FD6A8]"}`}>{day.label}</div>
+              <div className="flex flex-col gap-[calc(var(--u)*1)] min-w-0">
+                {day.items.slice(0, maxPerDay).map((s) => {
+                  const [base, ...lvl] = s.activity!.title.split(" / ");
+                  return (
+                    <div key={s.id} className="bg-[#0D3D2E] rounded-[calc(var(--u)*1.6)] px-[calc(var(--u)*1.4)] py-[calc(var(--u)*1.1)] flex flex-col gap-[calc(var(--u)*0.25)]">
+                      <p className="text-[calc(var(--u)*1.6)] text-[#7FD6A8] font-semibold tabular-nums">{fmtTime(s.start_time)}</p>
+                      <p className="font-display text-[calc(var(--u)*1.9)] font-semibold leading-[1.15]">{base}</p>
+                      {lvl.length > 0 && <p className="text-[calc(var(--u)*1.45)] text-[#C9DDD2] leading-snug">{lvl.join(" / ")}</p>}
+                    </div>
+                  );
+                })}
+                {day.items.length > maxPerDay && <p className="text-[calc(var(--u)*1.5)] text-[#A9C9B8]">+ {day.items.length - maxPerDay} autres sur medsquare.be</p>}
+              </div>
             </div>
           ))}
         </div>
@@ -372,7 +481,6 @@ export const ScreenWeek = ({ d }: { d: ScreenData }) => {
 };
 
 // ---------- Infos pratiques ----------
-// Météo à Meslin-l’Évêque (Open-Meteo, gratuit, sans clé), rafraîchie toutes les 30 minutes
 const WMO: [number[], string][] = [
   [[0], "Ciel dégagé"], [[1, 2], "Peu nuageux"], [[3], "Couvert"], [[45, 48], "Brouillard"],
   [[51, 53, 55, 56, 57], "Bruine"], [[61, 63, 65, 66, 67, 80, 81, 82], "Pluie"],
@@ -419,25 +527,25 @@ export const ScreenInfos = () => {
   ];
   return (
     <Frame note={weather ? "Heure et météo en direct" : "Heure en direct"}>
-      <div className="absolute inset-0 px-[4.4vw] pt-[4.4vw] pb-[8vw] flex gap-[3vw]">
-        <div className="w-[32vw] flex flex-col justify-center gap-[0.9vw]">
-          <p className="font-display text-[11.7vw] font-semibold leading-[0.9] tracking-[-0.05em] tabular-nums">{hh}</p>
-          <p className="text-[2.2vw] text-[#C9DDD2] capitalize">{day}</p>
+      <div className="absolute inset-0 px-[calc(var(--u)*4.4)] pt-[calc(var(--u)*4.4)] pb-[calc(var(--u)*8)] flex portrait:flex-col portrait:justify-center gap-[calc(var(--u)*3)]">
+        <div className="w-[calc(var(--u)*32)] portrait:w-full flex flex-col justify-center gap-[calc(var(--u)*0.9)]">
+          <p className="font-display text-[calc(var(--u)*11.7)] font-semibold leading-[0.9] tracking-[-0.05em] tabular-nums">{hh}</p>
+          <p className="text-[calc(var(--u)*2.2)] text-[#C9DDD2] capitalize">{day}</p>
           {weather && (
-            <p className="mt-[1.2vw] flex items-baseline gap-[1vw]">
-              <span className="font-display text-[4.4vw] font-semibold text-[#7FD6A8] leading-none">{weather.t}°</span>
-              <span className="text-[1.8vw] text-[#C9DDD2]">
+            <p className="mt-[calc(var(--u)*1.2)] flex items-baseline gap-[calc(var(--u)*1)]">
+              <span className="font-display text-[calc(var(--u)*4.4)] font-semibold text-[#7FD6A8] leading-none">{weather.t}°</span>
+              <span className="text-[calc(var(--u)*1.8)] text-[#C9DDD2]">
                 {weather.label}
                 {Number.isFinite(weather.max) ? ` · ${weather.min}° / ${weather.max}°` : ""}
               </span>
             </p>
           )}
         </div>
-        <div className="flex-1 grid grid-cols-2 gap-[1.1vw] content-center">
+        <div className="flex-1 portrait:flex-none grid grid-cols-2 gap-[calc(var(--u)*1.1)] content-center">
           {infos.map(([a, b]) => (
-            <div key={a} className="bg-[#0D3D2E] rounded-[1.7vw] p-[1.6vw] flex flex-col gap-[0.5vw]">
-              <b className="font-display text-[2vw] font-semibold">{a}</b>
-              <span className="text-[1.5vw] text-[#C9DDD2]">{b}</span>
+            <div key={a} className="bg-[#0D3D2E] rounded-[calc(var(--u)*1.7)] p-[calc(var(--u)*1.6)] flex flex-col gap-[calc(var(--u)*0.5)]">
+              <b className="font-display text-[calc(var(--u)*2)] font-semibold leading-tight">{a}</b>
+              <span className="text-[calc(var(--u)*1.5)] text-[#C9DDD2]">{b}</span>
             </div>
           ))}
         </div>
@@ -449,21 +557,21 @@ export const ScreenInfos = () => {
 // ---------- Le centre en chiffres ----------
 export const ScreenNumbers = ({ d }: { d: ScreenData }) => {
   const weekly = new Set(d.sessions.filter((s) => +new Date(s.start_time) - Date.now() < 7 * 24 * 3600 * 1000).map((s) => s.id)).size;
-  const nums = [
+  const nums: [ReactNode, string][] = [
     [String(d.pros.length || "—"), "praticiens et enseignants"],
     [String(weekly || "—"), "cours collectifs cette semaine"],
     [String(NEEDS.length), "besoins pour lesquels on vous oriente"],
-    ["P", "parking gratuit sur place"],
+    [<SquareParking key="p" className="h-[calc(var(--u)*9)] w-[calc(var(--u)*9)]" strokeWidth={1.6} aria-label="Parking" />, "parking gratuit sur place"],
   ];
   return (
     <Frame>
-      <div className="absolute inset-0 px-[4.4vw] pt-[4.4vw] pb-[8vw] flex flex-col justify-center gap-[4.4vw]">
-        <h1 className="font-display text-[5.6vw] font-semibold tracking-[-0.04em] leading-none">MedSquare, c’est&nbsp;:</h1>
-        <div className="grid grid-cols-4 gap-[2.3vw]">
+      <div className="absolute inset-0 px-[calc(var(--u)*4.4)] pt-[calc(var(--u)*4.4)] pb-[calc(var(--u)*8)] flex flex-col justify-center gap-[calc(var(--u)*4.4)]">
+        <h1 className="font-display text-[calc(var(--u)*5.6)] font-semibold tracking-[-0.04em] leading-none">MedSquare, c’est&nbsp;:</h1>
+        <div className="grid grid-cols-4 portrait:grid-cols-2 gap-[calc(var(--u)*2.3)] portrait:gap-y-[calc(var(--u)*6)]">
           {nums.map(([a, b]) => (
-            <div key={b} className="flex flex-col gap-[0.8vw]">
-              <span className="font-display text-[10vw] font-semibold leading-[0.9] text-[#7FD6A8] tracking-[-0.04em]">{a}</span>
-              <span className="text-[1.9vw] text-[#C9DDD2]">{b}</span>
+            <div key={b} className="flex flex-col gap-[calc(var(--u)*0.8)]">
+              <span className="font-display text-[calc(var(--u)*10)] h-[calc(var(--u)*10)] flex items-end font-semibold leading-[0.9] text-[#7FD6A8] tracking-[-0.04em]">{a}</span>
+              <span className="text-[calc(var(--u)*1.9)] text-[#C9DDD2]">{b}</span>
             </div>
           ))}
         </div>
@@ -472,23 +580,21 @@ export const ScreenNumbers = ({ d }: { d: ScreenData }) => {
   );
 };
 
-// ---------- Playlist automatique de la salle d’attente ----------
-
 // ---------- Les locaux en photos ----------
 export const ScreenRooms = ({ d, index = 0 }: { d: ScreenData; index?: number }) => {
-  const shots = d.rooms.flatMap((r) => (r.photos || []).slice(0, 2).map((src) => ({ src, r })));
+  const shots = d.rooms.flatMap((r) => (r.photos || []).slice(0, 3).map((src) => ({ src, r })));
   if (!shots.length) return <ScreenInfos />;
   const { src, r } = shots[index % shots.length];
   const facts = [r.surface_area ? `${r.surface_area} m²` : null, r.capacity && r.capacity > 4 ? `jusqu’à ${r.capacity} personnes` : null, r.floor || null].filter(Boolean);
   return (
     <Frame>
-      <img src={src} alt="" className="absolute inset-0 h-full w-full object-cover" />
-      <div className="absolute inset-0 bg-gradient-to-r from-[#052E21] via-[#052E21]/70 to-transparent" />
-      <div className="absolute inset-0 px-[4.4vw] pb-[8vw] flex flex-col justify-end gap-[1.2vw] max-w-[62vw]">
-        <p className="text-[1.9vw] text-[#7FD6A8] font-semibold">Au centre</p>
-        <h1 className="font-display text-[6.4vw] font-semibold tracking-[-0.045em] leading-[0.92]">{r.name}</h1>
-        {facts.length > 0 && <p className="text-[2.2vw] text-[#C9DDD2]">{facts.join(" · ")}</p>}
-        <p className="text-[1.8vw] text-[#C9DDD2]">Cabinets et salle à louer à l’heure, à la journée ou à l’année : medsquare.be/louer</p>
+      <img key={src} src={src} alt="" className="absolute inset-0 h-full w-full object-cover motion-safe:animate-in motion-safe:fade-in duration-1000" />
+      <div className="absolute inset-0 bg-gradient-to-r portrait:bg-gradient-to-t from-[#052E21] via-[#052E21]/70 to-transparent" />
+      <div className="absolute inset-0 px-[calc(var(--u)*4.4)] pb-[calc(var(--u)*8)] flex flex-col justify-end gap-[calc(var(--u)*1.2)] max-w-[calc(var(--u)*62)] portrait:max-w-none">
+        <p className="text-[calc(var(--u)*1.9)] text-[#7FD6A8] font-semibold">Au centre</p>
+        <h1 className="font-display text-[calc(var(--u)*6.4)] font-semibold tracking-[-0.045em] leading-[0.92]">{r.name}</h1>
+        {facts.length > 0 && <p className="text-[calc(var(--u)*2.2)] text-[#C9DDD2]">{facts.join(" · ")}</p>}
+        <p className="text-[calc(var(--u)*1.8)] text-[#C9DDD2]">Cabinets et salle à louer à l’heure, à la journée ou à l’année : medsquare.be/louer</p>
       </div>
     </Frame>
   );
@@ -505,7 +611,6 @@ const ACT_FALLBACK: Record<string, string> = {
   nutrition: "/illustrations/nutrition.webp",
 };
 export const ScreenActivity = ({ d, index = 0, activityId }: { d: ScreenData; index?: number; activityId?: string }) => {
-  // On met en avant d’abord les activités qui ont des séances à venir
   const withSessions = d.activities.filter((a) => d.sessions.some((s) => s.activity?.id === a.id));
   const pool = withSessions.length ? withSessions : d.activities;
   const a = activityId ? d.activities.find((x) => x.id === activityId) : pool.length ? pool[index % pool.length] : null;
@@ -515,40 +620,38 @@ export const ScreenActivity = ({ d, index = 0, activityId }: { d: ScreenData; in
   const [base, ...lvl] = a.title.split(" / ");
   return (
     <Frame>
-      <div className="absolute inset-0 flex">
-        <div className="w-[42vw] h-full relative bg-[#0D3D2E]">
+      <div key={a.id} className="absolute inset-0 flex portrait:flex-col motion-safe:animate-in motion-safe:fade-in duration-700">
+        <div className="w-[calc(var(--u)*42)] h-full portrait:w-full portrait:h-[calc(var(--u)*60)] relative bg-[#0D3D2E] shrink-0">
           <img src={img} alt="" className="absolute inset-0 h-full w-full object-cover" />
         </div>
-        <div className="flex-1 px-[4vw] pt-[4.4vw] pb-[8vw] flex flex-col justify-center gap-[1.4vw]">
-          <p className="text-[1.9vw] text-[#7FD6A8] font-semibold">{activityId ? "À ne pas manquer" : "Au centre, en ce moment"}</p>
-          <h1 className="font-display text-[4.8vw] font-semibold tracking-[-0.04em] leading-[0.95]">{base}</h1>
-          {lvl.length > 0 && <p className="text-[2vw] text-[#C9DDD2]">{lvl.join(" / ")}</p>}
+        <div className="flex-1 px-[calc(var(--u)*4)] pt-[calc(var(--u)*4.4)] pb-[calc(var(--u)*8)] flex flex-col justify-center gap-[calc(var(--u)*1.4)] min-w-0">
+          <p className="text-[calc(var(--u)*1.9)] text-[#7FD6A8] font-semibold">{activityId ? "À ne pas manquer" : "Au centre, en ce moment"}</p>
+          <h1 className="font-display text-[calc(var(--u)*4.8)] font-semibold tracking-[-0.04em] leading-[0.95]">{base}</h1>
+          {lvl.length > 0 && <p className="text-[calc(var(--u)*2)] text-[#C9DDD2]">{lvl.join(" / ")}</p>}
           {a.profiles && (
-            <p className="text-[2vw] text-[#C9DDD2]">
+            <p className="text-[calc(var(--u)*2)] text-[#C9DDD2]">
               avec {a.profiles.first_name} {a.profiles.last_name}
             </p>
           )}
           {next.length > 0 ? (
-            <div className="flex flex-col gap-[0.6vw] mt-[0.6vw]">
+            <div className="flex flex-col gap-[calc(var(--u)*0.6)] mt-[calc(var(--u)*0.6)]">
               {next.map((s) => {
                 const pl = placesLabel(s);
                 return (
-                  <p key={s.id} className="text-[2vw] flex items-baseline gap-[1vw]">
+                  <p key={s.id} className="text-[calc(var(--u)*2)] flex items-baseline gap-[calc(var(--u)*1)]">
                     <b className="font-display font-semibold capitalize">{fmtDay(s.start_time)}</b>
                     <span className="tabular-nums">{fmtTime(s.start_time)}</span>
-                    {pl && <span className="text-[1.6vw] text-[#7FD6A8]">{pl.text}</span>}
+                    {pl && <span className="text-[calc(var(--u)*1.6)] text-[#7FD6A8]">{pl.text}</span>}
                   </p>
                 );
               })}
             </div>
           ) : (
-            <p className="text-[2vw] text-[#C9DDD2]">{(a.max_participants || 0) > 1 ? "Prochaines dates sur medsquare.be" : "Sur rendez-vous"}</p>
+            <p className="text-[calc(var(--u)*2)] text-[#C9DDD2]">{(a.max_participants || 0) > 1 ? "Prochaines dates sur medsquare.be" : "Sur rendez-vous"}</p>
           )}
-          <div className="flex items-center gap-[1.6vw] mt-[1vw]">
-            <div className="bg-white rounded-[1.2vw] p-[0.8vw]">
-              <WidgetQRCode url={`${SITE}/activites/${a.id}`} size={Math.round(window.innerWidth * 0.08)} className="!p-0 !shadow-none" />
-            </div>
-            <p className="text-[1.7vw] text-[#C9DDD2] max-w-[20vw]">Scannez pour voir les horaires et vous inscrire</p>
+          <div className="flex items-center gap-[calc(var(--u)*2)] mt-[calc(var(--u)*1.4)]">
+            <QR url={`${SITE}/activites/${a.id}`} size={8} />
+            <p className="text-[calc(var(--u)*1.8)] text-[#C9DDD2] max-w-[calc(var(--u)*22)] portrait:max-w-none leading-snug">Scannez pour voir les horaires et vous inscrire</p>
           </div>
         </div>
       </div>
@@ -556,6 +659,7 @@ export const ScreenActivity = ({ d, index = 0, activityId }: { d: ScreenData; in
   );
 };
 
+// ---------- Playlist automatique de la salle d’attente ----------
 export const ScreenPlaylist = ({ d }: { d: ScreenData }) => {
   const reduced = useReducedMotion();
   const [step, setStep] = useState(0);
@@ -604,13 +708,14 @@ export const ScreenPlaylist = ({ d }: { d: ScreenData }) => {
         <Screen id={cur.id as ScreenId} d={d} index={index} activityId={cur.activityId} />
       </div>
       {!reduced && (
-        <div aria-hidden="true" className="fixed left-0 right-0 bottom-0 h-[0.45vw] bg-[#0D3D2E]">
+        <div aria-hidden="true" className="fixed left-0 right-0 bottom-0 h-[calc(var(--u)*0.45)] bg-[#0D3D2E]">
           <div key={step} className="h-full bg-[#7FD6A8] origin-left" style={{ animation: `ms-progress ${slideMs}ms linear forwards` }} />
         </div>
       )}
     </div>
   );
 };
+
 
 export const Screen = ({ id, d, index = 0, activityId }: { id: ScreenId; d: ScreenData; index?: number; activityId?: string }) => {
   switch (id) {
@@ -628,6 +733,8 @@ export const Screen = ({ id, d, index = 0, activityId }: { id: ScreenId; d: Scre
       return <ScreenOrientation />;
     case "respiration":
       return <ScreenBreathe />;
+    case "calme":
+      return <ScreenCalm />;
     case "semaine":
       return <ScreenWeek d={d} />;
     case "infos":
@@ -647,11 +754,21 @@ export const Screen = ({ id, d, index = 0, activityId }: { id: ScreenId; d: Scre
   }
 };
 
+// Écran seul (sans playlist) : les écrans « tournants » changent d'élément tout seuls, en partant d'un point au hasard.
+const ROTATING = ["praticien", "activite", "locaux"];
 const BaloohScreen = ({ id }: { id: ScreenId }) => {
   const d = useScreenData();
-  const needsData = !["orientation", "respiration", "infos", "louer"].includes(id);
+  const [start] = useState(() => Math.floor(Math.random() * 1000));
+  const [tick, setTick] = useState(0);
+  const ms = (d.config?.slideSeconds || 15) * 1000;
+  useEffect(() => {
+    if (!ROTATING.includes(id)) return;
+    const t = setInterval(() => setTick((x) => x + 1), ms);
+    return () => clearInterval(t);
+  }, [id, ms]);
+  const needsData = !["orientation", "respiration", "calme", "infos", "louer"].includes(id);
   if (needsData && !d.ready) return <div className="h-screen w-screen bg-[#052E21]" />;
-  return <Screen id={id} d={d} />;
+  return <Screen id={id} d={d} index={start + tick} />;
 };
 
 export default BaloohScreen;

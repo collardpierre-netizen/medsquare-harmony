@@ -52,7 +52,7 @@ import WeeklyAllRoomsOverview from "@/components/dashboard/bookings/WeeklyAllRoo
 import MonthlyBillingExport from "@/components/dashboard/bookings/MonthlyBillingExport";
 import { Progress } from "@/components/ui/progress";
 
-/** Format court en euros (HTVA) */
+/** Format court en euros (TTC) */
 const eur0 = (v: number) =>
   new Intl.NumberFormat("fr-BE", { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(v);
 
@@ -337,7 +337,7 @@ const AdminBookings = () => {
     // Mois couverts par la période
     const monthsInRange = eachMonthOfInterval({ start: startOfMonth(rangeStart), end: startOfMonth(rangeEnd) });
 
-    // Calcul pur (testé) : heures ouvrables, occupation, CA forfait/horaire HTVA
+    // Calcul pur (testé) : heures ouvrables, occupation, CA forfait/horaire TTC
     const baseStats = computeRoomStats({
       rooms: allRooms as any,
       bookings: bookings as any,
@@ -721,7 +721,7 @@ const AdminBookings = () => {
         isPackageActiveInMonth(p as any, String(b.start_time).slice(0, 7)),
     );
 
-  /** Montant HTVA d'une réservation, remise (ponctuelle ou contractuelle) déduite. */
+  /** Montant TTC d'une réservation, remise (ponctuelle ou contractuelle) déduite. */
   const bookingAmount = (b: any) => {
     const room = allRooms.find((r) => r.id === b.room_id);
     return bookingBilledAmount(b as any, Number(room?.hourly_rate || 0), discounts as any, packages as any);
@@ -736,7 +736,7 @@ const AdminBookings = () => {
   };
 
   /**
-   * Total facturable HTVA d'un praticien : forfaits mensuels (le forfait prend le lead
+   * Total facturable TTC d'un praticien : forfaits mensuels (le forfait prend le lead
    * sur le tarif horaire) + réservations horaires non couvertes par un forfait,
    * remises déduites. Les pré-réservations sont isolées.
    */
@@ -823,7 +823,7 @@ const AdminBookings = () => {
                 Inclus au forfait
               </Badge>
               <span className="text-[10px] text-muted-foreground">
-                {booking.rooms?.hourly_rate ? `valeur horaire ${formatMoney((booking.rooms.hourly_rate || 0) * bookingHours(booking))} HTVA — non facturée` : ""}
+                {booking.rooms?.hourly_rate ? `valeur horaire ${formatMoney((booking.rooms.hourly_rate || 0) * bookingHours(booking))} TTC — non facturée` : ""}
               </span>
             </>
           ) : (
@@ -838,7 +838,7 @@ const AdminBookings = () => {
                       isPending ? "text-amber-600" : "text-emerald-600"
                     )}
                   >
-                    {formatMoney(amount.net)} HTVA
+                    {formatMoney(amount.net)} TTC
                   </span>
                   {amount.discount > 0 && (
                     <span className="text-[10px] text-muted-foreground">
@@ -1549,7 +1549,7 @@ const AdminBookings = () => {
                             </>
                           )}
                           <span className="font-medium text-foreground">
-                            {new Intl.NumberFormat("fr-BE", { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(room.revenue)} HTVA
+                            {new Intl.NumberFormat("fr-BE", { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(room.revenue)} TTC
                           </span>
                           <Badge
                             className={cn(
@@ -1586,7 +1586,7 @@ const AdminBookings = () => {
                       <div className="grid gap-2 sm:grid-cols-4 text-[11px]">
                         <div className="rounded-md border border-primary/30 bg-primary/5 px-2 py-1.5">
                           <p className="text-primary font-medium">Inclus au forfait</p>
-                          <p className="font-semibold text-foreground">{eur0(room.flatRevenue)} HTVA</p>
+                          <p className="font-semibold text-foreground">{eur0(room.flatRevenue)} TTC</p>
                           {room.coveredHourlyValue > 0 && (
                             <p className="text-muted-foreground italic">
                               dont {eur0(room.coveredHourlyValue)} d'heures couvertes (non facturées en sus)
@@ -1595,7 +1595,7 @@ const AdminBookings = () => {
                         </div>
                         <div className="rounded-md border border-emerald-500/30 bg-emerald-500/5 px-2 py-1.5">
                           <p className="text-emerald-700 font-medium">Horaire facturé</p>
-                          <p className="font-semibold text-foreground">{eur0(room.hourlyRevenue)} HTVA</p>
+                          <p className="font-semibold text-foreground">{eur0(room.hourlyRevenue)} TTC</p>
                           <p className="text-muted-foreground">
                             {room.bookedHours.toFixed(1)}h réservées (battement inclus)
                           </p>
@@ -1607,7 +1607,7 @@ const AdminBookings = () => {
                         </div>
                         <div className="rounded-md border border-amber-500/30 bg-amber-500/5 px-2 py-1.5">
                           <p className="text-amber-700 font-medium">Potentiel (en attente)</p>
-                          <p className="font-semibold text-foreground">{eur0(room.pendingHourlyRevenue)} HTVA</p>
+                          <p className="font-semibold text-foreground">{eur0(room.pendingHourlyRevenue)} TTC</p>
                           <p className="text-muted-foreground">
                             {room.pendingHours.toFixed(1)}h pré-réservées
                           </p>
@@ -1635,7 +1635,7 @@ const AdminBookings = () => {
                       <span className="font-semibold">Taux d'occupation moyen global</span>
                       <div className="flex items-center gap-3">
                         <span className="text-sm font-semibold text-foreground">
-                          Total : {new Intl.NumberFormat("fr-BE", { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(occupancyData.totalRevenue)} HTVA
+                          Total : {new Intl.NumberFormat("fr-BE", { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(occupancyData.totalRevenue)} TTC
                         </span>
                         <Badge
                           className={cn(
@@ -1671,19 +1671,19 @@ const AdminBookings = () => {
                       <span>
                         Inclus au forfait :{" "}
                         <span className="font-medium text-foreground">
-                          {eur0(occupancyData.totalFlatRevenue)} HTVA
+                          {eur0(occupancyData.totalFlatRevenue)} TTC
                         </span>
                       </span>
                       <span>
                         Horaire facturé :{" "}
                         <span className="font-medium text-foreground">
-                          {eur0(occupancyData.totalHourlyRevenue)} HTVA
+                          {eur0(occupancyData.totalHourlyRevenue)} TTC
                         </span>
                       </span>
                       <span className="text-amber-700">
                         Potentiel (en attente) :{" "}
                         <span className="font-medium">
-                          {eur0(occupancyData.totalPendingRevenue)} HTVA · {occupancyData.totalPendingHours.toFixed(1)}h
+                          {eur0(occupancyData.totalPendingRevenue)} TTC · {occupancyData.totalPendingHours.toFixed(1)}h
                         </span>
                       </span>
                       <span>
@@ -1813,7 +1813,7 @@ const AdminBookings = () => {
                             </span>
                             {p.monthlyFee > 0 && (
                               <span className="ml-auto text-xs font-semibold">
-                                {eur0(p.monthlyFee)} HTVA / mois
+                                {eur0(p.monthlyFee)} TTC / mois
                               </span>
                             )}
                           </div>
@@ -1862,26 +1862,26 @@ const AdminBookings = () => {
                                 </Badge>
                                 {billing.hasFlat && (
                                   <Badge variant="outline" className="text-xs shrink-0 border-primary/30 text-primary bg-primary/5">
-                                    Inclus au forfait {formatMoney(billing.flat)} HTVA
+                                    Inclus au forfait {formatMoney(billing.flat)} TTC
                                     {billing.coveredHours > 0 && ` · ${formatHours(billing.coveredHours)}`}
                                   </Badge>
                                 )}
                                 <Badge variant="outline" className="text-xs shrink-0 text-emerald-700 border-emerald-500/30 bg-emerald-500/5">
-                                  Horaire facturé {formatMoney(billing.hourly)} HTVA
+                                  Horaire facturé {formatMoney(billing.hourly)} TTC
                                   {billing.billedHours > 0 && ` · ${formatHours(billing.billedHours)}`}
                                 </Badge>
                                 {billing.discountTotal > 0 && (
                                   <Badge variant="outline" className="text-xs shrink-0 text-sky-700 border-sky-500/30 bg-sky-500/5">
-                                    Remises −{formatMoney(billing.discountTotal)} HTVA
+                                    Remises −{formatMoney(billing.discountTotal)} TTC
                                   </Badge>
                                 )}
                                 {billing.pendingHours > 0 && (
                                   <Badge variant="outline" className="text-xs shrink-0 text-amber-700 border-amber-500/30 bg-amber-500/5">
-                                    Pré-réservations {formatMoney(billing.pendingHourly)} HTVA · {formatHours(billing.pendingHours)}
+                                    Pré-réservations {formatMoney(billing.pendingHourly)} TTC · {formatHours(billing.pendingHours)}
                                   </Badge>
                                 )}
                                 <Badge variant="outline" className="text-xs shrink-0 font-semibold text-emerald-600 border-emerald-200">
-                                  Total {formatMoney(billing.total)} HTVA
+                                  Total {formatMoney(billing.total)} TTC
                                 </Badge>
 
                               </div>

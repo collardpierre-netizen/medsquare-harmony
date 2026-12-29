@@ -22,6 +22,7 @@ const READY_SCREENS: [string, string][] = [
   ["semaine", "Cette semaine au centre"],
   ["louer", "Un cabinet vous attend"],
   ["respiration", "Une minute pour respirer"],
+  ["calme", "Merci de garder le calme"],
   ["infos", "Infos pratiques et heure"],
   ["chiffres", "Le centre en chiffres"],
 ];

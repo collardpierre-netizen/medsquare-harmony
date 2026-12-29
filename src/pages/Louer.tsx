@@ -175,7 +175,7 @@ const Louer = () => {
             </div>
             <div className="rounded-2xl bg-white/[0.07] p-4 md:p-5">
               <dd className="font-display text-3xl md:text-4xl font-semibold text-[#7FD6A8]">{minHourly ? `${minHourly} €` : "—"}</dd>
-              <dt className="text-xs md:text-sm text-white/70 mt-1">de l'heure, dès (HTVA)</dt>
+              <dt className="text-xs md:text-sm text-white/70 mt-1">de l'heure, dès (TTC)</dt>
             </div>
             <div className="rounded-2xl bg-white/[0.07] p-4 md:p-5">
               <dd className="font-display text-3xl md:text-4xl font-semibold text-[#7FD6A8]">{loading ? "—" : `${totalFree} h`}</dd>
@@ -190,7 +190,7 @@ const Louer = () => {
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-5 mb-10">
           <div>
             <h2 className="font-display font-semibold text-3xl md:text-5xl tracking-tight mb-3">Libre cette semaine</h2>
-            <p className="text-muted-foreground">Calculé en direct à partir de l'agenda du centre. Tarifs HTVA.</p>
+            <p className="text-muted-foreground">Calculé en direct à partir de l'agenda du centre. Tarifs TTC.</p>
           </div>
           <div role="group" aria-label="Formule" className="inline-flex bg-card rounded-full p-1 self-start border border-border">
             {(["heure", "forfait"] as Formula[]).map((f) => (
@@ -271,7 +271,7 @@ const Louer = () => {
                     <div className="mt-auto pt-3 border-t border-border/70">
                       {formula === "heure" ? (
                         <p className="text-sm">
-                          <span className="font-display text-2xl font-semibold text-primary">{room.hourly_rate ?? "—"} €</span> / heure HTVA
+                          <span className="font-display text-2xl font-semibold text-primary">{room.hourly_rate ?? "—"} €</span> / heure TTC
                         </p>
                       ) : cheapest ? (
                         <div className="text-sm space-y-1">

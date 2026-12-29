@@ -56,9 +56,9 @@ import {
 import type { PractitionerPackage } from "@/lib/practitionerPackages";
 import { isPackageActiveInMonth, bookingBilledAmount, packageMonthlyFee, dedupeOverlappingBookings, type BillingDiscount } from "@/lib/roomBilling";
 
-const eur = (n: number) => `${Math.round(n).toLocaleString("fr-BE")} € HTVA`;
+const eur = (n: number) => `${Math.round(n).toLocaleString("fr-BE")} € TTC`;
 
-/** Forfait mensuel (HTVA) d'une salle privatisée pour un mois donné, ou null. */
+/** Forfait mensuel (TTC) d'une salle privatisée pour un mois donné, ou null. */
 const getRoomMonthlyFee = (
   room: {
     is_available: boolean;
@@ -425,7 +425,7 @@ const AdminProfitability = () => {
               Rentabilité
             </h1>
             <p className="text-sm text-muted-foreground">
-              Recettes, charges encodées, marge nette et rendement. Tous les montants sont HTVA.
+              Recettes, charges encodées, marge nette et rendement. Tous les montants sont TTC.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
@@ -526,7 +526,7 @@ const AdminProfitability = () => {
           </CardHeader>
           <CardContent className="flex flex-wrap items-end gap-3">
             <div className="space-y-1">
-              <Label htmlFor="investment">Investissement (€ HTVA)</Label>
+              <Label htmlFor="investment">Investissement (€ TTC)</Label>
               <Input
                 id="investment"
                 inputMode="decimal"
@@ -547,7 +547,7 @@ const AdminProfitability = () => {
           <Card>
             <CardHeader>
               <CardTitle className="text-base">Recettes vs dépenses</CardTitle>
-              <CardDescription>Par mois, en € HTVA</CardDescription>
+              <CardDescription>Par mois, en € TTC</CardDescription>
             </CardHeader>
             <CardContent>
               <ChartContainer
@@ -572,7 +572,7 @@ const AdminProfitability = () => {
           <Card>
             <CardHeader>
               <CardTitle className="text-base">Marge nette</CardTitle>
-              <CardDescription>Évolution mensuelle, en € HTVA</CardDescription>
+              <CardDescription>Évolution mensuelle, en € TTC</CardDescription>
             </CardHeader>
             <CardContent>
               <ChartContainer
@@ -597,7 +597,7 @@ const AdminProfitability = () => {
             <CardHeader>
               <CardTitle className="text-base">Ventilation des dépenses</CardTitle>
               <CardDescription>
-                Répartition par catégorie sur la période analysée, en € HTVA
+                Répartition par catégorie sur la période analysée, en € TTC
               </CardDescription>
             </CardHeader>
             <CardContent className="grid gap-4 lg:grid-cols-2 items-center">
@@ -620,7 +620,7 @@ const AdminProfitability = () => {
                   <ChartTooltip
                     content={
                       <ChartTooltipContent
-                        formatter={(v, n) => `${n} : ${Number(v).toLocaleString("fr-BE")} € HTVA`}
+                        formatter={(v, n) => `${n} : ${Number(v).toLocaleString("fr-BE")} € TTC`}
                       />
                     }
                   />
@@ -661,7 +661,7 @@ const AdminProfitability = () => {
           <CardHeader>
             <CardTitle className="text-base">Détail mensuel</CardTitle>
             <CardDescription>
-              Montants HTVA, remises déduites. Les pré-réservations sont hors recettes confirmées et hors marge. Les
+              Montants TTC, remises déduites. Les pré-réservations sont hors recettes confirmées et hors marge. Les
               charges trimestrielles/annuelles sont lissées par mois.
             </CardDescription>
           </CardHeader>
@@ -721,7 +721,7 @@ const AdminProfitability = () => {
           <CardHeader>
             <CardTitle className="text-base">Dépenses encodées</CardTitle>
             <CardDescription>
-              Crédit, charges, précompte, assurances… récurrentes ou ponctuelles. Montants HTVA.
+              Crédit, charges, précompte, assurances… récurrentes ou ponctuelles. Montants TTC.
             </CardDescription>
           </CardHeader>
           <CardContent className="overflow-x-auto">
@@ -793,7 +793,7 @@ const AdminProfitability = () => {
         <DialogContent className="max-w-lg">
           <DialogHeader>
             <DialogTitle>{form.id ? "Modifier la dépense" : "Nouvelle dépense"}</DialogTitle>
-            <DialogDescription>Tous les montants sont encodés HTVA.</DialogDescription>
+            <DialogDescription>Tous les montants sont encodés TTC.</DialogDescription>
           </DialogHeader>
           <div className="space-y-4">
             <div className="space-y-1">
@@ -822,7 +822,7 @@ const AdminProfitability = () => {
                 </Select>
               </div>
               <div className="space-y-1">
-                <Label htmlFor="amount">Montant (€ HTVA)</Label>
+                <Label htmlFor="amount">Montant (€ TTC)</Label>
                 <Input
                   id="amount"
                   inputMode="decimal"

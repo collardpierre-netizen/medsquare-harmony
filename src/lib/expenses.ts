@@ -9,7 +9,7 @@
  *      annuelle     → montant / 12
  *  - ponctuelle : imputée en totalité sur le mois de expense_date.
  *
- * Tous les montants sont HTVA.
+ * Tous les montants sont TTC.
  */
 
 export const EXPENSE_CATEGORIES = [

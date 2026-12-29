@@ -234,7 +234,7 @@ const EspaceDetail = () => {
                   {room.credits_info && (
                     <p className="text-sm text-muted-foreground mb-1">{room.credits_info}</p>
                   )}
-                  <p className="text-xs text-muted-foreground mb-4">Tous les tarifs sont indiqués HTVA.</p>
+                  <p className="text-xs text-muted-foreground mb-4">Tous les tarifs sont indiqués TTC.</p>
 
                   {/* Hourly rate highlight */}
                   {room.hourly_rate != null && room.hourly_rate > 0 && (

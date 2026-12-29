@@ -75,26 +75,38 @@ const WidgetRental = ({ config }: { config: WidgetConfig }) => {
 
   const minRate = Math.min(...items.map((x) => x.room.hourly_rate || Infinity));
   const current = items[index % Math.max(items.length, 1)];
+  const photos = (current?.room.photos || []).filter(Boolean);
+
+  // Plusieurs photos pour un même espace : elles défilent pendant que l'espace est affiché
+  const [shot, setShot] = useState(0);
+  useEffect(() => {
+    setShot(0);
+    if (photos.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const every = Math.max(2000, ((config.settings.scrollInterval || 6) * 1000) / Math.min(photos.length, 3));
+    const t = setInterval(() => setShot((x) => x + 1), every);
+    return () => clearInterval(t);
+  }, [current?.room.id, photos.length, config.settings.scrollInterval]);
+  const qrPx = typeof window === "undefined" ? 140 : Math.round((window.innerHeight > window.innerWidth ? Math.min(window.innerWidth * 0.0125, window.innerHeight * 0.007) : Math.min(window.innerWidth * 0.01, window.innerHeight * 0.017778)) * 8);
 
   return (
-    <div className="relative h-full w-full overflow-hidden bg-[#04241A] text-white font-sans">
-      <div aria-hidden="true" className="absolute left-[40%] -top-[25%] w-[45vw] h-[45vw] rounded-full bg-[#1F8A5E] blur-[120px] opacity-60" />
-      <div className="relative h-full grid grid-cols-[1.25fr_1fr] gap-[3vw] p-[4.5vw]">
-        <div className="flex flex-col min-w-0">
-          <span className="self-start rounded-full bg-[#7FD6A8] text-[#052E21] font-semibold px-[1.4vw] py-[0.6vw] text-[1.4vw]">
+    <div className="ms-screen relative h-full w-full overflow-hidden bg-[#04241A] text-white font-sans">
+      <div aria-hidden="true" className="absolute left-[40%] -top-[25%] w-[calc(var(--u)*45)] h-[calc(var(--u)*45)] rounded-full bg-[#1F8A5E] blur-[120px] opacity-60" />
+      <div className="relative h-full grid grid-cols-[1.2fr_1fr] portrait:grid-cols-1 portrait:grid-rows-[auto_1fr] gap-[calc(var(--u)*3.5)] p-[calc(var(--u)*4.5)]">
+        <div className="flex flex-col min-w-0 portrait:order-2">
+          <span className="self-start rounded-full bg-[#7FD6A8] text-[#052E21] font-semibold px-[calc(var(--u)*1.4)] py-[calc(var(--u)*0.6)] text-[calc(var(--u)*1.4)]">
             Praticiens, thérapeutes, profs
           </span>
-          <h1 className="font-display font-semibold leading-[0.95] tracking-tight text-[6.4vw] mt-[2vw]">
+          <h1 className="font-display font-semibold leading-[0.95] tracking-tight text-[calc(var(--u)*6)] mt-[calc(var(--u)*2)]">
             {config.settings.title || "Un cabinet vous attend à Ath."}
           </h1>
-          <p className="text-[1.9vw] leading-snug text-white/75 mt-[1.6vw] max-w-[44vw]">
+          <p className="text-[calc(var(--u)*1.9)] leading-snug text-white/75 mt-[calc(var(--u)*1.6)] max-w-[calc(var(--u)*44)] portrait:max-w-none">
             À l'heure pour tester, au forfait pour s'installer. Parking, réservation en ligne, et votre page sur medsquare.be.
           </p>
-          <div className="flex flex-wrap gap-[0.8vw] mt-[2vw]">
+          <div className="flex flex-wrap gap-[calc(var(--u)*0.8)] mt-[calc(var(--u)*2)]">
             {items.map((x, i) => (
               <span
                 key={x.room.id}
-                className={`rounded-full px-[1.3vw] py-[0.6vw] text-[1.5vw] transition-colors duration-500 ${
+                className={`rounded-full px-[calc(var(--u)*1.3)] py-[calc(var(--u)*0.6)] text-[calc(var(--u)*1.5)] transition-colors duration-500 ${
                   i === index % items.length ? "bg-white text-[#052E21] font-semibold" : "bg-white/10"
                 }`}
               >
@@ -102,50 +114,57 @@ const WidgetRental = ({ config }: { config: WidgetConfig }) => {
               </span>
             ))}
           </div>
-          <div className="mt-auto flex items-center gap-[1.6vw]">
-            <WidgetQRCode url={RENT_URL} size={Math.round(window.innerWidth * 0.075)} className="!rounded-[1.2vw] !p-[0.5vw]" />
-            <div>
-              <p className="text-[2vw] font-semibold">Scannez pour voir ce qui est libre</p>
-              <p className="text-[1.5vw] text-[#8FB5A2]">
-                medsquare.be/louer{Number.isFinite(minRate) ? ` · dès ${minRate} €/h HTVA` : ""} · Meslin-l'Évêque
+          <div className="mt-auto pt-[calc(var(--u)*3)] flex items-center gap-[calc(var(--u)*2.4)]">
+            <div className="bg-white rounded-[calc(var(--u)*1.8)] p-[calc(var(--u)*1.1)] shrink-0">
+              <WidgetQRCode url={RENT_URL} size={qrPx} className="!p-0 !shadow-none" />
+            </div>
+            <div className="flex flex-col gap-[calc(var(--u)*0.6)]">
+              <p className="text-[calc(var(--u)*2)] font-semibold leading-tight">Scannez pour voir ce qui est libre</p>
+              <p className="text-[calc(var(--u)*1.5)] text-[#8FB5A2] leading-snug">
+                medsquare.be/louer{Number.isFinite(minRate) ? ` · dès ${minRate} €/h TTC` : ""}
+                <br />
+                Meslin-l'Évêque
               </p>
             </div>
           </div>
         </div>
 
-        <div className="flex flex-col gap-[1.2vw] min-h-0">
-          <div className="relative flex-1 min-h-0 overflow-hidden rounded-t-[16vw] rounded-b-[1.8vw] bg-white/5">
-            {items.map((x, i) =>
-              x.room.photos?.[0] ? (
-                <img
-                  key={x.room.id}
-                  src={x.room.photos[0]}
-                  alt={x.room.name}
-                  className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ${
-                    i === index % items.length ? "opacity-100" : "opacity-0"
-                  }`}
-                />
-              ) : null,
+        <div className="flex flex-col gap-[calc(var(--u)*1.4)] min-h-0 portrait:order-1">
+          <div className="relative flex-1 min-h-[calc(var(--u)*40)] overflow-hidden rounded-[calc(var(--u)*2.6)] bg-white/5">
+            {photos.map((src, i) => (
+              <img
+                key={src}
+                src={src}
+                alt={current?.room.name || ""}
+                className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ${i === shot % photos.length ? "opacity-100" : "opacity-0"}`}
+              />
+            ))}
+            {photos.length > 1 && (
+              <div className="absolute left-0 right-0 bottom-[calc(var(--u)*1.4)] flex justify-center gap-[calc(var(--u)*0.6)]">
+                {photos.map((_, i) => (
+                  <span key={i} className={`h-[calc(var(--u)*0.6)] rounded-full transition-all duration-500 ${i === shot % photos.length ? "w-[calc(var(--u)*2.2)] bg-white" : "w-[calc(var(--u)*0.6)] bg-white/50"}`} />
+                ))}
+              </div>
             )}
           </div>
           {current && (
-            <div className="flex items-end justify-between gap-[1vw]">
+            <div className="flex items-end justify-between gap-[calc(var(--u)*1)]">
               <div>
-                <p className="font-display font-semibold text-[2.6vw] leading-none">{current.room.name}</p>
-                <p className="text-[1.4vw] text-white/70 mt-[0.4vw]">
+                <p className="font-display font-semibold text-[calc(var(--u)*2.6)] leading-none">{current.room.name}</p>
+                <p className="text-[calc(var(--u)*1.4)] text-white/70 mt-[calc(var(--u)*0.5)]">
                   {[current.room.surface_area ? `${current.room.surface_area} m²` : null, current.room.capacity ? `${current.room.capacity} pers.` : null]
                     .filter(Boolean)
                     .join(" · ")}
                 </p>
               </div>
               {current.room.hourly_rate ? (
-                <p className="text-[1.5vw] text-white/80">
-                  <span className="font-display font-semibold text-[2.6vw] text-[#7FD6A8]">{current.room.hourly_rate} €</span> / h
+                <p className="text-[calc(var(--u)*1.5)] text-white/80">
+                  <span className="font-display font-semibold text-[calc(var(--u)*2.6)] text-[#7FD6A8]">{current.room.hourly_rate} €</span> / h
                 </p>
               ) : null}
             </div>
           )}
-          <img src="/logo-medsquare.png" alt="MedSquare" className="self-end h-[3.6vw] brightness-0 invert opacity-90" />
+          <img src="/logo-medsquare-white.png" alt="MedSquare" className="self-end h-[calc(var(--u)*2.7)] w-auto portrait:hidden" />
         </div>
       </div>
     </div>

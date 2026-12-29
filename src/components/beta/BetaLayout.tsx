@@ -137,7 +137,7 @@ const BetaLayout = ({ children, dark = true, banner = true }: { children: ReactN
             <div className="lg:col-span-3 flex flex-col gap-2.5 text-sm">
               <p className="text-[#7FD6A8] font-semibold">Nous trouver</p>
               <p className="leading-relaxed">
-                MedSquare SRL · BCE BE 1023.173.618
+                MedSquare SRL · BCE 1023.173.618 · non assujettie à la TVA
                 <br />
                 25 rue de la Procession
                 <br />

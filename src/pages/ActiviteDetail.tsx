@@ -333,7 +333,7 @@ const ActiviteDetail = () => {
               {!activity.is_free && prices.length > 0 && (() => {
                 const minPrice = Math.min(...prices.map((p) => p.price));
                 const vatModes = new Set(prices.map((p) => p.vat_mode));
-                const vatLabel = vatModes.size === 1 ? (vatModes.has("ttc") ? "TTC" : "HTVA") : "HTVA/TTC";
+                const vatLabel = vatModes.size === 1 ? "TTC" : "TTC";
                 return (
                   <span className="inline-flex items-center rounded-full bg-primary text-primary-foreground px-4 py-1.5 text-sm font-semibold shadow-sm">
                     Dès {minPrice} € {vatLabel}
@@ -342,7 +342,7 @@ const ActiviteDetail = () => {
               })()}
               {!activity.is_free && prices.length === 0 && activity.price && (
                 <span className="inline-flex items-center rounded-full bg-primary text-primary-foreground px-4 py-1.5 text-sm font-semibold shadow-sm">
-                  {activity.price} € HTVA
+                  {activity.price} € TTC
                 </span>
               )}
               {activity.is_free && (
@@ -489,7 +489,7 @@ const ActiviteDetail = () => {
                             {p.price} €
                           </span>
                           <span className="ml-2 inline-flex items-center rounded-full bg-muted px-2 py-0.5 text-[10px] font-medium text-muted-foreground">
-                            {p.vat_mode === "ttc" ? "TTC" : "HTVA"}
+                            TTC
                           </span>
                         </div>
                       </div>
@@ -501,7 +501,7 @@ const ActiviteDetail = () => {
                     <div className="text-right">
                       <span className="font-display text-lg font-semibold text-primary">{activity.price} €</span>
                       <span className="ml-2 inline-flex items-center rounded-full bg-muted px-2 py-0.5 text-[10px] font-medium text-muted-foreground">
-                        HTVA
+                        TTC
                       </span>
                     </div>
                   </div>

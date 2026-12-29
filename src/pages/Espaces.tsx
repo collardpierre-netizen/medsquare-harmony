@@ -209,7 +209,7 @@ const Espaces = () => {
               {pricingRoom.credits_info && (
                 <p className="text-sm text-primary font-medium">{pricingRoom.credits_info}</p>
               )}
-              <p className="text-xs text-muted-foreground">Tous les tarifs sont indiqués HTVA.</p>
+              <p className="text-xs text-muted-foreground">Tous les tarifs sont indiqués TTC.</p>
 
               {/* Hourly rate highlight */}
               {pricingRoom.hourly_rate != null && pricingRoom.hourly_rate > 0 && (

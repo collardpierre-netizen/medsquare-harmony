@@ -234,7 +234,7 @@ const BookingGrid = () => {
                   <div key={r.id} className="grid gap-1 items-stretch" style={{ gridTemplateColumns: `150px repeat(${hours.length}, minmax(0,1fr))` }}>
                     <div className="flex flex-col justify-center pr-2">
                       <span className="font-semibold text-sm">{r.name}</span>
-                      {r.hourly_rate ? <span className="text-xs text-muted-foreground">{r.hourly_rate} €/h HTVA</span> : null}
+                      {r.hourly_rate ? <span className="text-xs text-muted-foreground">{r.hourly_rate} €/h TTC</span> : null}
                     </div>
                     {hours.map((h) => {
                       const st = cellState(r.id, h);
@@ -288,7 +288,7 @@ const BookingGrid = () => {
                 ))}
                 <div className="flex justify-between items-baseline">
                   <span className="text-sm text-[#C9DDD2]">
-                    {totalHours} h · total HTVA
+                    {totalHours} h · total TTC
                   </span>
                   <span className="font-display text-4xl font-semibold text-[#7FD6A8]">{total} €</span>
                 </div>

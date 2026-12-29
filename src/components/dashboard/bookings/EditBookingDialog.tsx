@@ -399,7 +399,7 @@ const EditBookingDialog = ({
             <div className="flex items-center gap-2">
               <Percent className="h-4 w-4 text-muted-foreground" />
               <div>
-                <Label className="text-sm">Remise de facturation (HTVA)</Label>
+                <Label className="text-sm">Remise de facturation (TTC)</Label>
                 <p className="text-xs text-muted-foreground">
                   Prend le lead sur la remise contractuelle du praticien.
                 </p>
@@ -413,7 +413,7 @@ const EditBookingDialog = ({
                   <SelectContent>
                     <SelectItem value="none">Aucune remise</SelectItem>
                     <SelectItem value="percent">Pourcentage (%)</SelectItem>
-                    <SelectItem value="amount">Montant fixe (€ HTVA)</SelectItem>
+                    <SelectItem value="amount">Montant fixe (€ TTC)</SelectItem>
                     <SelectItem value="hourly_rate">Tarif horaire négocié (€/h)</SelectItem>
                   </SelectContent>
                 </Select>

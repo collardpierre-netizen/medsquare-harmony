@@ -141,7 +141,7 @@ const Footer = () => {
 
         <div className="mt-12 pt-8 border-t border-background/10 flex flex-col sm:flex-row justify-between gap-2">
           <p className="text-background/50 text-sm">
-            © {new Date().getFullYear()} MedSquare SRL · BCE BE 1023.173.618
+            © {new Date().getFullYear()} MedSquare SRL · BCE 1023.173.618 · non assujettie à la TVA
           </p>
           <p className="text-background/50 text-sm flex flex-wrap gap-x-4 gap-y-1">
             <Link to="/mentions-legales" className="hover:text-background">Mentions légales</Link>

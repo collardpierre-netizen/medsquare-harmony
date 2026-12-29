@@ -99,8 +99,8 @@ const formatDate = (iso: string) =>
 const formatValue = (row: Pick<DiscountRow, "discount_type" | "discount_value">) => {
   const v = Number(row.discount_value);
   if (row.discount_type === "percent") return `−${v} %`;
-  if (row.discount_type === "amount") return `−${v} € HTVA`;
-  return `${v} €/h HTVA`;
+  if (row.discount_type === "amount") return `−${v} € TTC`;
+  return `${v} €/h TTC`;
 };
 
 const PractitionerDiscounts = () => {
@@ -361,7 +361,7 @@ const PractitionerDiscounts = () => {
                     <SelectTrigger><SelectValue /></SelectTrigger>
                     <SelectContent>
                       <SelectItem value="percent">Pourcentage (%)</SelectItem>
-                      <SelectItem value="amount">Montant fixe (€ HTVA)</SelectItem>
+                      <SelectItem value="amount">Montant fixe (€ TTC)</SelectItem>
                       {editing.applies_to === "hourly" && (
                         <SelectItem value="hourly_rate">Tarif horaire négocié (€/h)</SelectItem>
                       )}

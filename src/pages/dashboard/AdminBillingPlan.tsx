@@ -6,7 +6,7 @@
  * (remises déduites), alertes d'échéance (forfait/remise arrivé à terme →
  * passage au tarif plein) et notes libres de préparation de facturation.
  *
- * Tous les montants sont HTVA.
+ * Tous les montants sont TTC.
  */
 
 import { useMemo, useState } from "react";
@@ -413,7 +413,7 @@ const AdminBillingPlan = () => {
             <h1 className="ms-page-title"> Plan de facturation
             </h1>
             <p className="text-sm text-muted-foreground mt-1">
-              Quoi facturer, à qui et pourquoi pour le mois sélectionné. Montants HTVA.
+              Quoi facturer, à qui et pourquoi pour le mois sélectionné. Montants TTC.
             </p>
           </div>
           <div className="flex items-center gap-2">
@@ -491,7 +491,7 @@ const AdminBillingPlan = () => {
           <CardHeader>
             <CardTitle>À facturer ce mois</CardTitle>
             <CardDescription>
-              {plan.length} praticien(s) · total {eur(planTotal)} HTVA
+              {plan.length} praticien(s) · total {eur(planTotal)} TTC
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
@@ -553,7 +553,7 @@ const AdminBillingPlan = () => {
                     <TableHead>Objet</TableHead>
                     <TableHead>Praticien</TableHead>
                     <TableHead>Salle</TableHead>
-                    <TableHead className="text-right">Montant HTVA</TableHead>
+                    <TableHead className="text-right">Montant TTC</TableHead>
                     <TableHead>Statut</TableHead>
                     <TableHead className="w-[100px]"></TableHead>
                   </TableRow>
@@ -689,7 +689,7 @@ const AdminBillingPlan = () => {
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1.5">
-                  <Label>Montant HTVA (optionnel)</Label>
+                  <Label>Montant TTC (optionnel)</Label>
                   <Input
                     type="number"
                     step="0.01"

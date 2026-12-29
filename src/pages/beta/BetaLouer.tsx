@@ -138,7 +138,7 @@ const BetaLouer = () => {
                 </div>
                 <div className="p-5 flex flex-col gap-1.5 flex-1">
                   <p className="font-display text-2xl font-semibold">{room.name}</p>
-                  {room.hourly_rate && <p className="text-lg font-semibold text-[#084734]">{room.hourly_rate} €/h HTVA</p>}
+                  {room.hourly_rate && <p className="text-lg font-semibold text-[#084734]">{room.hourly_rate} €/h TTC</p>}
                   <p className="text-sm text-[#3F5148]">
                     {[room.surface_area && `${room.surface_area} m²`, room.floor === "RDC" ? "rez-de-chaussée" : room.floor && `${room.floor} étage`, isSalle && room.capacity && `${room.capacity} personnes`]
                       .filter(Boolean)
@@ -177,7 +177,7 @@ const BetaLouer = () => {
                   +
                 </button>
               </div>
-              <p className="text-[13px] text-[#C9DDD2]">{ref.name}, par mois, HTVA. La formule la moins chère est en vert.</p>
+              <p className="text-[13px] text-[#C9DDD2]">{ref.name}, par mois, TTC (MedSquare n’est pas assujettie à la TVA). La formule la moins chère est en vert.</p>
               {sim.map((s) => (
                 <div key={s.label} className={cn("flex justify-between rounded-2xl px-4 py-3.5", s.value === best ? "bg-[#7FD6A8] text-[#052E21] font-semibold" : "bg-[#0D3D2E]")}>
                   <span>{s.label}</span>

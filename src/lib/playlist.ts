@@ -10,6 +10,7 @@ export const PLAYLIST_SCREENS: { id: string; label: string }[] = [
   { id: "louer", label: "Espaces à louer" },
   { id: "infos", label: "Infos pratiques, heure et météo" },
   { id: "respiration", label: "Une minute pour respirer" },
+  { id: "calme", label: "Merci de garder le calme" },
   { id: "chiffres", label: "Le centre en chiffres" },
 ];
 
@@ -32,7 +33,7 @@ export interface PlaylistConfig {
 
 export const DEFAULT_PLAYLIST: PlaylistConfig = {
   slideSeconds: 15,
-  screens: ["aujourdhui", "praticien", "activite", "orientation", "locaux", "semaine", "praticien", "louer", "infos", "activite", "respiration", "chiffres"],
+  screens: ["aujourdhui", "praticien", "activite", "orientation", "locaux", "semaine", "praticien", "louer", "infos", "activite", "respiration", "calme", "chiffres"],
   night: { enabled: true, from: 22, to: 7 },
   countdown: true,
   featured: [],

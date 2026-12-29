@@ -10,7 +10,7 @@ const UPDATED = "29 décembre 2026";
 const COMPANY = {
   name: "MedSquare SRL",
   address: "Rue de la Procession 25, 7822 Ath (Meslin-l’Évêque), Belgique",
-  bce: "BE 1023.173.618",
+  bce: "1023.173.618",
   email: "medsquare7822@gmail.com",
   phone: "+32 498 64 41 30",
 };
@@ -49,7 +49,8 @@ const Identity = () => (
   <ul>
     <li>Dénomination : {COMPANY.name} (société à responsabilité limitée)</li>
     <li>Siège : {COMPANY.address}</li>
-    <li>Numéro d’entreprise (BCE) et TVA : {COMPANY.bce}</li>
+    <li>Numéro d’entreprise (BCE) : {COMPANY.bce}</li>
+    <li>MedSquare SRL n’est pas assujettie à la TVA : les prix affichés sont des prix finaux, toutes taxes comprises.</li>
     <li>
       E-mail : <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>
     </li>

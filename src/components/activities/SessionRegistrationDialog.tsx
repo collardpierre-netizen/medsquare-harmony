@@ -384,7 +384,7 @@ const SessionRegistrationDialog = ({
                     <SelectContent>
                       {activityPrices.map((p) => (
                         <SelectItem key={p.id} value={p.id}>
-                          {p.label} — {p.price} € {p.vat_mode === "ttc" ? "TTC" : "HTVA"}
+                          {p.label} — {p.price} € TTC
                           {" "}({p.billing_frequency === "unit" ? "à l'unité" : p.billing_frequency})
                         </SelectItem>
                       ))}
@@ -393,7 +393,7 @@ const SessionRegistrationDialog = ({
                 </>
               ) : (
                 <p className="text-sm font-medium">
-                  {activity.price ?? "—"} € HTVA
+                  {activity.price ?? "—"} € TTC
                 </p>
               )}
             </div>

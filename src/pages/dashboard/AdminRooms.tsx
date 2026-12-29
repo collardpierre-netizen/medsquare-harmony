@@ -730,7 +730,7 @@ const AdminRooms = () => {
               {/* Monthly flat fee — replaces hourly-rate revenue calc for months covered by privatization */}
               {(form.privatized_from || !form.is_available) && (
                 <div className="pt-2 border-t border-border/60">
-                  <Label className="text-xs">Forfait mensuel de privatisation (€ HTVA)</Label>
+                  <Label className="text-xs">Forfait mensuel de privatisation (€ TTC)</Label>
                   <p className="text-[11px] text-muted-foreground mb-1.5">
                     Si renseigné, ce forfait remplace le calcul « heures × tarif horaire » dans les statistiques et l'export mensuel pour chaque mois couvert par la période de privatisation. Laissez vide pour conserver le calcul horaire.
                   </p>

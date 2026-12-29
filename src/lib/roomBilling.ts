@@ -1,10 +1,10 @@
 /**
  * Calculs purs de remplissage et de facturation par salle / par praticien.
  *
- * Régime fiscal : TOUS les montants manipulés ici sont HTVA
- *  - `rooms.hourly_rate` : tarif horaire HTVA
- *  - `rooms.privatization_monthly_fee` : forfait mensuel HTVA (salle privatisée)
- *  - `practitioner_room_packages.monthly_fee` : forfait locataire mensuel HTVA
+ * Régime fiscal : TOUS les montants manipulés ici sont TTC
+ *  - `rooms.hourly_rate` : tarif horaire TTC
+ *  - `rooms.privatization_monthly_fee` : forfait mensuel TTC (salle privatisée)
+ *  - `practitioner_room_packages.monthly_fee` : forfait locataire mensuel TTC
  *
  * Règle métier : pour un même praticien, le FORFAIT prend le lead sur le tarif
  * horaire. Les réservations couvertes par un forfait ne sont jamais facturées à
@@ -68,7 +68,7 @@ export const isPackageActiveInMonth = (pkg: BillingPackage, mKey: string): boole
 };
 
 
-/** Types de remise : % du montant, montant fixe HTVA, ou tarif horaire négocié. */
+/** Types de remise : % du montant, montant fixe TTC, ou tarif horaire négocié. */
 export type DiscountType = "percent" | "amount" | "hourly_rate";
 
 /** Remise contractuelle par praticien (éventuellement limitée à une salle et à une période). */
@@ -117,7 +117,7 @@ export const findDiscount = (
 };
 
 /**
- * Montant mensuel HTVA d'un forfait locataire après remise contractuelle
+ * Montant mensuel TTC d'un forfait locataire après remise contractuelle
  * (remise « forfait » ou « les deux » chevauchant le mois). Seuls % et montant fixe
  * s'appliquent ; le tarif horaire négocié est ignoré pour un forfait.
  */
@@ -169,9 +169,9 @@ export const dedupeOverlappingBookings = <T extends BillingBooking>(bookings: T[
 };
 
 export interface DiscountedAmount {
-  /** Montant HTVA avant remise (tarif horaire x heures). */
+  /** Montant TTC avant remise (tarif horaire x heures). */
   gross: number;
-  /** Montant HTVA facturé après remise. */
+  /** Montant TTC facturé après remise. */
   net: number;
   /** Montant de la remise (gross - net, jamais négatif). */
   discount: number;
@@ -344,13 +344,13 @@ export interface RoomStats {
   confirmedOccupancyPct: number;
   /** Occupation liée aux pré-réservations uniquement. */
   pendingOccupancyPct: number;
-  /** CA forfaitaire HTVA (privatisation + forfaits locataires). */
+  /** CA forfaitaire TTC (privatisation + forfaits locataires). */
   flatRevenue: number;
-  /** CA horaire HTVA réellement facturé (hors forfait, remises déduites). */
+  /** CA horaire TTC réellement facturé (hors forfait, remises déduites). */
   hourlyRevenue: number;
-  /** CA horaire HTVA potentiel des pré-réservations (non validé). */
+  /** CA horaire TTC potentiel des pré-réservations (non validé). */
   pendingHourlyRevenue: number;
-  /** Remises accordées sur la période (HTVA). */
+  /** Remises accordées sur la période (TTC). */
   discountTotal: number;
   /** Valeur horaire déjà couverte par un forfait (informatif, non facturé). */
   coveredHourlyValue: number;
@@ -498,15 +498,15 @@ export const findPackage = (
   ) ?? null;
 
 export interface PractitionerBilling {
-  /** Forfaits mensuels HTVA (une fois par salle et par mois). */
+  /** Forfaits mensuels TTC (une fois par salle et par mois). */
   flat: number;
-  /** Réservations horaires HTVA hors forfait, confirmées, remises déduites. */
+  /** Réservations horaires TTC hors forfait, confirmées, remises déduites. */
   hourly: number;
-  /** Réservations horaires HTVA en pré-réservation (non validées). */
+  /** Réservations horaires TTC en pré-réservation (non validées). */
   pendingHourly: number;
   /** Heures pré-réservées (non validées). */
   pendingHours: number;
-  /** Remises accordées (HTVA) sur les réservations confirmées. */
+  /** Remises accordées (TTC) sur les réservations confirmées. */
   discountTotal: number;
   /** Valeur horaire incluse au forfait (informatif). */
   coveredHourlyValue: number;

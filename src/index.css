@@ -193,3 +193,7 @@
   letter-spacing: -0.035em;
   color: #084734;
 }
+
+/* Écrans de salle d'attente : une unité qui s'adapte au paysage (Full HD 16:9) et au portrait (9:16) */
+.ms-screen { --u: min(1vw, 1.7778vh); }
+@media (orientation: portrait) { .ms-screen { --u: min(1.25vw, 0.7vh); } }
