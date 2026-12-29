@@ -47,7 +47,7 @@ const DISCIPLINES = [
     imgs: ["/illustrations/yoga.webp", "/illustrations/pilates.webp", "/illustrations/danse.webp", "/illustrations/fitness.webp"],
     title: "Bouger",
     text: "Yoga, pilates, danse, renforcement",
-    to: "/activites",
+    to: "/beta/activites",
   },
 ];
 
@@ -108,12 +108,15 @@ const BetaHome = () => {
   }, []);
 
   const current = NEEDS.find((n) => n.id === need)!;
+  // Tirage au sort fixé pour la visite (pas de réordonnancement à chaque rendu)
+  const seed = useMemo(() => Object.fromEntries(pros.map((p) => [p.id, Math.random()])), [pros]);
   const results = useMemo(() => {
-    const list = matchNeed(pros, current).map((p) => ({ p, next: nextPresence(bookings, p.id) }));
-    // Les praticiens présents bientôt passent devant
-    list.sort((a, b) => (a.next ? +new Date(a.next.start_time) : Infinity) - (b.next ? +new Date(b.next.start_time) : Infinity));
+    const list = matchNeed(pros, current).map((p) => ({ p, next: nextPresence(bookings, p.id), r: seed[p.id] ?? Math.random() }));
+    // Ordre aléatoire à chaque visite, en gardant devant ceux qui sont au centre dans les 14 jours
+    const soon = (x: (typeof list)[number]) => !!x.next && +new Date(x.next.start_time) - Date.now() < 14 * 24 * 3600 * 1000;
+    list.sort((a, b) => Number(soon(b)) - Number(soon(a)) || a.r - b.r);
     return list;
-  }, [pros, bookings, current]);
+  }, [pros, bookings, current, seed]);
 
   const ticker = useMemo(() => {
     const seen = new Set<string>();
@@ -252,7 +255,7 @@ const BetaHome = () => {
               Venez pour un soin, revenez pour un cours.
             </h2>
           </div>
-          <Link to="/activites" className="rounded-full bg-[#084734] text-white px-5 py-3.5 text-[15px] font-semibold">
+          <Link to="/beta/activites" className="rounded-full bg-[#084734] text-white px-5 py-3.5 text-[15px] font-semibold">
             Tout l’agenda
           </Link>
         </div>
@@ -260,7 +263,7 @@ const BetaHome = () => {
           {weekCards.map((s) => {
             const pl = placesLabel(s);
             return (
-              <Link key={s.id} to={`/activites/${s.activity!.id}`} className="bg-white rounded-3xl p-5 flex flex-col gap-3 min-h-[190px] hover:shadow-md transition-shadow">
+              <Link key={s.id} to={`/beta/activites/${s.activity!.id}`} className="bg-white rounded-3xl p-5 flex flex-col gap-3 min-h-[190px] hover:shadow-md transition-shadow">
                 <p className="text-sm text-[#3F5148] capitalize">
                   {fmtDay(s.start_time)} · {fmtTime(s.start_time)} – {fmtTime(s.end_time)}
                 </p>

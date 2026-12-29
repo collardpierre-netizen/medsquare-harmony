@@ -1,5 +1,6 @@
 import { useCallback, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
+import { Cookie } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { readConsent, saveConsent, useConsent, useOpenCookieSettings } from "@/lib/consent";
 
@@ -31,12 +32,19 @@ const CookieBanner = () => {
   const btn = "rounded-full px-5 py-3 text-sm font-semibold border transition-colors";
 
   return (
-    <div role="dialog" aria-modal="false" aria-labelledby="cookie-title" className="fixed inset-x-0 bottom-0 z-[100] p-3 sm:p-5 pointer-events-none">
+    <>
+    <div aria-hidden="true" className="fixed inset-0 z-[99] bg-gradient-to-t from-[#020F0A]/75 via-[#020F0A]/45 to-[#020F0A]/20 backdrop-blur-[2px] motion-safe:animate-in motion-safe:fade-in duration-300" />
+    <div role="dialog" aria-modal="true" aria-labelledby="cookie-title" className="fixed inset-x-0 bottom-0 z-[100] p-3 sm:p-5 pointer-events-none">
       <div className="pointer-events-auto mx-auto max-w-[720px] rounded-[24px] bg-white text-[#0B1F17] shadow-[0_12px_40px_rgba(5,46,33,0.18)] border border-[#E3E5DE] p-5 sm:p-6 flex flex-col gap-4">
         <div className="flex flex-col gap-1.5">
-          <p id="cookie-title" className="font-display text-xl font-semibold text-[#084734]">
-            Cookies et contenus externes
-          </p>
+          <div className="flex items-center gap-3">
+            <span className="h-11 w-11 shrink-0 rounded-full bg-[#DCE8E0] text-[#084734] grid place-items-center" aria-hidden="true">
+              <Cookie className="h-6 w-6" strokeWidth={1.75} />
+            </span>
+            <p id="cookie-title" className="font-display text-xl font-semibold text-[#084734]">
+              Un mot sur les cookies
+            </p>
+          </div>
           <p className="text-sm text-[#3F5148] leading-relaxed">
             Le site n’utilise ni mesure d’audience ni publicité. Il garde seulement ce qui est nécessaire pour fonctionner, comme votre connexion à l’espace
             locataire. Les cartes Google Maps et les vidéos intégrées viennent de services tiers qui peuvent déposer leurs propres cookies : elles ne
@@ -94,6 +102,7 @@ const CookieBanner = () => {
         </div>
       </div>
     </div>
+    </>
   );
 };
 

@@ -157,26 +157,24 @@ const PractitionerTabAvis = ({ practitionerId, practitionerName }: Props) => {
   return (
     <div className="space-y-8">
       {/* Summary */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-        <div className="flex items-center gap-4">
-          {reviews.length > 0 ? (
-            <>
-              <div className="text-4xl font-bold text-primary">{(avg / 2).toFixed(1)}</div>
-              <div>
-                <StarRating value={avg} size={18} />
-                <p className="text-sm text-muted-foreground mt-0.5">
+      <div className="rounded-3xl bg-card border border-border p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div className="flex items-center gap-4 min-w-0">
+          {reviews.length > 0 && <div className="font-display text-4xl font-semibold text-primary leading-none">{(avg / 2).toFixed(1)}</div>}
+          <div className="min-w-0">
+            <h3 className="font-display font-semibold text-xl">Avis des patients</h3>
+            {reviews.length > 0 ? (
+              <div className="flex items-center gap-2 mt-1">
+                <StarRating value={avg} size={16} />
+                <span className="text-sm text-muted-foreground">
                   {reviews.length} avis vérifié{reviews.length > 1 ? "s" : ""}
-                </p>
+                </span>
               </div>
-            </>
-          ) : (
-            <div>
-              <p className="font-display font-semibold">Aucun avis pour le moment</p>
-              <p className="text-sm text-muted-foreground">Soyez le premier à donner votre avis !</p>
-            </div>
-          )}
+            ) : (
+              <p className="text-sm text-muted-foreground mt-1">Aucun avis pour le moment. Soyez le premier à partager votre expérience.</p>
+            )}
+          </div>
         </div>
-        <Button onClick={() => setShowForm(!showForm)} variant={showForm ? "outline" : "default"}>
+        <Button onClick={() => setShowForm(!showForm)} variant={showForm ? "outline" : "default"} className="rounded-full h-11 w-full sm:w-[220px] shrink-0">
           <MessageSquare className="h-4 w-4 mr-1.5" />
           {showForm ? "Annuler" : "Donner mon avis"}
         </Button>

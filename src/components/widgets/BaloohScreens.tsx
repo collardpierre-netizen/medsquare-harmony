@@ -3,6 +3,7 @@ import { ReactNode, useEffect, useMemo, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import WidgetQRCode from "./WidgetQRCode";
 import WidgetRental from "./WidgetRental";
+import { DEFAULT_PLAYLIST, PlaylistConfig, activeFeatured, isNight, normalizePlaylist } from "@/lib/playlist";
 import {
   NEEDS,
   PresenceBooking,
@@ -21,18 +22,33 @@ import {
 } from "@/lib/beta";
 
 const SITE = "https://www.medsquare.be";
-export const SCREEN_IDS = ["aujourdhui", "prochain-cours", "praticien", "orientation", "respiration", "semaine", "infos", "chiffres", "louer", "salle-attente"] as const;
+export const SCREEN_IDS = ["aujourdhui", "prochain-cours", "praticien", "activite", "locaux", "orientation", "respiration", "semaine", "infos", "chiffres", "louer", "salle-attente"] as const;
 export type ScreenId = (typeof SCREEN_IDS)[number];
 
 interface Room {
   id: string;
   name: string;
+  photos?: string[] | null;
+  surface_area?: number | null;
+  capacity?: number | null;
+  floor?: string | null;
+}
+interface ScreenActivity {
+  id: string;
+  title: string;
+  category: string | null;
+  photo_url: string | null;
+  photos: string[] | null;
+  max_participants: number | null;
+  profiles: { first_name: string; last_name: string; avatar_url: string | null } | null;
 }
 export interface ScreenData {
   pros: PublicPractitioner[];
   bookings: PresenceBooking[];
   sessions: UpcomingSession[];
   rooms: Room[];
+  activities: ScreenActivity[];
+  config: PlaylistConfig;
   ready: boolean;
 }
 
@@ -48,16 +64,32 @@ const useReducedMotion = () => {
 };
 
 export const useScreenData = (): ScreenData => {
-  const [data, setData] = useState<ScreenData>({ pros: [], bookings: [], sessions: [], rooms: [], ready: false });
+  const [data, setData] = useState<ScreenData>({ pros: [], bookings: [], sessions: [], rooms: [], activities: [], config: DEFAULT_PLAYLIST, ready: false });
   useEffect(() => {
     const load = async () => {
-      const [pros, bookings, sessions, rooms] = await Promise.all([
+      const [pros, bookings, sessions, rooms, activities, config] = await Promise.all([
         fetchPractitioners(),
         fetchUpcomingBookings(14),
-        fetchUpcomingSessions(8),
-        supabase.from("rooms").select("id, name").then((r) => (r.data as Room[]) || []),
+        fetchUpcomingSessions(14),
+        supabase
+          .from("rooms")
+          .select("id, name, photos, surface_area, capacity, floor")
+          .order("capacity", { ascending: false })
+          .then((r) => (r.data as Room[]) || []),
+        supabase
+          .from("activities")
+          .select("id, title, category, photo_url, photos, max_participants, profiles!inner(first_name, last_name, avatar_url, is_active)")
+          .eq("is_active", true)
+          .eq("profiles.is_active", true)
+          .then((r) => ((r.data as any[]) || []) as ScreenActivity[]),
+        supabase
+          .from("settings")
+          .select("value")
+          .eq("key", "balooh_playlist")
+          .maybeSingle()
+          .then((r) => normalizePlaylist(r.data?.value)),
       ]);
-      setData({ pros, bookings, sessions, rooms, ready: true });
+      setData({ pros, bookings, sessions, rooms, activities, config, ready: true });
     };
     load();
     const t = setInterval(load, 10 * 60 * 1000); // mise à jour toutes les 10 min
@@ -441,48 +473,151 @@ export const ScreenNumbers = ({ d }: { d: ScreenData }) => {
 };
 
 // ---------- Playlist automatique de la salle d’attente ----------
-const SLIDE_MS = 15000;
+
+// ---------- Les locaux en photos ----------
+export const ScreenRooms = ({ d, index = 0 }: { d: ScreenData; index?: number }) => {
+  const shots = d.rooms.flatMap((r) => (r.photos || []).slice(0, 2).map((src) => ({ src, r })));
+  if (!shots.length) return <ScreenInfos />;
+  const { src, r } = shots[index % shots.length];
+  const facts = [r.surface_area ? `${r.surface_area} m²` : null, r.capacity && r.capacity > 4 ? `jusqu’à ${r.capacity} personnes` : null, r.floor || null].filter(Boolean);
+  return (
+    <Frame>
+      <img src={src} alt="" className="absolute inset-0 h-full w-full object-cover" />
+      <div className="absolute inset-0 bg-gradient-to-r from-[#052E21] via-[#052E21]/70 to-transparent" />
+      <div className="absolute inset-0 px-[4.4vw] pb-[8vw] flex flex-col justify-end gap-[1.2vw] max-w-[62vw]">
+        <p className="text-[1.9vw] text-[#7FD6A8] font-semibold">Au centre</p>
+        <h1 className="font-display text-[6.4vw] font-semibold tracking-[-0.045em] leading-[0.92]">{r.name}</h1>
+        {facts.length > 0 && <p className="text-[2.2vw] text-[#C9DDD2]">{facts.join(" · ")}</p>}
+        <p className="text-[1.8vw] text-[#C9DDD2]">Cabinets et salle à louer à l’heure, à la journée ou à l’année : medsquare.be/louer</p>
+      </div>
+    </Frame>
+  );
+};
+
+// ---------- Activité à la une ----------
+const ACT_FALLBACK: Record<string, string> = {
+  yoga: "/illustrations/yoga.webp",
+  pilates: "/illustrations/pilates.webp",
+  meditation: "/illustrations/meditation.webp",
+  fitness: "/illustrations/fitness.webp",
+  danse: "/illustrations/danse.webp",
+  sophrologie: "/illustrations/sophrologie.webp",
+  nutrition: "/illustrations/nutrition.webp",
+};
+export const ScreenActivity = ({ d, index = 0, activityId }: { d: ScreenData; index?: number; activityId?: string }) => {
+  // On met en avant d’abord les activités qui ont des séances à venir
+  const withSessions = d.activities.filter((a) => d.sessions.some((s) => s.activity?.id === a.id));
+  const pool = withSessions.length ? withSessions : d.activities;
+  const a = activityId ? d.activities.find((x) => x.id === activityId) : pool.length ? pool[index % pool.length] : null;
+  if (!a) return <ScreenWeek d={d} />;
+  const img = a.photo_url || a.photos?.[0] || ACT_FALLBACK[a.category || ""] || "/illustrations/atelier.webp";
+  const next = d.sessions.filter((s) => s.activity?.id === a.id).slice(0, 3);
+  const [base, ...lvl] = a.title.split(" / ");
+  return (
+    <Frame>
+      <div className="absolute inset-0 flex">
+        <div className="w-[42vw] h-full relative bg-[#0D3D2E]">
+          <img src={img} alt="" className="absolute inset-0 h-full w-full object-cover" />
+        </div>
+        <div className="flex-1 px-[4vw] pt-[4.4vw] pb-[8vw] flex flex-col justify-center gap-[1.4vw]">
+          <p className="text-[1.9vw] text-[#7FD6A8] font-semibold">{activityId ? "À ne pas manquer" : "Au centre, en ce moment"}</p>
+          <h1 className="font-display text-[4.8vw] font-semibold tracking-[-0.04em] leading-[0.95]">{base}</h1>
+          {lvl.length > 0 && <p className="text-[2vw] text-[#C9DDD2]">{lvl.join(" / ")}</p>}
+          {a.profiles && (
+            <p className="text-[2vw] text-[#C9DDD2]">
+              avec {a.profiles.first_name} {a.profiles.last_name}
+            </p>
+          )}
+          {next.length > 0 ? (
+            <div className="flex flex-col gap-[0.6vw] mt-[0.6vw]">
+              {next.map((s) => {
+                const pl = placesLabel(s);
+                return (
+                  <p key={s.id} className="text-[2vw] flex items-baseline gap-[1vw]">
+                    <b className="font-display font-semibold capitalize">{fmtDay(s.start_time)}</b>
+                    <span className="tabular-nums">{fmtTime(s.start_time)}</span>
+                    {pl && <span className="text-[1.6vw] text-[#7FD6A8]">{pl.text}</span>}
+                  </p>
+                );
+              })}
+            </div>
+          ) : (
+            <p className="text-[2vw] text-[#C9DDD2]">{(a.max_participants || 0) > 1 ? "Prochaines dates sur medsquare.be" : "Sur rendez-vous"}</p>
+          )}
+          <div className="flex items-center gap-[1.6vw] mt-[1vw]">
+            <div className="bg-white rounded-[1.2vw] p-[0.8vw]">
+              <WidgetQRCode url={`${SITE}/activites/${a.id}`} size={Math.round(window.innerWidth * 0.08)} className="!p-0 !shadow-none" />
+            </div>
+            <p className="text-[1.7vw] text-[#C9DDD2] max-w-[20vw]">Scannez pour voir les horaires et vous inscrire</p>
+          </div>
+        </div>
+      </div>
+    </Frame>
+  );
+};
+
 export const ScreenPlaylist = ({ d }: { d: ScreenData }) => {
   const reduced = useReducedMotion();
   const [step, setStep] = useState(0);
   const now = useNow(30000);
-  const hour = now.getHours();
+  const cfg = d.config;
+  const slideMs = cfg.slideSeconds * 1000;
+  // ?nuit=0 dans l’adresse : ignore le mode nuit (utile pour tester le soir)
+  const ignoreNight = typeof window !== "undefined" && new URLSearchParams(window.location.search).get("nuit") === "0";
 
-  const playlist = useMemo(() => {
-    if (hour >= 22 || hour < 7) return ["infos"]; // centre fermé : heure et infos seulement
-    const next = nextClass(d);
-    const classSoon = next && +new Date(next.start_time) - Date.now() < 60 * 60 * 1000;
-    const base = ["aujourdhui", "praticien", "orientation", "semaine", "praticien", "louer", "infos", "praticien", "respiration", "chiffres"];
-    if (!d.sessions.length) base.splice(base.indexOf("semaine"), 1);
-    if (![0, 1, 2, 3, 4, 5, 6].some((o) => todayRows(d, o).length)) base.splice(base.indexOf("aujourdhui"), 1);
+  const playlist = useMemo((): { id: string; activityId?: string }[] => {
+    if (!ignoreNight && isNight(cfg, now)) return [{ id: "infos" }];
+    let base = cfg.screens.slice();
+    if (!d.sessions.length) base = base.filter((x) => x !== "semaine");
+    if (![0, 1, 2, 3, 4, 5, 6].some((o) => todayRows(d, o).length)) base = base.filter((x) => x !== "aujourdhui");
+    if (!base.length) base = ["infos"];
+    let list: { id: string; activityId?: string }[] = base.map((id) => ({ id }));
+    // Mises en avant programmées
+    const feat = activeFeatured(cfg, now);
+    if (feat.length) {
+      const fs = feat.map((f) => ({ id: "activite", activityId: f.activity_id }));
+      if (feat.some((f) => f.mode === "only")) return feat.filter((f) => f.mode === "only").map((f) => ({ id: "activite", activityId: f.activity_id }));
+      list = list.flatMap((x, i) => [x, fs[i % fs.length]]);
+    }
     // Un cours commence dans moins d’une heure : le compte à rebours passe une fois sur deux
-    return classSoon ? base.flatMap((x) => [x, "prochain-cours"]) : base;
-  }, [d, hour]);
+    const next = nextClass(d);
+    if (cfg.countdown && next && +new Date(next.start_time) - Date.now() < 60 * 60 * 1000) list = list.flatMap((x) => [x, { id: "prochain-cours" }]);
+    return list;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [d, cfg, Math.floor(+now / 60000), ignoreNight]);
 
   useEffect(() => {
-    const t = setInterval(() => setStep((s) => s + 1), SLIDE_MS);
+    const t = setInterval(() => setStep((s) => s + 1), slideMs);
     return () => clearInterval(t);
-  }, []);
+  }, [slideMs]);
 
-  const id = playlist[step % playlist.length];
-  const spotlightIndex = Math.floor(step / playlist.length) * 3 + playlist.slice(0, (step % playlist.length) + 1).filter((x) => x === "praticien").length;
+  const cur = playlist[step % playlist.length];
+  // Chaque passage d’un écran « tournant » montre l’élément suivant (praticien, activité, photo)
+  const round = Math.floor(step / playlist.length);
+  const occ = playlist.slice(0, (step % playlist.length) + 1).filter((x) => x.id === cur.id && !x.activityId).length;
+  const perRound = Math.max(1, playlist.filter((x) => x.id === cur.id && !x.activityId).length);
+  const index = round * perRound + occ - 1;
 
   return (
     <div className="relative">
       <div key={step} className="motion-safe:animate-in motion-safe:fade-in duration-700">
-        <Screen id={id as ScreenId} d={d} index={spotlightIndex} />
+        <Screen id={cur.id as ScreenId} d={d} index={index} activityId={cur.activityId} />
       </div>
       {!reduced && (
         <div aria-hidden="true" className="fixed left-0 right-0 bottom-0 h-[0.45vw] bg-[#0D3D2E]">
-          <div key={step} className="h-full bg-[#7FD6A8] origin-left" style={{ animation: `ms-progress ${SLIDE_MS}ms linear forwards` }} />
+          <div key={step} className="h-full bg-[#7FD6A8] origin-left" style={{ animation: `ms-progress ${slideMs}ms linear forwards` }} />
         </div>
       )}
     </div>
   );
 };
 
-export const Screen = ({ id, d, index = 0 }: { id: ScreenId; d: ScreenData; index?: number }) => {
+export const Screen = ({ id, d, index = 0, activityId }: { id: ScreenId; d: ScreenData; index?: number; activityId?: string }) => {
   switch (id) {
+    case "activite":
+      return <ScreenActivity d={d} index={index} activityId={activityId} />;
+    case "locaux":
+      return <ScreenRooms d={d} index={index} />;
     case "aujourdhui":
       return <ScreenToday d={d} />;
     case "prochain-cours":

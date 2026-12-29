@@ -58,6 +58,8 @@ import Leads from "./pages/dashboard/Leads";
 import BookingGrid from "./pages/dashboard/BookingGrid";
 import { MentionsLegales, Confidentialite, Cookies } from "./pages/Legal";
 import CookieBanner from "./components/legal/CookieBanner";
+import BetaActivites from "./pages/beta/BetaActivites";
+import BetaActiviteDetail from "./pages/beta/BetaActiviteDetail";
 import ScrollToTop from "./components/ScrollToTop";
 
 const queryClient = new QueryClient();
@@ -87,6 +89,8 @@ const App = () => (
             <Route path="/beta" element={<BetaHome />} />
             <Route path="/beta/orientation" element={<BetaOrientation />} />
             <Route path="/beta/louer" element={<BetaLouer />} />
+            <Route path="/beta/activites" element={<BetaActivites />} />
+            <Route path="/beta/activites/:id" element={<BetaActiviteDetail />} />
             <Route path="/beta/espaces/:id" element={<BetaEspace />} />
             <Route path="/beta/salle" element={<BetaEspace eventMode />} />
             <Route path="/contact" element={<Contact />} />

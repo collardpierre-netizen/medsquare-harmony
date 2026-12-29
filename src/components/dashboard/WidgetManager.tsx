@@ -8,6 +8,7 @@ import { Switch } from "@/components/ui/switch";
 import { Plus, Trash2, Save, Loader2, Copy, ExternalLink, Tv } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
+import BaloohPlaylistSettings from "./BaloohPlaylistSettings";
 import type { WidgetConfig } from "@/pages/Widget";
 
 const READY_SCREENS: [string, string][] = [
@@ -15,6 +16,8 @@ const READY_SCREENS: [string, string][] = [
   ["aujourdhui", "Aujourd’hui au centre"],
   ["prochain-cours", "Prochain cours, compte à rebours"],
   ["praticien", "Praticien à la une"],
+  ["activite", "Activité à la une"],
+  ["locaux", "Les locaux en photos"],
   ["orientation", "Qu’est-ce qui vous amène ?"],
   ["semaine", "Cette semaine au centre"],
   ["louer", "Un cabinet vous attend"],
@@ -131,14 +134,17 @@ const WidgetManager = () => {
 
   return (
     <>
+    <div className="mb-6">
+      <BaloohPlaylistSettings />
+    </div>
     <Card className="mb-6">
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-lg">
           <Tv className="h-5 w-5 text-primary" />
-          Écrans de la salle d’attente (prêts à l’emploi)
+          Écrans un par un (pour composer votre propre playlist dans Balooh)
         </CardTitle>
         <p className="text-sm text-muted-foreground">
-          Copiez une adresse dans Balooh. La playlist « Salle d’attente » enchaîne tous les écrans toute seule, toutes les 15 s, et met le prochain cours en avant dans l’heure qui précède.
+          Si vous préférez gérer l’enchaînement dans Balooh, chaque écran a aussi sa propre adresse.
         </p>
       </CardHeader>
       <CardContent className="grid sm:grid-cols-2 gap-2">

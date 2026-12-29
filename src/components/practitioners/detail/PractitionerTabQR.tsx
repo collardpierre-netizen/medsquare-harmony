@@ -92,16 +92,16 @@ const PractitionerTabQR = ({ practitionerId, practitionerName }: Props) => {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-        <div>
-          <h3 className="font-display font-semibold text-lg">Questions & Réponses</h3>
-          <p className="text-sm text-muted-foreground">
+      <div className="rounded-3xl bg-card border border-border p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div className="min-w-0">
+          <h3 className="font-display font-semibold text-xl">Questions & réponses</h3>
+          <p className="text-sm text-muted-foreground mt-1">
             {qnas.length > 0
               ? `${qnas.length} question${qnas.length > 1 ? "s" : ""} · réponses de ${practitionerName}`
-              : "Posez votre question, le praticien vous répondra."}
+              : "Une question avant de prendre rendez-vous ? Le praticien vous répond ici."}
           </p>
         </div>
-        <Button onClick={() => setShowForm(!showForm)} variant={showForm ? "outline" : "default"}>
+        <Button onClick={() => setShowForm(!showForm)} variant={showForm ? "outline" : "default"} className="rounded-full h-11 w-full sm:w-[220px] shrink-0">
           <MessageCircle className="h-4 w-4 mr-1.5" />
           {showForm ? "Annuler" : "Poser une question"}
         </Button>
@@ -164,15 +164,7 @@ const PractitionerTabQR = ({ practitionerId, practitionerName }: Props) => {
       )}
 
       {/* Q&A list */}
-      {qnas.length === 0 && !showForm ? (
-        <div className="text-center py-12">
-          <div className="h-12 w-12 rounded-xl bg-primary/10 flex items-center justify-center mx-auto mb-3">
-            <MessageCircle className="h-6 w-6 text-primary" />
-          </div>
-          <p className="font-display font-semibold">Aucune question pour le moment</p>
-          <p className="text-sm text-muted-foreground mt-1">Soyez le premier à poser une question !</p>
-        </div>
-      ) : (
+      {qnas.length === 0 && !showForm ? null : (
         <div className="space-y-3">
           {qnas.map((qna) => (
             <Card

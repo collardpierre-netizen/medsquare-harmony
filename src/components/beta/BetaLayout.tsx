@@ -7,7 +7,7 @@ import { openCookieSettings } from "@/lib/consent";
 const NAV = [
   { to: "/beta/orientation", label: "Trouver un soin" },
   { to: "/praticiens", label: "Praticiens" },
-  { to: "/activites", label: "Cours & ateliers" },
+  { to: "/beta/activites", label: "Cours & ateliers" },
   { to: "/centre", label: "Le centre" },
   { to: "/beta/louer", label: "Pour les praticiens" },
 ];
@@ -23,7 +23,23 @@ export const BetaLogo = ({ className, light = true }: { className?: string; ligh
 const BetaLayout = ({ children, dark = true, banner = true }: { children: ReactNode; dark?: boolean; banner?: boolean }) => {
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
+  const [scrolled, setScrolled] = useState(false);
   useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => {
+    const on = () => setScrolled(window.scrollY > 8);
+    on();
+    window.addEventListener("scroll", on, { passive: true });
+    return () => window.removeEventListener("scroll", on);
+  }, []);
+  // Menu mobile ouvert : on bloque le défilement de la page derrière
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    const h = document.querySelector("header")?.getBoundingClientRect().bottom;
+    if (h) document.documentElement.style.setProperty("--hdr", `${Math.round(h)}px`);
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
 
   return (
     <div className="min-h-screen bg-[#F6F5F0] text-[#0B1F17]">
@@ -35,7 +51,7 @@ const BetaLayout = ({ children, dark = true, banner = true }: { children: ReactN
           </Link>
         </div>
       )}
-      <header className={cn(dark ? "bg-[#052E21] text-white" : "bg-white text-[#0B1F17] border-b border-[#E3E5DE]")}>
+      <header className={cn("sticky top-0 z-50 transition-shadow", scrolled && "shadow-[0_6px_24px_rgba(5,46,33,0.12)]", dark ? "bg-[#052E21] text-white" : "bg-white/95 backdrop-blur text-[#0B1F17] border-b border-[#E3E5DE]")}>
         <div className="mx-auto max-w-[1320px] px-5 md:px-8 py-4 flex items-center justify-between gap-4">
           <Link to="/beta" aria-label="MedSquare, accueil">
             <BetaLogo light={dark} />
@@ -59,9 +75,10 @@ const BetaLayout = ({ children, dark = true, banner = true }: { children: ReactN
             </Link>
             <Link
               to="/beta/orientation"
-              className="rounded-full bg-[#7FD6A8] text-[#052E21] px-4 md:px-5 py-3 text-[15px] font-semibold whitespace-nowrap"
+              className="rounded-full bg-[#7FD6A8] text-[#052E21] px-4 md:px-5 py-2.5 md:py-3 text-[15px] font-semibold whitespace-nowrap"
             >
-              Prendre rendez-vous
+              <span className="sm:hidden">Rendez-vous</span>
+              <span className="hidden sm:inline">Prendre rendez-vous</span>
             </Link>
             <button
               type="button"
@@ -75,15 +92,35 @@ const BetaLayout = ({ children, dark = true, banner = true }: { children: ReactN
           </div>
         </div>
         {open && (
-          <nav aria-label="Menu mobile" className="lg:hidden px-5 pb-5 flex flex-col gap-1 text-lg">
+          <nav
+            aria-label="Menu mobile"
+            className={cn(
+              "lg:hidden fixed inset-x-0 bottom-0 top-[var(--hdr,76px)] overflow-y-auto px-5 pt-2 pb-8 flex flex-col",
+              dark ? "bg-[#052E21] text-white" : "bg-white text-[#0B1F17]",
+            )}
+          >
             {NAV.map((n) => (
-              <Link key={n.to} to={n.to} className="py-3 border-b border-white/10">
+              <NavLink
+                key={n.to}
+                to={n.to}
+                className={({ isActive }) =>
+                  cn("py-4 text-2xl font-display font-semibold border-b", dark ? "border-white/10" : "border-[#E3E5DE]", isActive && "text-[#7FD6A8]")
+                }
+              >
                 {n.label}
-              </Link>
+              </NavLink>
             ))}
-            <Link to="/beta/login" className="py-3">
-              Espace locataire
-            </Link>
+            <div className="mt-6 flex flex-col gap-3">
+              <Link to="/beta/orientation" className="rounded-full bg-[#7FD6A8] text-[#052E21] py-4 text-center font-semibold">
+                Prendre rendez-vous
+              </Link>
+              <Link to="/beta/login" className={cn("rounded-full border py-4 text-center font-semibold", dark ? "border-[#2C6B55]" : "border-[#C9D3CC]")}>
+                Espace locataire
+              </Link>
+              <a href="tel:+32498644130" className={cn("text-center py-2 text-sm", dark ? "text-[#C9DDD2]" : "text-[#3F5148]")}>
+                +32 498 64 41 30 · 25 rue de la Procession, Meslin-l’Évêque
+              </a>
+            </div>
           </nav>
         )}
       </header>
@@ -127,7 +164,7 @@ const BetaLayout = ({ children, dark = true, banner = true }: { children: ReactN
               <p className="text-[#7FD6A8] font-semibold">Le site</p>
               <Link to="/beta/orientation" className="hover:text-white">Trouver un soin</Link>
               <Link to="/praticiens" className="hover:text-white">Praticiens</Link>
-              <Link to="/activites" className="hover:text-white">Cours & ateliers</Link>
+              <Link to="/beta/activites" className="hover:text-white">Cours & ateliers</Link>
               <Link to="/beta/louer" className="hover:text-white">Louer un espace</Link>
               <Link to="/beta/login" className="hover:text-white">Espace locataire</Link>
               <Link to="/contact" className="hover:text-white">Contact</Link>
