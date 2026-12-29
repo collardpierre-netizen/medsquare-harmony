@@ -26,8 +26,7 @@ import {
   Lock,
   FileSignature,
   Megaphone,
-  Tags,
-} from "lucide-react";
+  Tags, Inbox, Gauge } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
 import NotificationBell from "./NotificationBell";
@@ -44,6 +43,7 @@ interface NavItem {
 
 const navItems: NavItem[] = [
   { label: "Tableau de bord", href: "/dashboard", icon: LayoutDashboard },
+  { label: "Mes demandes", href: "/dashboard/demandes", icon: Inbox },
   { label: "Mon profil", href: "/dashboard/profile", icon: User },
   { label: "Réservations", href: "/dashboard/bookings", icon: CalendarDays },
   { label: "Mes activités", href: "/dashboard/activities", icon: Activity },
@@ -57,6 +57,7 @@ const navItems: NavItem[] = [
   { label: "Avis patients", href: "/dashboard/reviews", icon: Star },
   { label: "Questions & Réponses", href: "/dashboard/qna", icon: MessageCircle },
   { label: "Guide praticien", href: "/dashboard/guide", icon: BookOpen },
+  { label: "Vue d'ensemble", href: "/dashboard/admin/overview", icon: Gauge, adminOnly: true },
   { label: "Praticiens", href: "/dashboard/admin/practitioners", icon: Users, adminOnly: true },
   { label: "Salles", href: "/dashboard/admin/rooms", icon: DoorOpen, adminOnly: true },
   { label: "Privatisations", href: "/dashboard/admin/privatizations", icon: Lock, adminOnly: true },

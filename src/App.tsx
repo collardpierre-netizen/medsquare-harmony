@@ -49,6 +49,12 @@ import QnA from "./pages/dashboard/QnA";
 import Rates from "./pages/dashboard/Rates";
 import GuestRegistration from "./pages/GuestRegistration";
 import Widget from "./pages/Widget";
+import BetaHome from "./pages/beta/BetaHome";
+import BetaOrientation from "./pages/beta/BetaOrientation";
+import BetaLouer from "./pages/beta/BetaLouer";
+import BetaEspace from "./pages/beta/BetaEspace";
+import AdminOverview from "./pages/dashboard/AdminOverview";
+import Leads from "./pages/dashboard/Leads";
 import ScrollToTop from "./components/ScrollToTop";
 
 const queryClient = new QueryClient();
@@ -74,6 +80,12 @@ const App = () => (
             <Route path="/activites/:id" element={<ActiviteDetail />} />
             <Route path="/mon-inscription" element={<GuestRegistration />} />
             <Route path="/widget/:id" element={<Widget />} />
+            {/* Version bêta de la refonte, en test avant bascule */}
+            <Route path="/beta" element={<BetaHome />} />
+            <Route path="/beta/orientation" element={<BetaOrientation />} />
+            <Route path="/beta/louer" element={<BetaLouer />} />
+            <Route path="/beta/espaces/:id" element={<BetaEspace />} />
+            <Route path="/beta/salle" element={<BetaEspace eventMode />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/login" element={<Login />} />
             <Route path="/forgot-password" element={<ForgotPassword />} />
@@ -98,6 +110,8 @@ const App = () => (
             <Route path="/dashboard/activity-prices" element={<ProtectedRoute allowedRoles={["practitioner", "admin"]}><AdminActivityPrices /></ProtectedRoute>} />
 
             {/* Protected admin pages */}
+            <Route path="/dashboard/admin/overview" element={<ProtectedRoute requireAdmin><AdminOverview /></ProtectedRoute>} />
+            <Route path="/dashboard/demandes" element={<ProtectedRoute allowedRoles={["practitioner"]}><Leads /></ProtectedRoute>} />
             <Route path="/dashboard/admin/practitioners" element={<ProtectedRoute requireAdmin><AdminPractitioners /></ProtectedRoute>} />
             <Route path="/dashboard/admin/rooms" element={<ProtectedRoute requireAdmin><AdminRooms /></ProtectedRoute>} />
             <Route path="/dashboard/admin/bookings" element={<ProtectedRoute requireAdmin><AdminBookings /></ProtectedRoute>} />

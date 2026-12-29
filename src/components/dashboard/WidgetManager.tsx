@@ -10,6 +10,19 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import type { WidgetConfig } from "@/pages/Widget";
 
+const READY_SCREENS: [string, string][] = [
+  ["salle-attente", "Salle d’attente : playlist automatique"],
+  ["aujourdhui", "Aujourd’hui au centre"],
+  ["prochain-cours", "Prochain cours, compte à rebours"],
+  ["praticien", "Praticien à la une"],
+  ["orientation", "Qu’est-ce qui vous amène ?"],
+  ["semaine", "Cette semaine au centre"],
+  ["louer", "Un cabinet vous attend"],
+  ["respiration", "Une minute pour respirer"],
+  ["infos", "Infos pratiques et heure"],
+  ["chiffres", "Le centre en chiffres"],
+];
+
 const WIDGET_TYPES = [
   { value: "practitioners", label: "Praticiens" },
   { value: "activities", label: "Activités" },
@@ -117,6 +130,38 @@ const WidgetManager = () => {
   }
 
   return (
+    <>
+    <Card className="mb-6">
+      <CardHeader>
+        <CardTitle className="flex items-center gap-2 text-lg">
+          <Tv className="h-5 w-5 text-primary" />
+          Écrans de la salle d’attente (prêts à l’emploi)
+        </CardTitle>
+        <p className="text-sm text-muted-foreground">
+          Copiez une adresse dans Balooh. La playlist « Salle d’attente » enchaîne tous les écrans toute seule, toutes les 15 s, et met le prochain cours en avant dans l’heure qui précède.
+        </p>
+      </CardHeader>
+      <CardContent className="grid sm:grid-cols-2 gap-2">
+        {READY_SCREENS.map(([slug, label]) => {
+          const url = `${window.location.origin}/widget/${slug}`;
+          return (
+            <div key={slug} className="flex items-center gap-2 rounded-xl border border-border px-3 py-2">
+              <span className="flex-1 text-sm">
+                <b className="font-semibold">{label}</b>
+                <br />
+                <span className="text-xs text-muted-foreground">/widget/{slug}</span>
+              </span>
+              <Button type="button" variant="ghost" size="icon" aria-label={`Copier l’adresse de ${label}`} onClick={() => { navigator.clipboard.writeText(url); toast.success("Adresse copiée"); }}>
+                <Copy className="h-4 w-4" />
+              </Button>
+              <a href={url} target="_blank" rel="noreferrer" aria-label={`Ouvrir ${label}`} className="p-2">
+                <ExternalLink className="h-4 w-4" />
+              </a>
+            </div>
+          );
+        })}
+      </CardContent>
+    </Card>
     <Card>
       <CardHeader>
         <div className="flex items-center justify-between">
@@ -300,6 +345,7 @@ const WidgetManager = () => {
         </Button>
       </CardContent>
     </Card>
+    </>
   );
 };
 

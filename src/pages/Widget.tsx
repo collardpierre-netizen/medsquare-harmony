@@ -6,6 +6,7 @@ import WidgetActivities from "@/components/widgets/WidgetActivities";
 import WidgetRooms from "@/components/widgets/WidgetRooms";
 import WidgetSchedule from "@/components/widgets/WidgetSchedule";
 import WidgetRental from "@/components/widgets/WidgetRental";
+import BaloohScreen, { SCREEN_IDS, ScreenId } from "@/components/widgets/BaloohScreens";
 
 export interface WidgetConfig {
   id: string;
@@ -24,6 +25,14 @@ export interface WidgetConfig {
 
 const Widget = () => {
   const { id } = useParams<{ id: string }>();
+  // Écrans Balooh de la nouvelle charte (salle d'attente) : /widget/salle-attente, /widget/aujourdhui, etc.
+  if (id && id !== "louer" && (SCREEN_IDS as readonly string[]).includes(id)) {
+    return <BaloohScreen id={id as ScreenId} />;
+  }
+  return <ConfiguredWidget id={id} />;
+};
+
+const ConfiguredWidget = ({ id }: { id?: string }) => {
   const [widget, setWidget] = useState<WidgetConfig | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
