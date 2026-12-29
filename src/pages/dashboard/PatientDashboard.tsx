@@ -1,104 +1,92 @@
-import { Link, useLocation, useNavigate } from "react-router-dom";
-import { LayoutDashboard, User, ClipboardList, LogOut, Menu, Heart } from "lucide-react";
+import { Link, NavLink, useNavigate } from "react-router-dom";
+import { LogOut } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import NotificationBell from "@/components/dashboard/NotificationBell";
 import { cn } from "@/lib/utils";
-import { useState, ReactNode } from "react";
+import { ReactNode } from "react";
 
-const patientNavItems = [
-  { label: "Mon espace", href: "/dashboard", icon: LayoutDashboard },
-  { label: "Mon profil", href: "/dashboard/profile", icon: User },
-  { label: "Mes inscriptions", href: "/dashboard/registrations", icon: ClipboardList },
+// Espace patient : même en-tête et même pied de page que le site public, avec trois onglets.
+const TABS = [
+  { label: "Mon espace", href: "/dashboard" },
+  { label: "Mes inscriptions", href: "/dashboard/registrations" },
+  { label: "Mon profil", href: "/dashboard/profile" },
 ];
 
 const PatientDashboardLayout = ({ children }: { children: ReactNode }) => {
-  const { profile, signOut } = useAuth();
-  const location = useLocation();
+  const { signOut } = useAuth();
   const navigate = useNavigate();
-  const [sidebarOpen, setSidebarOpen] = useState(false);
-
-  const handleSignOut = async () => {
-    await signOut();
-    navigate("/");
-  };
 
   return (
-    <div className="min-h-screen flex bg-muted/30">
-      {sidebarOpen && (
-        <div
-          className="fixed inset-0 bg-foreground/30 z-40 lg:hidden"
-          onClick={() => setSidebarOpen(false)}
-        />
-      )}
-
-      <aside
-        className={cn(
-          "fixed lg:sticky top-0 left-0 z-50 h-screen w-64 bg-card border-r border-border flex flex-col transition-transform duration-200",
-          sidebarOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
-        )}
-      >
-        <div className="h-16 flex items-center px-6 border-b border-border">
-          <Link to="/" className="flex items-center gap-2">
-            <img src="/logo-medsquare.png" alt="Medsquare" className="h-12 w-auto" />
+    <div className="min-h-screen bg-[#F6F5F0] text-[#0B1F17] flex flex-col">
+      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-[#E3E5DE]">
+        <div className="mx-auto max-w-[1180px] px-5 md:px-8 h-[72px] flex items-center gap-4">
+          <Link to="/beta" aria-label="MedSquare, accueil" className="shrink-0">
+            <img src="/logo-medsquare-tight.png" alt="MedSquare" className="h-8 md:h-9 w-auto object-contain" />
           </Link>
-        </div>
-
-        <div className="p-4 border-b border-border">
-          <p className="font-semibold text-sm truncate">
-            {profile?.first_name} {profile?.last_name}
-          </p>
-          <div className="flex items-center gap-1 mt-0.5">
-            <Heart className="h-3 w-3 text-primary" />
-            <p className="text-xs text-muted-foreground">Patient</p>
+          <nav aria-label="Site" className="hidden md:flex items-center gap-1 text-[15px] ml-4 text-[#3F5148]">
+            <Link to="/beta/orientation" className="px-3 py-2 rounded-full hover:bg-[#F6F5F0]">
+              Trouver un soin
+            </Link>
+            <Link to="/beta/praticiens" className="px-3 py-2 rounded-full hover:bg-[#F6F5F0]">
+              Praticiens
+            </Link>
+            <Link to="/beta/activites" className="px-3 py-2 rounded-full hover:bg-[#F6F5F0]">
+              Cours & ateliers
+            </Link>
+          </nav>
+          <div className="ml-auto flex items-center gap-1">
+            <NotificationBell />
+            <button
+              type="button"
+              onClick={async () => {
+                await signOut();
+                navigate("/beta");
+              }}
+              className="inline-flex items-center gap-2 rounded-full px-3 py-2 text-sm text-[#3F5148] hover:bg-[#F6F5F0]"
+            >
+              <LogOut className="h-4 w-4" />
+              <span className="hidden sm:inline">Se déconnecter</span>
+            </button>
           </div>
         </div>
-
-        <nav className="flex-1 p-3 space-y-1 overflow-y-auto">
-          {patientNavItems.map((item) => (
-            <Link
-              key={item.href}
-              to={item.href}
-              onClick={() => setSidebarOpen(false)}
-              className={cn(
-                "flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-colors",
-                location.pathname === item.href
-                  ? "bg-primary text-primary-foreground"
-                  : "text-muted-foreground hover:text-foreground hover:bg-accent"
-              )}
-            >
-              <item.icon className="h-4 w-4 shrink-0" />
-              {item.label}
-            </Link>
-          ))}
-        </nav>
-
-        <div className="p-3 border-t border-border">
-          <button
-            onClick={handleSignOut}
-            className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-muted-foreground hover:text-foreground hover:bg-accent w-full transition-colors"
-          >
-            <LogOut className="h-4 w-4" />
-            Se déconnecter
-          </button>
+        <div className="mx-auto max-w-[1180px] px-5 md:px-8">
+          <nav aria-label="Mon espace" className="flex gap-1 overflow-x-auto -mb-px">
+            {TABS.map((t) => (
+              <NavLink
+                key={t.href}
+                to={t.href}
+                end
+                className={({ isActive }) =>
+                  cn(
+                    "shrink-0 px-4 py-3 text-[15px] border-b-2 transition-colors",
+                    isActive ? "border-[#084734] text-[#084734] font-semibold" : "border-transparent text-[#3F5148] hover:text-[#084734]",
+                  )
+                }
+              >
+                {t.label}
+              </NavLink>
+            ))}
+          </nav>
         </div>
-      </aside>
+      </header>
 
-      <div className="flex-1 flex flex-col min-h-screen">
-        <header className="h-16 bg-card border-b border-border flex items-center px-4 lg:px-8 sticky top-0 z-30">
-          <button
-            className="lg:hidden p-2 rounded-md hover:bg-accent mr-3"
-            onClick={() => setSidebarOpen(true)}
-          >
-            <Menu className="h-5 w-5" />
-          </button>
-          <h1 className="font-display text-lg font-semibold flex-1">
-            {patientNavItems.find((i) => i.href === location.pathname)?.label || "Mon espace"}
-          </h1>
-          <NotificationBell />
-        </header>
+      <main className="flex-1">
+        <div className="mx-auto max-w-[1180px] px-5 md:px-8 py-8 md:py-12">{children}</div>
+      </main>
 
-        <main className="flex-1 p-4 lg:p-8">{children}</main>
-      </div>
+      <footer className="border-t border-[#E3E5DE] bg-white">
+        <div className="mx-auto max-w-[1180px] px-5 md:px-8 py-6 flex flex-wrap justify-between gap-3 text-sm text-[#3F5148]">
+          <p>MedSquare SRL · 25 rue de la Procession, 7822 Meslin-l’Évêque · +32 498 64 41 30</p>
+          <div className="flex gap-4">
+            <Link to="/confidentialite" className="hover:text-[#084734]">
+              Confidentialité
+            </Link>
+            <Link to="/beta/contact" className="hover:text-[#084734]">
+              Contact
+            </Link>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 };

@@ -16,9 +16,10 @@ import {
   Briefcase, GraduationCap, Trash2,
 } from "lucide-react";
 import ScheduleEditor, { type DaySchedule } from "@/components/dashboard/profile/ScheduleEditor";
+import PatientProfile from "./PatientProfile";
 import ImageUpload from "@/components/dashboard/ImageUpload";
 
-const Profile = () => {
+const PractitionerProfile = () => {
   const { profile, refreshProfile } = useAuth();
   const { toast } = useToast();
   const [isLoading, setIsLoading] = useState(false);
@@ -516,6 +517,19 @@ const Profile = () => {
       </div>
     </SmartDashboardLayout>
   );
+};
+
+// Les patients ont leur propre profil, sans les champs praticiens (INAMI, tarifs, fiche publique)
+const Profile = () => {
+  const { roles, isAdmin } = useAuth();
+  const isPatient = roles.includes("patient") && !roles.includes("practitioner") && !isAdmin;
+  if (isPatient)
+    return (
+      <SmartDashboardLayout>
+        <PatientProfile />
+      </SmartDashboardLayout>
+    );
+  return <PractitionerProfile />;
 };
 
 export default Profile;

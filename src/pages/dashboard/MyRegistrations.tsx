@@ -4,6 +4,8 @@ import { format, isPast } from "date-fns";
 import { fr } from "date-fns/locale";
 import { CalendarDays, Clock, MapPin, XCircle, CheckCircle, Loader2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import { Link } from "react-router-dom";
+import { CENTRE_ADDRESS, downloadIcs } from "@/lib/ics";
 import { useAuth } from "@/contexts/AuthContext";
 import SmartDashboardLayout from "@/components/dashboard/SmartDashboardLayout";
 import { Button } from "@/components/ui/button";
@@ -102,82 +104,63 @@ const MyRegistrations = () => {
     const activity = session.activities;
     const start = new Date(session.start_time);
     const end = new Date(session.end_time);
+    const [base, ...lvl] = (activity?.title || "Activité").split(" / ");
+    const day = format(start, "EEEE d MMMM", { locale: fr });
 
     return (
-      <Card className="overflow-hidden">
-        <CardContent className="p-0">
-          <div className="flex flex-col sm:flex-row">
-            {/* Photo */}
-            {activity?.photo_url && (
-              <div className="sm:w-32 h-28 sm:h-auto shrink-0">
-                <img
-                  src={activity.photo_url}
-                  alt={activity.title}
-                  className="w-full h-full object-cover"
-                />
-              </div>
-            )}
-
-            {/* Details */}
-            <div className="flex-1 p-4 space-y-2">
-              <div className="flex items-start justify-between gap-2">
-                <div>
-                  <h3 className="font-semibold text-sm">{activity?.title || "Activité"}</h3>
-                  {activity?.category && (
-                    <Badge variant="secondary" className="text-[10px] mt-1">
-                      {activity.category}
-                    </Badge>
-                  )}
-                </div>
-                {showCancel && (
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    className="text-destructive hover:text-destructive hover:bg-destructive/10 shrink-0"
-                    onClick={() => setCancelId(reg.id)}
-                  >
-                    <XCircle className="h-4 w-4 mr-1" />
-                    <span className="hidden sm:inline">Annuler</span>
-                  </Button>
-                )}
-                {!showCancel && (
-                  <Badge variant="outline" className="text-muted-foreground text-[10px] shrink-0">
-                    Passée
-                  </Badge>
-                )}
-              </div>
-
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
-                <span className="flex items-center gap-1">
-                  <CalendarDays className="h-3.5 w-3.5" />
-                  {format(start, "EEEE d MMM yyyy", { locale: fr })}
-                </span>
-                <span className="flex items-center gap-1">
-                  <Clock className="h-3.5 w-3.5" />
-                  {format(start, "HH:mm")} – {format(end, "HH:mm")}
-                </span>
-                {session.rooms?.name && (
-                  <span className="flex items-center gap-1">
-                    <MapPin className="h-3.5 w-3.5" />
-                    {session.rooms.name}
-                  </span>
-                )}
-              </div>
-            </div>
+      <div className={`rounded-[22px] bg-white border border-[#E3E5DE] overflow-hidden flex flex-col sm:flex-row ${showCancel ? "" : "opacity-75"}`}>
+        {activity?.photo_url && (
+          <div className="sm:w-40 h-32 sm:h-auto shrink-0 bg-[#DCE8E0]">
+            <img src={activity.photo_url} alt="" className="w-full h-full object-cover" loading="lazy" />
           </div>
-        </CardContent>
-      </Card>
+        )}
+        <div className="flex-1 p-5 flex flex-col sm:flex-row sm:items-center gap-4">
+          <div className="flex-1 min-w-0">
+            <p className="text-sm text-[#3F5148] first-letter:uppercase">{day}</p>
+            <p className="font-display text-xl font-semibold leading-tight mt-0.5">{base}</p>
+            {lvl.length > 0 && <p className="text-sm text-[#3F5148]">{lvl.join(" / ")}</p>}
+            <p className="text-sm text-[#3F5148] mt-1.5 flex flex-wrap gap-x-4 gap-y-1">
+              <span className="inline-flex items-center gap-1">
+                <Clock className="h-3.5 w-3.5" />
+                {format(start, "HH:mm")} – {format(end, "HH:mm")}
+              </span>
+              {session.rooms?.name && (
+                <span className="inline-flex items-center gap-1">
+                  <MapPin className="h-3.5 w-3.5" />
+                  {session.rooms.name}
+                </span>
+              )}
+            </p>
+          </div>
+          {showCancel ? (
+            <div className="flex flex-wrap gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() =>
+                  downloadIcs([{ uid: session.id, start: session.start_time, end: session.end_time, title: `${activity?.title || "Séance"} · MedSquare`, location: CENTRE_ADDRESS }], "medsquare-seance")
+                }
+                className="rounded-full border border-[#C9D3CC] bg-white px-4 py-2.5 text-sm font-semibold inline-flex items-center gap-1.5 hover:border-[#084734]"
+              >
+                <CalendarDays className="h-4 w-4" /> Agenda
+              </button>
+              <button type="button" onClick={() => setCancelId(reg.id)} className="rounded-full px-4 py-2.5 text-sm font-semibold text-[#8A2B1E] hover:bg-[#F3E1DE] inline-flex items-center gap-1.5">
+                <XCircle className="h-4 w-4" /> Annuler
+              </button>
+            </div>
+          ) : (
+            <span className="rounded-full bg-[#F6F5F0] text-[#3F5148] px-3 py-1 text-xs shrink-0">Passée</span>
+          )}
+        </div>
+      </div>
     );
   };
 
   return (
     <SmartDashboardLayout>
-      <div className="max-w-3xl space-y-6">
+      <div className="max-w-[880px] space-y-6">
         <div>
-          <h2 className="ms-page-title">Mes inscriptions</h2>
-          <p className="text-sm text-muted-foreground mt-1">
-            Retrouvez ici toutes vos inscriptions aux séances d'activités.
-          </p>
+          <h1 className="ms-page-title">Mes inscriptions</h1>
+          <p className="text-[#3F5148] mt-2">Vos séances à venir, à ajouter à votre agenda ou à annuler si vous ne pouvez plus venir.</p>
         </div>
 
         {isLoading ? (
@@ -185,15 +168,14 @@ const MyRegistrations = () => {
             <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
           </div>
         ) : registrations.length === 0 ? (
-          <Card>
-            <CardContent className="py-12 text-center">
-              <CheckCircle className="h-10 w-10 text-muted-foreground/40 mx-auto mb-3" />
-              <p className="text-sm text-muted-foreground">Aucune inscription pour le moment.</p>
-              <p className="text-xs text-muted-foreground mt-1">
-                Consultez le planning des activités pour vous inscrire à une séance.
-              </p>
-            </CardContent>
-          </Card>
+          <div className="rounded-[24px] bg-white border border-[#E3E5DE] p-8 flex flex-col items-start gap-3">
+            <CheckCircle className="h-8 w-8 text-[#7FD6A8]" />
+            <p className="font-display text-2xl font-semibold">Aucune inscription pour le moment.</p>
+            <p className="text-[#3F5148]">Yoga, pilates, danse, ateliers : choisissez une séance, vous recevez une confirmation et un rappel.</p>
+            <Link to="/beta/activites" className="mt-1 rounded-full bg-[#084734] text-white px-5 py-3 font-semibold">
+              Voir les cours & ateliers
+            </Link>
+          </div>
         ) : (
           <Tabs defaultValue="upcoming">
             <TabsList>
