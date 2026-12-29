@@ -108,5 +108,13 @@ export default {
       },
     },
   },
-  plugins: [require("tailwindcss-animate")],
+  plugins: [
+    require("tailwindcss-animate"),
+    // Formes de zone des widgets Balooh (voir src/lib/zone.ts)
+    ({ addVariant }: { addVariant: (n: string, s: string) => void }) => {
+      addVariant("tall", '[data-shape="tall"] &');
+      addVariant("sq", '[data-shape="sq"] &');
+      addVariant("ban", '[data-shape="ban"] &');
+    },
+  ],
 } satisfies Config;

@@ -197,3 +197,5 @@
 /* Écrans de salle d'attente : une unité qui s'adapte au paysage (Full HD 16:9) et au portrait (9:16) */
 .ms-screen { --u: min(1vw, 1.7778vh); }
 @media (orientation: portrait) { .ms-screen { --u: min(1.25vw, 0.7vh); } }
+/* Forme mesurée en JS (src/lib/zone.ts) : prend le pas sur le calcul CSS ci-dessus */
+html[data-shape] .ms-screen { --u: var(--zu); }

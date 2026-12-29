@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import WidgetQRCode from "./WidgetQRCode";
+import { useZone } from "@/lib/zone";
 import type { WidgetConfig } from "@/pages/Widget";
 import {
   AvailabilityBooking,
@@ -29,6 +30,7 @@ const WidgetRental = ({ config }: { config: WidgetConfig }) => {
   const [rooms, setRooms] = useState<Room[]>([]);
   const [bookings, setBookings] = useState<AvailabilityBooking[]>([]);
   const [index, setIndex] = useState(0);
+  const zone = useZone();
 
   useEffect(() => {
     const load = async () => {
@@ -86,23 +88,23 @@ const WidgetRental = ({ config }: { config: WidgetConfig }) => {
     const t = setInterval(() => setShot((x) => x + 1), every);
     return () => clearInterval(t);
   }, [current?.room.id, photos.length, config.settings.scrollInterval]);
-  const qrPx = typeof window === "undefined" ? 140 : Math.round((window.innerHeight > window.innerWidth ? Math.min(window.innerWidth * 0.0125, window.innerHeight * 0.007) : Math.min(window.innerWidth * 0.01, window.innerHeight * 0.017778)) * 8);
+  const qrPx = Math.round(zone.u * (zone.shape === "ban" ? 9 : 8));
 
   return (
     <div className="ms-screen relative h-full w-full overflow-hidden bg-[#04241A] text-white font-sans">
       <div aria-hidden="true" className="absolute left-[40%] -top-[25%] w-[calc(var(--u)*45)] h-[calc(var(--u)*45)] rounded-full bg-[#1F8A5E] blur-[120px] opacity-60" />
-      <div className="relative h-full grid grid-cols-[1.2fr_1fr] portrait:grid-cols-1 portrait:grid-rows-[auto_1fr] gap-[calc(var(--u)*3.5)] p-[calc(var(--u)*4.5)]">
-        <div className="flex flex-col min-w-0 portrait:order-2">
+      <div className="relative h-full grid grid-cols-[1.2fr_1fr] tall:grid-cols-1 tall:grid-rows-[auto_1fr] sq:grid-cols-1 sq:grid-rows-[1fr_auto] ban:grid-cols-[1.5fr_1fr] gap-[calc(var(--u)*3.5)] sq:gap-[calc(var(--u)*2.6)] ban:gap-[calc(var(--u)*3)] p-[calc(var(--u)*4.5)] ban:p-[calc(var(--u)*2.8)]">
+        <div className="flex flex-col min-w-0 tall:order-2 sq:order-2">
           <span className="self-start rounded-full bg-[#7FD6A8] text-[#052E21] font-semibold px-[calc(var(--u)*1.4)] py-[calc(var(--u)*0.6)] text-[calc(var(--u)*1.4)]">
             Praticiens, thérapeutes, profs
           </span>
-          <h1 className="font-display font-semibold leading-[0.95] tracking-tight text-[calc(var(--u)*6)] mt-[calc(var(--u)*2)]">
+          <h1 className="font-display font-semibold leading-[0.95] tracking-tight text-[calc(var(--u)*6)] sq:text-[calc(var(--u)*5)] ban:text-[calc(var(--u)*4.6)] mt-[calc(var(--u)*2)] ban:mt-[calc(var(--u)*1.2)]">
             {config.settings.title || "Un cabinet vous attend à Ath."}
           </h1>
-          <p className="text-[calc(var(--u)*1.9)] leading-snug text-white/75 mt-[calc(var(--u)*1.6)] max-w-[calc(var(--u)*44)] portrait:max-w-none">
+          <p className="text-[calc(var(--u)*1.9)] leading-snug text-white/75 mt-[calc(var(--u)*1.6)] max-w-[calc(var(--u)*44)] tall:max-w-none sq:max-w-none ban:hidden">
             À l'heure pour tester, au forfait pour s'installer. Parking, réservation en ligne, et votre page sur medsquare.be.
           </p>
-          <div className="flex flex-wrap gap-[calc(var(--u)*0.8)] mt-[calc(var(--u)*2)]">
+          <div className="flex flex-wrap gap-[calc(var(--u)*0.8)] mt-[calc(var(--u)*2)] ban:mt-[calc(var(--u)*1.2)]">
             {items.map((x, i) => (
               <span
                 key={x.room.id}
@@ -114,7 +116,7 @@ const WidgetRental = ({ config }: { config: WidgetConfig }) => {
               </span>
             ))}
           </div>
-          <div className="mt-auto pt-[calc(var(--u)*3)] flex items-center gap-[calc(var(--u)*2.4)]">
+          <div className="mt-auto pt-[calc(var(--u)*3)] sq:pt-[calc(var(--u)*2.4)] ban:pt-[calc(var(--u)*1.4)] flex items-center gap-[calc(var(--u)*2.4)]">
             <div className="bg-white rounded-[calc(var(--u)*1.8)] p-[calc(var(--u)*1.1)] shrink-0">
               <WidgetQRCode url={RENT_URL} size={qrPx} className="!p-0 !shadow-none" />
             </div>
@@ -129,8 +131,8 @@ const WidgetRental = ({ config }: { config: WidgetConfig }) => {
           </div>
         </div>
 
-        <div className="flex flex-col gap-[calc(var(--u)*1.4)] min-h-0 portrait:order-1">
-          <div className="relative flex-1 min-h-[calc(var(--u)*40)] overflow-hidden rounded-[calc(var(--u)*2.6)] bg-white/5">
+        <div className="flex flex-col gap-[calc(var(--u)*1.4)] min-h-0 tall:order-1 sq:order-1">
+          <div className="relative flex-1 min-h-[calc(var(--u)*40)] sq:min-h-[calc(var(--u)*20)] ban:min-h-0 overflow-hidden rounded-[calc(var(--u)*2.6)] bg-white/5">
             {photos.map((src, i) => (
               <img
                 key={src}
@@ -164,7 +166,7 @@ const WidgetRental = ({ config }: { config: WidgetConfig }) => {
               ) : null}
             </div>
           )}
-          <img src="/logo-medsquare-white.png" alt="MedSquare" className="self-end h-[calc(var(--u)*2.7)] w-auto portrait:hidden" />
+          <img src="/logo-medsquare-white.png" alt="MedSquare" className="self-end h-[calc(var(--u)*2.7)] w-auto tall:hidden sq:hidden ban:hidden" />
         </div>
       </div>
     </div>
