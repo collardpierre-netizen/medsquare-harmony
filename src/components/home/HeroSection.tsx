@@ -5,16 +5,12 @@ import { ArrowRight, ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useSiteSettings } from "@/hooks/useSiteSettings";
 import { supabase } from "@/integrations/supabase/client";
-import heroImage1 from "@/assets/hero-centre.jpg";
-import heroImage2 from "@/assets/hero-gallery-2.jpg";
-import heroImage3 from "@/assets/hero-gallery-3.jpg";
-import heroImage4 from "@/assets/hero-gallery-4.jpg";
-
 const defaultImages = [
-  { src: heroImage1, alt: "Intérieur du centre Medsquare", specialty: "" },
-  { src: heroImage2, alt: "Accueil du centre", specialty: "" },
-  { src: heroImage3, alt: "Cabinet de consultation", specialty: "" },
-  { src: heroImage4, alt: "Salle polyvalente", specialty: "" },
+  { src: "/illustrations/psychologie.webp", alt: "Cabinet de consultation lumineux avec deux fauteuils", specialty: "Psychologie" },
+  { src: "/illustrations/massage.webp", alt: "Massage des épaules sur table de soin", specialty: "Massage & bien-être" },
+  { src: "/illustrations/yoga.webp", alt: "Cours de yoga dans une salle lumineuse", specialty: "Yoga" },
+  { src: "/illustrations/podologie.webp", alt: "Cabinet de soins des pieds", specialty: "Podologie" },
+  { src: "/illustrations/neuropsychologie.webp", alt: "Séance de neuropsychologie avec des blocs en bois", specialty: "Neuropsychologie" },
 ];
 
 const INTERVAL = 6500;

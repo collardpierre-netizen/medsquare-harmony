@@ -23,14 +23,14 @@ interface ActivityWithSessions {
 }
 
 const STOCK_PHOTOS: Record<string, string> = {
-  yoga: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=400&h=300&fit=crop",
-  pilates: "https://images.unsplash.com/photo-1518611012118-696072aa579a?w=400&h=300&fit=crop",
-  meditation: "https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=400&h=300&fit=crop",
-  fitness: "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=400&h=300&fit=crop",
-  danse: "https://images.unsplash.com/photo-1504609773096-104ff2c73ba4?w=400&h=300&fit=crop",
-  sophrologie: "https://images.unsplash.com/photo-1545205597-3d9d02c29597?w=400&h=300&fit=crop",
-  nutrition: "https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=400&h=300&fit=crop",
-  autre: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&h=300&fit=crop",
+  yoga: "/illustrations/yoga.webp",
+  pilates: "/illustrations/pilates.webp",
+  meditation: "/illustrations/meditation.webp",
+  fitness: "/illustrations/fitness.webp",
+  danse: "/illustrations/danse.webp",
+  sophrologie: "/illustrations/sophrologie.webp",
+  nutrition: "/illustrations/nutrition.webp",
+  autre: "/illustrations/atelier.webp",
 };
 
 interface Props {
