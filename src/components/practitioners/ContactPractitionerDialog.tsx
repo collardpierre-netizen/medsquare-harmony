@@ -11,6 +11,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import PrivacyNote from "@/components/legal/PrivacyNote";
 import {
   Form, FormField, FormItem, FormLabel, FormControl, FormMessage,
 } from "@/components/ui/form";
@@ -139,6 +140,7 @@ const ContactPractitionerDialog = ({
                 <><Send className="h-4 w-4 mr-2" /> Envoyer le message</>
               )}
             </Button>
+            <PrivacyNote health />
           </form>
         </Form>
       </DialogContent>

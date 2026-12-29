@@ -253,6 +253,12 @@ const Login = () => {
                     ? "S'inscrire"
                     : "Se connecter"}
                 </Button>
+                {isSignUp && (
+                  <p className="text-xs text-[#3F5148] leading-relaxed">
+                    En créant un compte, vous acceptez les <Link to="/mentions-legales" className="underline">conditions d’utilisation</Link> et la{" "}
+                    <Link to="/confidentialite" className="underline">politique de confidentialité</Link>.
+                  </p>
+                )}
               </form>
 
               {!isSignUp && (

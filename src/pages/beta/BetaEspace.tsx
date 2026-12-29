@@ -6,6 +6,7 @@ import BetaLayout from "@/components/beta/BetaLayout";
 import { supabase } from "@/integrations/supabase/client";
 import { cn } from "@/lib/utils";
 import { isRoomRentableNow } from "@/lib/roomAvailability";
+import PrivacyNote from "@/components/legal/PrivacyNote";
 import { PricingItem, TZ, groupPricing } from "@/lib/beta";
 
 interface Room {
@@ -384,6 +385,7 @@ const BetaEspace = ({ eventMode }: { eventMode?: boolean }) => {
         {sending && <Loader2 className="h-4 w-4 animate-spin" />}
         {!rentable ? "Me prévenir" : isEvent ? "Recevoir mon devis" : "Demander une visite"}
       </button>
+      <PrivacyNote className={cn("text-center", isEvent && "text-[#A9C9B8]")} />
     </form>
   );
 

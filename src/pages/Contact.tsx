@@ -20,6 +20,8 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import ConsentEmbed from "@/components/legal/ConsentEmbed";
+import PrivacyNote from "@/components/legal/PrivacyNote";
 import { useToast } from "@/hooks/use-toast";
 
 const faqs: { question: string; answer: ReactNode }[] = [
@@ -185,6 +187,7 @@ const Contact = () => {
                   <Send className="h-4 w-4 mr-2" />
                   {isSubmitting ? "Envoi en cours..." : "Envoyer le message"}
                 </Button>
+                <PrivacyNote />
               </form>
             </motion.div>
 
@@ -228,7 +231,8 @@ const Contact = () => {
 
               {/* Map */}
               <div className="rounded-xl overflow-hidden">
-                <iframe
+                <ConsentEmbed
+                  placeholderClassName="h-[250px] w-full"
                   src="https://www.google.com/maps?q=Rue+de+la+Procession+25,+7822+Meslin-l%27%C3%89v%C3%AAque,+Belgium&output=embed"
                   width="100%"
                   height="250"

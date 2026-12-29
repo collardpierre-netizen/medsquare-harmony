@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import Layout from "@/components/layout/Layout";
+import ConsentEmbed from "@/components/legal/ConsentEmbed";
 import { supabase } from "@/integrations/supabase/client";
 
 const values = [
@@ -155,7 +156,9 @@ const Centre = () => {
           <div className="container mx-auto px-4">
             <div className="max-w-4xl mx-auto">
               <div className="relative w-full rounded-lg overflow-hidden " style={{ paddingBottom: "56.25%" }}>
-                <iframe
+                <ConsentEmbed
+                  kind="video"
+                  placeholderClassName="absolute inset-0"
                   src={videoUrl}
                   className="absolute inset-0 w-full h-full"
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
@@ -180,7 +183,8 @@ const Centre = () => {
               </p>
             </div>
             <div className="rounded-lg overflow-hidden ">
-              <iframe
+              <ConsentEmbed
+                placeholderClassName="h-[400px] w-full"
                 src="https://www.google.com/maps?q=Rue+de+la+Procession+25,+7822+Meslin-l%27%C3%89v%C3%AAque,+Belgium&output=embed"
                 width="100%"
                 height="400"

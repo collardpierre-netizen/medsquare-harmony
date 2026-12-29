@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Phone, Mail, MapPin, Facebook, Instagram, Linkedin, Twitter, Globe, Youtube } from "lucide-react";
+import { openCookieSettings } from "@/lib/consent";
 import { supabase } from "@/integrations/supabase/client";
 
 interface MedsquareSocials {
@@ -140,7 +141,13 @@ const Footer = () => {
 
         <div className="mt-12 pt-8 border-t border-background/10 flex flex-col sm:flex-row justify-between gap-2">
           <p className="text-background/50 text-sm">
-            © {new Date().getFullYear()} MedSquare SRL
+            © {new Date().getFullYear()} MedSquare SRL · BCE BE 1023.173.618
+          </p>
+          <p className="text-background/50 text-sm flex flex-wrap gap-x-4 gap-y-1">
+            <Link to="/mentions-legales" className="hover:text-background">Mentions légales</Link>
+            <Link to="/confidentialite" className="hover:text-background">Confidentialité</Link>
+            <Link to="/cookies" className="hover:text-background">Cookies</Link>
+            <button type="button" onClick={openCookieSettings} className="hover:text-background underline underline-offset-2">Gérer les cookies</button>
           </p>
           <p className="text-background/50 text-sm">25 rue de la Procession, 7822 Meslin-l'Évêque</p>
         </div>

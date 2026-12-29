@@ -5,6 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import PrivacyNote from "@/components/legal/PrivacyNote";
 import { cn } from "@/lib/utils";
 
 interface Props {
@@ -159,6 +160,7 @@ const PractitionerRequestCard = ({ practitionerId, firstName, acceptsNewPatients
               {sending ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <Send className="h-4 w-4 mr-2" />}
               Envoyer ma demande
             </Button>
+            <PrivacyNote health />
             <p className="text-xs text-muted-foreground text-center">
               Votre message part directement chez {firstName}. Pas de compte à créer.
             </p>

@@ -6,6 +6,7 @@ import BetaLayout from "@/components/beta/BetaLayout";
 import { supabase } from "@/integrations/supabase/client";
 import { cn } from "@/lib/utils";
 import { AvailabilityBooking, isRoomRentableNow, summarizeRoomAvailability } from "@/lib/roomAvailability";
+import PrivacyNote from "@/components/legal/PrivacyNote";
 import { PricingItem } from "@/lib/beta";
 
 interface Room {
@@ -219,6 +220,7 @@ const BetaLouer = () => {
                 {sending && <Loader2 className="h-4 w-4 animate-spin" />}
                 Demander une visite
               </button>
+              <PrivacyNote className="sm:col-span-2 text-center" />
             </form>
           )}
         </section>

@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import ConsentEmbed from "@/components/legal/ConsentEmbed";
 import { useSiteSettings } from "@/hooks/useSiteSettings";
 
 export const ADDRESS = "25 rue de la Procession, 7822 Meslin-l'Évêque";
@@ -74,7 +75,7 @@ const ContactBand = () => {
           </div>
 
           <div className="lg:col-span-7 min-h-[320px] rounded-lg overflow-hidden bg-muted">
-            <iframe
+            <ConsentEmbed
               src="https://www.google.com/maps?q=Rue+de+la+Procession+25,+7822+Meslin-l%27%C3%89v%C3%AAque,+Belgium&output=embed"
               className="w-full h-full min-h-[320px] lg:min-h-[480px] grayscale-[35%]"
               style={{ border: 0 }}

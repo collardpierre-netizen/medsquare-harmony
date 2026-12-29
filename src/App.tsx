@@ -56,6 +56,8 @@ import BetaEspace from "./pages/beta/BetaEspace";
 import AdminOverview from "./pages/dashboard/AdminOverview";
 import Leads from "./pages/dashboard/Leads";
 import BookingGrid from "./pages/dashboard/BookingGrid";
+import { MentionsLegales, Confidentialite, Cookies } from "./pages/Legal";
+import CookieBanner from "./components/legal/CookieBanner";
 import ScrollToTop from "./components/ScrollToTop";
 
 const queryClient = new QueryClient();
@@ -90,6 +92,9 @@ const App = () => (
             <Route path="/contact" element={<Contact />} />
             <Route path="/login" element={<Login />} />
             <Route path="/beta/login" element={<Login />} />
+            <Route path="/mentions-legales" element={<MentionsLegales />} />
+            <Route path="/confidentialite" element={<Confidentialite />} />
+            <Route path="/cookies" element={<Cookies />} />
             <Route path="/beta/dashboard/*" element={<Navigate to="/dashboard" replace />} />
             <Route path="/forgot-password" element={<ForgotPassword />} />
             <Route path="/reset-password" element={<ResetPassword />} />
@@ -135,6 +140,7 @@ const App = () => (
             {/* Catch-all */}
             <Route path="*" element={<NotFound />} />
           </Routes>
+          <CookieBanner />
         </AuthProvider>
       </BrowserRouter>
     </TooltipProvider>

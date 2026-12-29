@@ -2,6 +2,7 @@ import { ReactNode, useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { openCookieSettings } from "@/lib/consent";
 
 const NAV = [
   { to: "/beta/orientation", label: "Trouver un soin" },
@@ -19,19 +20,21 @@ export const BetaLogo = ({ className, light = true }: { className?: string; ligh
   />
 );
 
-const BetaLayout = ({ children, dark = true }: { children: ReactNode; dark?: boolean }) => {
+const BetaLayout = ({ children, dark = true, banner = true }: { children: ReactNode; dark?: boolean; banner?: boolean }) => {
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
   useEffect(() => setOpen(false), [pathname]);
 
   return (
     <div className="min-h-screen bg-[#F6F5F0] text-[#0B1F17]">
+      {banner && (
       <div className="bg-[#7FD6A8] text-[#052E21] text-center text-sm py-2 px-4">
-        Vous visitez la nouvelle version du site, en test.{" "}
-        <Link to="/" className="font-semibold underline">
-          Revenir au site actuel
-        </Link>
-      </div>
+          Vous visitez la nouvelle version du site, en test.{" "}
+          <Link to="/" className="font-semibold underline">
+            Revenir au site actuel
+          </Link>
+        </div>
+      )}
       <header className={cn(dark ? "bg-[#052E21] text-white" : "bg-white text-[#0B1F17] border-b border-[#E3E5DE]")}>
         <div className="mx-auto max-w-[1320px] px-5 md:px-8 py-4 flex items-center justify-between gap-4">
           <Link to="/beta" aria-label="MedSquare, accueil">
@@ -97,7 +100,7 @@ const BetaLayout = ({ children, dark = true }: { children: ReactNode; dark?: boo
             <div className="lg:col-span-3 flex flex-col gap-2.5 text-sm">
               <p className="text-[#7FD6A8] font-semibold">Nous trouver</p>
               <p className="leading-relaxed">
-                MedSquare SRL
+                MedSquare SRL · BCE BE 1023.173.618
                 <br />
                 25 rue de la Procession
                 <br />
@@ -132,7 +135,12 @@ const BetaLayout = ({ children, dark = true }: { children: ReactNode; dark?: boo
           </div>
           <div className="mt-12 pt-6 border-t border-[#1E5C48] flex flex-wrap justify-between gap-3 text-xs text-[#A9C9B8]">
             <p>© {new Date().getFullYear()} MedSquare SRL · 25 rue de la Procession, 7822 Meslin-l’Évêque</p>
-            <Link to="/contact" className="hover:text-white">Nous contacter</Link>
+            <div className="flex flex-wrap gap-x-5 gap-y-2">
+              <Link to="/mentions-legales" className="hover:text-white">Mentions légales</Link>
+              <Link to="/confidentialite" className="hover:text-white">Confidentialité</Link>
+              <Link to="/cookies" className="hover:text-white">Cookies</Link>
+              <button type="button" onClick={openCookieSettings} className="hover:text-white underline underline-offset-2">Gérer les cookies</button>
+            </div>
           </div>
         </div>
       </footer>
