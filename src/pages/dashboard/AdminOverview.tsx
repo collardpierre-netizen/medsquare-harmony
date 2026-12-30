@@ -7,7 +7,6 @@ import { cn } from "@/lib/utils";
 import { isRoomRentableNow, summarizeRoomAvailability } from "@/lib/roomAvailability";
 import { TZ } from "@/lib/beta";
 import { occupancyBetween } from "@/lib/occupancyGrid";
-import { isOccupancyBetaOn } from "@/lib/occupancyBeta";
 
 interface Room {
   id: string;
@@ -178,11 +177,9 @@ const AdminOverview = ({ embedded = false }: { embedded?: boolean }) => {
               <h2 className="font-display text-2xl font-semibold">Où sont les heures vides</h2>
               <p className="text-xs text-muted-foreground">
                 plus c’est clair, plus c’est vide
-                {isOccupancyBetaOn() && (
-                  <Link to="/dashboard/admin/bookings?vue=occupation" className="ml-3 font-semibold text-primary underline">
-                    Voir le mois entier
-                  </Link>
-                )}
+                <Link to="/dashboard/admin/bookings?vue=occupation" className="ml-3 font-semibold text-primary underline">
+                  Voir le mois entier
+                </Link>
               </p>
             </div>
             <div className="min-w-[620px] space-y-1.5">

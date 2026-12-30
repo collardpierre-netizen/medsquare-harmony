@@ -46,7 +46,6 @@ import {
 } from "@/components/ui/select";
 import { getRoomDayHours, getRoomOpenHoursCount, summarizeOpeningHours } from "@/lib/roomOpeningHours";
 import OccupancyGrid from "@/components/dashboard/bookings/OccupancyGrid";
-import { isOccupancyBetaOn, setOccupancyBeta } from "@/lib/occupancyBeta";
 import { computeRoomStats, computePractitionerBilling, bookingBilledAmount, isPackageActiveInMonth } from "@/lib/roomBilling";
 
 import WeeklyOverview from "@/components/dashboard/bookings/WeeklyOverview";
@@ -73,8 +72,6 @@ const AdminBookings = () => {
   const [discounts, setDiscounts] = useState<any[]>([]);
 
   const [viewMode, setViewMode] = useState<ViewMode>("list");
-  // Bêta : grille d'occupation par jour de semaine
-  const [gridBeta, setGridBeta] = useState(isOccupancyBetaOn);
 
   // Edit dialog
   const [editOpen, setEditOpen] = useState(false);
@@ -238,12 +235,6 @@ const AdminBookings = () => {
     setDateScope("month");
     setFilterDateFrom(startOfMonth(base));
     setFilterDateTo(endOfMonth(base));
-  };
-  const toggleGridBeta = () => {
-    const next = !gridBeta;
-    setOccupancyBeta(next);
-    setGridBeta(next);
-    if (next && dateScope === "day") showMonth();
   };
 
   // Lien direct depuis le tableau de bord : ?vue=occupation
@@ -1260,7 +1251,7 @@ const AdminBookings = () => {
             <button
               onClick={() => {
                 setViewMode("occupancy");
-                if (gridBeta && dateScope === "day") showMonth();
+                if (dateScope === "day") showMonth();
               }}
               className={cn("flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium transition-all", viewMode === "occupancy" ? "bg-card text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground")}
             >
@@ -1520,12 +1511,7 @@ const AdminBookings = () => {
         ) : viewMode === "occupancy" ? (
           /* ─── Occupancy View ─── */
           <div className="space-y-4">
-          <div className="flex justify-end">
-            <Button variant="outline" size="sm" onClick={toggleGridBeta}>
-              {gridBeta ? "Revenir à la vue actuelle" : "Essayer la grille par jour (bêta)"}
-            </Button>
-          </div>
-          {gridBeta && (filter !== "all" ? (
+          {filter !== "all" ? (
             <p className="rounded-2xl bg-muted/50 px-4 py-3 text-sm">
               La grille compte toutes les réservations.{" "}
               <button type="button" className="font-semibold text-primary underline" onClick={() => setFilter("all")}>
@@ -1541,7 +1527,7 @@ const AdminBookings = () => {
               days={occupancyData.days}
               label={occupancyData.label}
             />
-          ))}
+          )}
           <Card>
             <CardHeader className="pb-3">
               <div className="flex items-start justify-between gap-3 flex-wrap">
