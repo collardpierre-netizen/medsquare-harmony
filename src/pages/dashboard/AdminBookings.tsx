@@ -44,7 +44,9 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { getRoomDayHours, getRoomOpenHoursCount } from "@/lib/roomOpeningHours";
+import { getRoomDayHours, getRoomOpenHoursCount, summarizeOpeningHours } from "@/lib/roomOpeningHours";
+import OccupancyGrid from "@/components/dashboard/bookings/OccupancyGrid";
+import { isOccupancyBetaOn, setOccupancyBeta } from "@/lib/occupancyBeta";
 import { computeRoomStats, computePractitionerBilling, bookingBilledAmount, isPackageActiveInMonth } from "@/lib/roomBilling";
 
 import WeeklyOverview from "@/components/dashboard/bookings/WeeklyOverview";
@@ -71,6 +73,8 @@ const AdminBookings = () => {
   const [discounts, setDiscounts] = useState<any[]>([]);
 
   const [viewMode, setViewMode] = useState<ViewMode>("list");
+  // Bêta : grille d'occupation par jour de semaine
+  const [gridBeta, setGridBeta] = useState(isOccupancyBetaOn);
 
   // Edit dialog
   const [editOpen, setEditOpen] = useState(false);
@@ -220,6 +224,33 @@ const AdminBookings = () => {
 
   useEffect(() => {
     fetchResources();
+  }, []);
+
+  // Horaires réellement encodés (une seule mention si toutes les salles ont les mêmes)
+  const openingSummary = useMemo(() => {
+    const all = [...new Set(allRooms.map((r) => summarizeOpeningHours(r.opening_hours)))];
+    return all.length === 1 ? all[0] : "propres à chaque salle";
+  }, [allRooms]);
+
+  // La grille par jour n'a de sens que sur un mois : on élargit la période si on est en vue « Jour »
+  const showMonth = () => {
+    const base = filterDateFrom ?? new Date();
+    setDateScope("month");
+    setFilterDateFrom(startOfMonth(base));
+    setFilterDateTo(endOfMonth(base));
+  };
+  const toggleGridBeta = () => {
+    const next = !gridBeta;
+    setOccupancyBeta(next);
+    setGridBeta(next);
+    if (next && dateScope === "day") showMonth();
+  };
+
+  // Lien direct depuis le tableau de bord : ?vue=occupation
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("vue") !== "occupation") return;
+    setViewMode("occupancy");
+    showMonth();
   }, []);
 
   // Filtered bookings
@@ -383,6 +414,7 @@ const AdminBookings = () => {
     const totalAvailableHours = roomList.reduce((sum, r) => sum + r.availableHours, 0);
 
     return {
+      days,
       label,
       rooms: roomList,
       globalAvg,
@@ -665,7 +697,7 @@ const AdminBookings = () => {
     y += 5;
     doc.setFontSize(8);
     doc.setTextColor(120);
-    doc.text("Horaires : 08h–22h (lun–ven), 09h–21h (sam–dim) · 15 min de battement avant/après", pageWidth / 2, y, { align: "center" });
+    doc.text(`Horaires : ${openingSummary.replace(/•/g, "·")} · 15 min de battement avant/après`, pageWidth / 2, y, { align: "center" });
     doc.setTextColor(0);
     y += 10;
 
@@ -1226,7 +1258,10 @@ const AdminBookings = () => {
               Par praticien
             </button>
             <button
-              onClick={() => setViewMode("occupancy")}
+              onClick={() => {
+                setViewMode("occupancy");
+                if (gridBeta && dateScope === "day") showMonth();
+              }}
               className={cn("flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium transition-all", viewMode === "occupancy" ? "bg-card text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground")}
             >
               <BarChart3 className="h-3.5 w-3.5" />
@@ -1484,6 +1519,29 @@ const AdminBookings = () => {
           </div>
         ) : viewMode === "occupancy" ? (
           /* ─── Occupancy View ─── */
+          <div className="space-y-4">
+          <div className="flex justify-end">
+            <Button variant="outline" size="sm" onClick={toggleGridBeta}>
+              {gridBeta ? "Revenir à la vue actuelle" : "Essayer la grille par jour (bêta)"}
+            </Button>
+          </div>
+          {gridBeta && (filter !== "all" ? (
+            <p className="rounded-2xl bg-muted/50 px-4 py-3 text-sm">
+              La grille compte toutes les réservations.{" "}
+              <button type="button" className="font-semibold text-primary underline" onClick={() => setFilter("all")}>
+                Repasser sur « Toutes »
+              </button>
+            </p>
+          ) : !loading && (
+            <OccupancyGrid
+              rooms={filterRoom === "__all__" ? allRooms : allRooms.filter((r) => r.id === filterRoom)}
+              bookings={bookings}
+              packages={packages}
+              practitioners={practitioners}
+              days={occupancyData.days}
+              label={occupancyData.label}
+            />
+          ))}
           <Card>
             <CardHeader className="pb-3">
               <div className="flex items-start justify-between gap-3 flex-wrap">
@@ -1492,7 +1550,7 @@ const AdminBookings = () => {
                     Taux d'occupation par salle — {occupancyData.label}
                   </CardTitle>
                   <p className="text-xs text-muted-foreground mt-1">
-                    Horaires : 08h–22h (lun–ven), 09h–21h (sam–dim) · 15 min de battement avant/après chaque réservation
+                    Horaires : {openingSummary} · 15 min de battement avant/après chaque réservation
                   </p>
                 </div>
                 <div className="flex items-center gap-2 shrink-0">
@@ -1714,6 +1772,7 @@ const AdminBookings = () => {
               )}
             </CardContent>
           </Card>
+          </div>
         ) : (
           <Card>
             <CardContent className="pt-6">

@@ -6,6 +6,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { cn } from "@/lib/utils";
 import { isRoomRentableNow, summarizeRoomAvailability } from "@/lib/roomAvailability";
 import { TZ } from "@/lib/beta";
+import { occupancyBetween } from "@/lib/occupancyGrid";
+import { isOccupancyBetaOn } from "@/lib/occupancyBeta";
 
 interface Room {
   id: string;
@@ -25,18 +27,13 @@ interface Booking {
 }
 
 const PARTS = [
-  { label: "matin", from: 8, to: 13 },
+  { label: "matin", from: 0, to: 13 },
   { label: "après-midi", from: 13, to: 18 },
-  { label: "soir", from: 18, to: 22 },
+  { label: "soir", from: 18, to: 24 },
 ];
-const hFmt = new Intl.DateTimeFormat("en-GB", { timeZone: TZ, hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
 const ymdFmt = new Intl.DateTimeFormat("en-CA", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit" });
 const dFmt = new Intl.DateTimeFormat("fr-BE", { timeZone: TZ, weekday: "short", day: "numeric" });
 const longFmt = new Intl.DateTimeFormat("fr-BE", { day: "numeric", month: "long" });
-const toH = (iso: string) => {
-  const [h, m] = hFmt.format(new Date(iso)).split(":").map(Number);
-  return h + m / 60;
-};
 const tone = (v: number) =>
   v >= 75 ? "bg-[#084734] text-white" : v >= 50 ? "bg-[#2E7A5C] text-white" : v >= 25 ? "bg-[#9FD2B5] text-[#052E21]" : "bg-[#EEF3EF] text-[#3F5148]";
 
@@ -108,16 +105,10 @@ const AdminOverview = ({ embedded = false }: { embedded?: boolean }) => {
     return out;
   }, []);
 
+  // Occupation rapportée aux heures d'ouverture de la salle (et non à une plage fixe 8h–22h)
   const heat = (roomId: string, dayKey: string, from: number, to: number) => {
-    let busy = 0;
-    bookings
-      .filter((b) => b.room_id === roomId && ymdFmt.format(new Date(b.start_time)) === dayKey)
-      .forEach((b) => {
-        const s = Math.max(from, toH(b.start_time));
-        const e = Math.min(to, toH(b.end_time) || 24);
-        if (e > s) busy += e - s;
-      });
-    return Math.round((busy / (to - from)) * 100);
+    const room = rooms.find((r) => r.id === roomId);
+    return room ? occupancyBetween(room, bookings, new Date(`${dayKey}T12:00:00Z`), from, to).pct ?? 0 : 0;
   };
 
   const emptiest = useMemo(() => {
@@ -185,7 +176,14 @@ const AdminOverview = ({ embedded = false }: { embedded?: boolean }) => {
           <section className="lg:col-span-8 rounded-[24px] bg-card border border-border p-5 space-y-3 overflow-x-auto">
             <div className="flex justify-between items-baseline gap-3">
               <h2 className="font-display text-2xl font-semibold">Où sont les heures vides</h2>
-              <p className="text-xs text-muted-foreground">plus c’est clair, plus c’est vide</p>
+              <p className="text-xs text-muted-foreground">
+                plus c’est clair, plus c’est vide
+                {isOccupancyBetaOn() && (
+                  <Link to="/dashboard/admin/bookings?vue=occupation" className="ml-3 font-semibold text-primary underline">
+                    Voir le mois entier
+                  </Link>
+                )}
+              </p>
             </div>
             <div className="min-w-[620px] space-y-1.5">
               <div className="grid grid-cols-[170px_repeat(7,minmax(0,1fr))] gap-1.5 text-xs text-muted-foreground">
