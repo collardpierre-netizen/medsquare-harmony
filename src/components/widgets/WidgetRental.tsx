@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import WidgetQRCode from "./WidgetQRCode";
 import { useZone } from "@/lib/zone";
+import { photoEcran, preparer } from "@/lib/photoEcran";
 import type { WidgetConfig } from "@/pages/Widget";
 import {
   AvailabilityBooking,
@@ -79,6 +80,12 @@ const WidgetRental = ({ config }: { config: WidgetConfig }) => {
   const current = items[index % Math.max(items.length, 1)];
   const photos = (current?.room.photos || []).filter(Boolean);
 
+  // L'espace suivant : ses photos se préparent pendant que celui-ci est affiché
+  const suivantes = items.length > 1 ? (items[(index + 1) % items.length]?.room.photos || []).filter(Boolean).join("\n") : "";
+  useEffect(() => {
+    suivantes.split("\n").forEach((src) => preparer(src || null));
+  }, [suivantes]);
+
   // Plusieurs photos pour un même espace : elles défilent pendant que l'espace est affiché
   const [shot, setShot] = useState(0);
   useEffect(() => {
@@ -136,7 +143,10 @@ const WidgetRental = ({ config }: { config: WidgetConfig }) => {
             {photos.map((src, i) => (
               <img
                 key={src}
-                src={src}
+                src={photoEcran(src)}
+                onError={(e) => {
+                  if (e.currentTarget.src !== src) e.currentTarget.src = src;
+                }}
                 alt={current?.room.name || ""}
                 className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ${i === shot % photos.length ? "opacity-100" : "opacity-0"}`}
               />

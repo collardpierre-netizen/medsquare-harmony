@@ -3,6 +3,7 @@ import { ReactNode, useEffect, useMemo, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import WidgetQRCode from "./WidgetQRCode";
 import WidgetRental from "./WidgetRental";
+import { photoEcran, preparer } from "@/lib/photoEcran";
 import { SquareParking } from "lucide-react";
 import { Shape, currentZone, useZone } from "@/lib/zone";
 import { DEFAULT_PLAYLIST, PlaylistConfig, activeFeatured, isNight, normalizePlaylist } from "@/lib/playlist";
@@ -98,6 +99,41 @@ export const useScreenData = (): ScreenData => {
     return () => clearInterval(t);
   }, []);
   return data;
+};
+
+// Version réduite, ou l'original si elle ne vient pas
+const Photo = ({ src, className }: { src: string; className: string }) => (
+  <img
+    src={photoEcran(src)}
+    alt=""
+    className={className}
+    onError={(e) => {
+      if (e.currentTarget.src !== src) e.currentTarget.src = src;
+    }}
+  />
+);
+
+const lesPhotos = (d: ScreenData) => d.rooms.flatMap((r) => (r.photos || []).slice(0, 3).map((src) => ({ src, r })));
+const lesPraticiens = (d: ScreenData) => {
+  const l = d.pros.filter((p) => p.avatar_url);
+  return l.length ? l : d.pros;
+};
+const lesActivites = (d: ScreenData) => {
+  const l = d.activities.filter((a) => d.sessions.some((s) => s.activity?.id === a.id));
+  return l.length ? l : d.activities;
+};
+const photoActivite = (a: ScreenActivity) => a.photo_url || a.photos?.[0] || ACT_FALLBACK[a.category || ""] || "/illustrations/atelier.webp";
+
+// La photo que montrera un écran, pour la préparer pendant que le précédent est encore affiché
+export const photoDe = (d: ScreenData, id: string, index: number, activityId?: string): string | null => {
+  const un = <T,>(l: T[]): T | undefined => l[index % l.length];
+  if (id === "locaux") return un(lesPhotos(d))?.src ?? null;
+  if (id === "praticien") return un(lesPraticiens(d))?.avatar_url ?? null;
+  if (id === "activite") {
+    const a = activityId ? d.activities.find((x) => x.id === activityId) : un(lesActivites(d));
+    return a ? photoActivite(a) : null;
+  }
+  return null;
 };
 
 const useNow = (ms = 1000) => {
@@ -284,8 +320,7 @@ export const ScreenNextClass = ({ d }: { d: ScreenData }) => {
 // ---------- Praticien à la une ----------
 export const ScreenSpotlight = ({ d, index = 0 }: { d: ScreenData; index?: number }) => {
   const { shape } = useZone();
-  const list = d.pros.filter((p) => p.avatar_url);
-  const pool = list.length ? list : d.pros;
+  const pool = lesPraticiens(d);
   const p = pool.length ? pool[index % pool.length] : null;
   if (!p) return <ScreenOrientation />;
   const next = d.bookings.find((b) => b.practitioner_id === p.id && new Date(b.end_time) > new Date()) || null;
@@ -294,7 +329,7 @@ export const ScreenSpotlight = ({ d, index = 0 }: { d: ScreenData; index?: numbe
       <div key={p.id} className="absolute inset-0 flex flex-row-reverse tall:flex-col sq:flex-col motion-safe:animate-in motion-safe:fade-in duration-700">
         <div className="w-[calc(var(--u)*36)] h-full tall:w-full tall:h-[calc(var(--u)*62)] sq:w-full sq:h-auto sq:flex-1 sq:min-h-[calc(var(--u)*24)] ban:w-[calc(var(--u)*44)] bg-[#0D3D2E] relative shrink-0">
           {p.avatar_url ? (
-            <img src={p.avatar_url} alt="" className="absolute inset-0 h-full w-full object-cover sq:object-[center_22%]" />
+            <Photo src={p.avatar_url} className="absolute inset-0 h-full w-full object-cover sq:object-[center_22%]" />
           ) : (
             <span className="absolute inset-0 grid place-items-center font-display text-[calc(var(--u)*10)] text-[#7FD6A8]">{initials(p)}</span>
           )}
@@ -589,13 +624,13 @@ export const ScreenNumbers = ({ d }: { d: ScreenData }) => {
 
 // ---------- Les locaux en photos ----------
 export const ScreenRooms = ({ d, index = 0 }: { d: ScreenData; index?: number }) => {
-  const shots = d.rooms.flatMap((r) => (r.photos || []).slice(0, 3).map((src) => ({ src, r })));
+  const shots = lesPhotos(d);
   if (!shots.length) return <ScreenInfos />;
   const { src, r } = shots[index % shots.length];
   const facts = [r.surface_area ? `${r.surface_area} m²` : null, r.capacity && r.capacity > 4 ? `jusqu’à ${r.capacity} personnes` : null, r.floor || null].filter(Boolean);
   return (
     <Frame>
-      <img key={src} src={src} alt="" className="absolute inset-0 h-full w-full object-cover motion-safe:animate-in motion-safe:fade-in duration-1000" />
+      <Photo key={src} src={src} className="absolute inset-0 h-full w-full object-cover motion-safe:animate-in motion-safe:fade-in duration-1000" />
       <div className="absolute inset-0 bg-gradient-to-r tall:bg-gradient-to-t sq:bg-gradient-to-t from-[#052E21] via-[#052E21]/70 to-transparent" />
       <div className="absolute inset-0 px-[calc(var(--u)*4.4)] pb-[calc(var(--u)*8)] flex flex-col justify-end gap-[calc(var(--u)*1.2)] max-w-[calc(var(--u)*62)] tall:max-w-none sq:max-w-none ban:max-w-[calc(var(--u)*90)] ban:pb-[calc(var(--u)*6)]">
         <p className="text-[calc(var(--u)*1.9)] text-[#7FD6A8] font-semibold">Au centre</p>
@@ -619,18 +654,17 @@ const ACT_FALLBACK: Record<string, string> = {
 };
 export const ScreenActivity = ({ d, index = 0, activityId }: { d: ScreenData; index?: number; activityId?: string }) => {
   const { shape } = useZone();
-  const withSessions = d.activities.filter((a) => d.sessions.some((s) => s.activity?.id === a.id));
-  const pool = withSessions.length ? withSessions : d.activities;
+  const pool = lesActivites(d);
   const a = activityId ? d.activities.find((x) => x.id === activityId) : pool.length ? pool[index % pool.length] : null;
   if (!a) return <ScreenWeek d={d} />;
-  const img = a.photo_url || a.photos?.[0] || ACT_FALLBACK[a.category || ""] || "/illustrations/atelier.webp";
+  const img = photoActivite(a);
   const next = d.sessions.filter((s) => s.activity?.id === a.id).slice(0, shape === "ban" || shape === "sq" ? 2 : 3);
   const [base, ...lvl] = a.title.split(" / ");
   return (
     <Frame>
       <div key={a.id} className="absolute inset-0 flex tall:flex-col sq:flex-col motion-safe:animate-in motion-safe:fade-in duration-700">
         <div className="w-[calc(var(--u)*42)] h-full tall:w-full tall:h-[calc(var(--u)*60)] sq:w-full sq:h-auto sq:flex-1 sq:min-h-[calc(var(--u)*20)] ban:w-[calc(var(--u)*50)] relative bg-[#0D3D2E] shrink-0">
-          <img src={img} alt="" className="absolute inset-0 h-full w-full object-cover" />
+          <Photo src={img} className="absolute inset-0 h-full w-full object-cover" />
         </div>
         <div className="flex-1 sq:flex-none px-[calc(var(--u)*4)] pt-[calc(var(--u)*4.4)] sq:pt-[calc(var(--u)*3)] ban:pt-[calc(var(--u)*2.4)] pb-[calc(var(--u)*8)] ban:pb-[calc(var(--u)*5.6)] flex flex-col justify-center gap-[calc(var(--u)*1.4)] ban:gap-[calc(var(--u)*1)] min-w-0">
           <p className="text-[calc(var(--u)*1.9)] text-[#7FD6A8] font-semibold">{activityId ? "À ne pas manquer" : "Au centre, en ce moment"}</p>
@@ -703,12 +737,18 @@ export const ScreenPlaylist = ({ d }: { d: ScreenData }) => {
     return () => clearInterval(t);
   }, [slideMs]);
 
-  const cur = playlist[step % playlist.length];
   // Chaque passage d’un écran « tournant » montre l’élément suivant (praticien, activité, photo)
-  const round = Math.floor(step / playlist.length);
-  const occ = playlist.slice(0, (step % playlist.length) + 1).filter((x) => x.id === cur.id && !x.activityId).length;
-  const perRound = Math.max(1, playlist.filter((x) => x.id === cur.id && !x.activityId).length);
-  const index = round * perRound + occ - 1;
+  const passage = (s: number) => {
+    const e = playlist[s % playlist.length];
+    const round = Math.floor(s / playlist.length);
+    const occ = playlist.slice(0, (s % playlist.length) + 1).filter((x) => x.id === e.id && !x.activityId).length;
+    const perRound = Math.max(1, playlist.filter((x) => x.id === e.id && !x.activityId).length);
+    return { cur: e, index: round * perRound + occ - 1 };
+  };
+  const { cur, index } = passage(step);
+  const suivant = passage(step + 1);
+  const photoSuivante = photoDe(d, suivant.cur.id, suivant.index, suivant.cur.activityId);
+  useEffect(() => preparer(photoSuivante), [photoSuivante]);
 
   return (
     <div className="relative">
@@ -774,6 +814,8 @@ const BaloohScreen = ({ id }: { id: ScreenId }) => {
     const t = setInterval(() => setTick((x) => x + 1), ms);
     return () => clearInterval(t);
   }, [id, ms]);
+  const photoSuivante = d.ready ? photoDe(d, id, start + tick + 1) : null;
+  useEffect(() => preparer(photoSuivante), [photoSuivante]);
   const needsData = !["orientation", "respiration", "calme", "infos", "louer"].includes(id);
   if (needsData && !d.ready) return <div className="h-screen w-screen bg-[#052E21]" />;
   return <Screen id={id} d={d} index={start + tick} />;
